@@ -79,6 +79,18 @@ q { quotes: '"' '"' "'" "'"; }
 .own-pill.own { background: var(--own-bg); color: var(--own-ink); }
 .own-pill.shared { background: var(--shared-bg); color: var(--shared-ink); }
 .own-pill.crowded { background: var(--crowded-bg); color: var(--crowded-ink); }
+/* Under each theme: three buckets, Leads with it / Mentions it / Doesn't
+   say it, with a chip per company. You in teal; Doesn't say it is muted. */
+.buckets { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; margin: 0.5rem 0 0.25rem; }
+.bucket { background: color-mix(in srgb, var(--text) 5%, transparent); border-radius: 6px; padding: 0.4rem 0.5rem; }
+.bucket-label { display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 0.25rem; }
+.bucket-names { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.chip { font-size: 0.8125rem; padding: 0.05rem 0.45rem; border-radius: 4px; border: 1px solid var(--line); background: var(--bg); }
+.chip.you { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.bucket.none .chip { color: var(--muted); border-style: dashed; background: transparent; }
+.bucket-empty { font-size: 0.8125rem; color: var(--muted); }
+.why-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: -0.25rem 0 0.5rem 0.75rem; }
+.why-tags span { font-size: 0.75rem; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0.05rem 0.4rem; }
 .own-detail { padding: 0 0 0.75rem; font-size: 0.9375rem; }
 .own-detail .who-said { color: var(--muted); font-size: 0.875rem; margin-top: 0.4rem; }
 

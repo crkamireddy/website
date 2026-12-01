@@ -307,19 +307,23 @@ function drawOwnership(comparison, companies, names) {
       : all && k === 2 ? "Shared with both"
       : all && k > 2 ? `Shared with all ${k}`
       : `Shared with ${k}`;
-    const who = k === 0 ? "No one else here says this." : `Also said by ${listOf(t.others.map((id) => names[id]))}.`;
+    // With strength: a sentence that reads the buckets for you. Without
+    // (results saved before strength existed): who else says it, as before.
+    const who = t.row.strength ? insightOf(t.row.strength, competitors, names)
+      : k === 0 ? "No one else here says this." : `Also said by ${listOf(t.others.map((id) => names[id]))}.`;
 
     const detail = el("div", { class: "own-detail" });
     detail.hidden = true;
     for (const id of ["you", ...t.others]) {
       detail.append(el("div", { class: "who-said", text: `${names[id]}:` }));
-      for (const q of quotesOf(t.row.quotes[id])) detail.append(quoteEl(q.quote));
+      for (const q of quotesOf(t.row.quotes[id])) detail.append(...[quoteEl(q.quote), whyTags(q)].filter(Boolean));
     }
 
     const button = el("button", { type: "button", class: "own-row", "aria-expanded": "false" },
       el("span", { class: "own-theme", text: t.row.label }),
       el("span", { class: `own-pill ${level}`, text: pill }),
-      el("span", { class: "own-who", text: who }));
+      el("span", { class: "own-who", text: who }),
+      strengthBuckets(t.row, companies, names));
     button.addEventListener("click", () => {
       const open = button.getAttribute("aria-expanded") === "true";
       button.setAttribute("aria-expanded", String(!open));
@@ -328,6 +332,63 @@ function drawOwnership(comparison, companies, names) {
     list.append(el("li", {}, button, detail));
   }
   wrap.append(list);
+}
+
+// How strongly each company says one theme, as three buckets: Leads with it,
+// Mentions it, Doesn't say it. The Worker decides the level (strengthOf in
+// worker/src/compare.ts: "strong" is shown as "Leads with it"); a company
+// missing from the row doesn't say it. Results saved before strength existed
+// have no row.strength, so they get no buckets.
+const BUCKETS = [
+  { key: "strong", label: "Leads with it" },
+  { key: "mentioned", label: "Mentions it" },
+  { key: "none", label: "Doesn't say it" },
+];
+function strengthBuckets(row, companies, names) {
+  if (!row.strength) return null;
+  const at = (id) => row.strength[id] ?? "none";
+  const wrap = el("span", { class: "buckets" });
+  for (const b of BUCKETS) {
+    const here = companies.filter((c) => at(c.id) === b.key);
+    wrap.append(el("span", { class: `bucket ${b.key}` },
+      el("span", { class: "bucket-label", text: b.label }),
+      el("span", { class: "bucket-names" },
+        ...(here.length ? here.map((c) => el("span", { class: `chip${c.id === "you" ? " you" : ""}`, text: names[c.id] }))
+          : [el("span", { class: "bucket-empty", text: "No one" })]))));
+  }
+  return wrap;
+}
+
+// One sentence on what the buckets mean for you, chosen by rule from the
+// same strength data (never written by a model), so it can't say more than
+// the buckets show. `strength` holds "strong" or "mentioned" per company that
+// says the theme; the visitor ("you") always says it here.
+function insightOf(strength, competitors, names) {
+  const leaders = competitors.filter((id) => strength[id] === "strong").map((id) => names[id]);
+  const sayers = competitors.filter((id) => strength[id]);
+  const verb = (list, one, many) => (list.length === 1 ? one : many);
+  if (strength.you === "strong") {
+    if (!sayers.length) return "Yours alone, and you lead with it.";
+    if (!leaders.length) return `You own this one: ${listOf(sayers.map((id) => names[id]))} ${verb(sayers, "touches", "touch")} on it, but no one else leads with it.`;
+    if (leaders.length === competitors.length && competitors.length > 1) return "Everyone here leads with it, so it won't set you apart.";
+    return `${listOf(leaders)} also ${verb(leaders, "leads", "lead")} with it, so it's contested.`;
+  }
+  if (!sayers.length) return "Only you say it, but it isn't one of your lead claims.";
+  if (!leaders.length) return "No one leads with this yet, including you.";
+  return `${listOf(leaders)} ${verb(leaders, "puts", "put")} this up front; on your page it's a side point.`;
+}
+
+// Why a quote counts as strong or not, in words, under the quote. Facts first
+// (a heading on the page, one of the company's top 2 claims), then the
+// check's judgment if it was only a passing mention.
+function whyTags(q) {
+  if (q.rank == null) return null; // saved before strength existed
+  const tags = [];
+  if (q.heading) tags.push("Heading on the page");
+  if (q.rank <= 2) tags.push("One of its top 2 claims");
+  if (q.focus === "passing") tags.push("Mentions it in passing");
+  if (!tags.length) return null;
+  return el("div", { class: "why-tags" }, ...tags.map((t) => el("span", { text: t })));
 }
 
 // "A", "A and B", "A, B and C".
