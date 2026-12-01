@@ -111,7 +111,7 @@ function showPasteBox(i, page) {
   const note = el("p", { class: "paste-note" },
     "We couldn't read ",
     el("a", { href: page.url, target: "_blank", rel: "noopener noreferrer", text: page.site }),
-    ". Open it, select all, copy and paste it here.");
+    ". Check the address is right. If it is, the site won't let us read it: open it, select all, copy and paste the text below.");
   const box = el("textarea", { id: `paste-${i}`, "aria-label": `Pasted text for ${page.site}` });
   fields[i].append(note, box);
 }
@@ -120,6 +120,10 @@ function removePasteBox(i) {
   fields[i].querySelector(".paste-note")?.remove();
   pasteBox(i)?.remove();
 }
+
+// A paste box belongs to the address that failed. Changing the address
+// removes it; if the new one fails too, the next Compare brings it back.
+inputs.forEach((input, i) => input.addEventListener("input", () => removePasteBox(i)));
 
 // ---------- Comparing ----------
 
@@ -156,7 +160,7 @@ form.addEventListener("submit", async (event) => {
   }
   const missingPaste = fields.find((f, i) => pasteBox(i) && !pasteBox(i).value.trim() && inputs[i].value.trim());
   if (missingPaste) {
-    setMessage("Paste the text for each page we couldn't read, then press Compare.", "error");
+    setMessage("Fix the address or paste the text for each page we couldn't read, then press Compare.", "error");
     return;
   }
   if (!turnstileToken) {
@@ -188,7 +192,7 @@ form.addEventListener("submit", async (event) => {
         if (page.status === "plain" || page.status === "pasted") removePasteBox(i);
         else showPasteBox(i, page);
       });
-      setMessage("Some pages couldn't be read. Paste their text below, then press Compare again.", "error");
+      setMessage("Some pages couldn't be read. Check their addresses or paste their text above, then press Compare again.", "error");
       fields.find((f) => f.querySelector("textarea"))?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
@@ -281,14 +285,15 @@ function drawStandings(standings, sites) {
   }
 }
 
+// Who says what: a dot per company per claim. Tapping a dot opens a row right
+// under that claim with the quote; tapping it again (or another dot) closes it.
 function drawWho(rows, companies) {
   const table = document.getElementById("who");
-  const detail = document.getElementById("who-detail");
-  detail.replaceChildren();
   const head = el("tr", {}, el("th", { scope: "col" }, el("span", { class: "muted small", text: "Claim" })));
   for (const c of companies) head.append(el("th", { scope: "col", class: c.id === "you" ? "you" : "", title: c.site, text: shortName(c.site) }));
   const body = el("tbody");
   const buttons = [];
+  let openRow = null; // the quote row currently shown, if any
   for (const r of rows) {
     const tr = el("tr", {}, el("th", { scope: "row", text: r.label }));
     for (const c of companies) {
@@ -297,9 +302,17 @@ function drawWho(rows, companies) {
       if (q) {
         const b = el("button", { type: "button", class: `dot-button${c.id === "you" ? " you" : ""}`, "aria-pressed": "false", "aria-label": `${c.site}: ${r.label}` });
         b.addEventListener("click", () => {
+          const wasOpen = b.getAttribute("aria-pressed") === "true";
           buttons.forEach((x) => x.setAttribute("aria-pressed", "false"));
+          if (openRow) openRow.remove();
+          openRow = null;
+          if (wasOpen) return;
           b.setAttribute("aria-pressed", "true");
-          detail.replaceChildren(el("div", { class: "who-said", text: `${c.site}: ${r.label}` }), quoteEl(q.quote));
+          const cell = el("td", { colspan: String(companies.length + 1) },
+            el("div", { class: "who-said", text: `${c.site}${c.id === "you" ? " (you)" : ""} says:` }),
+            quoteEl(q.quote));
+          openRow = el("tr", { class: "who-quote-row" }, cell);
+          tr.after(openRow);
         });
         buttons.push(b);
         td.append(b);
