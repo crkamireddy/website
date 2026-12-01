@@ -242,8 +242,17 @@ function showResults(result, isExample) {
   drawSide(result.companies, names);
   drawEdges(result.comparison.theySayYouDont, names);
   resultsEl.hidden = false;
+  updateSideHint(); // after unhiding: a hidden table measures 0 wide
   resultsEl.scrollIntoView({ behavior: "smooth", block: "start" });
 }
+
+// "Scroll sideways to see every company." shows only when Side by side is
+// wider than its box: phones, and laptops with four companies (Cat, 2026-12-01).
+function updateSideHint() {
+  const box = document.getElementById("side").parentElement;
+  document.getElementById("side-hint").hidden = box.scrollWidth <= box.clientWidth;
+}
+window.addEventListener("resize", updateSideHint);
 
 // How much of your message is yours: one row per theme on your page, most
 // shared first, with who else says it. A theme no other company says is
