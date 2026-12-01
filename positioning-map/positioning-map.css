@@ -51,48 +51,36 @@ q { quotes: '"' '"' "'" "'"; }
 
 .quote { display: block; margin: 0.25rem 0 0.5rem; padding-left: 0.75rem; border-left: 3px solid var(--accent); }
 
-/* How close each competitor is: one bar per competitor, split into only you,
-   both, only them. Colors match the dots (teal = you, ink = them); "both" is
-   a gray between them. Every part also shows its count, so color is never
-   the only cue. Dark mode gets its own steps, not an automatic flip. */
-.close-chart {
-  --only-you: var(--accent); --only-you-ink: #ffffff;
-  --both: #a3aaa8;           --both-ink: #1c1c1c;
-  --only-them: var(--text);  --only-them-ink: var(--bg);
+/* What's yours, what's shared: one row per theme on your page. The label on
+   the right says it in words; color is a second cue. Teal (the site accent)
+   = only you, gray = shared with some, coral = shared with every competitor.
+   Dark mode gets its own steps. */
+.own-chart {
+  --own-bg: color-mix(in srgb, var(--accent) 14%, transparent); --own-ink: var(--accent);
+  --shared-bg: color-mix(in srgb, var(--text) 8%, transparent); --shared-ink: var(--text);
+  --crowded-bg: #faece7; --crowded-ink: #712b13;
 }
 @media (prefers-color-scheme: dark) {
-  .close-chart { --only-you-ink: #141615; --both: #5c6361; --both-ink: #e9e9e6; }
+  .own-chart { --own-bg: color-mix(in srgb, var(--accent) 22%, transparent); --shared-bg: color-mix(in srgb, var(--text) 12%, transparent); --crowded-bg: #4a1b0c; --crowded-ink: #f5c4b3; }
 }
-.close-legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.875rem; color: var(--muted); margin-bottom: 0.5rem; }
-.close-legend .swatch { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 3px; margin-right: 0.4rem; vertical-align: -0.05rem; }
-.swatch.only-you { background: var(--only-you); }
-.swatch.both { background: var(--both); }
-.swatch.only-them { background: var(--only-them); }
-.close-row { padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
-.close-row:first-child { border-top: 1px solid var(--line); }
-.close-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; margin-bottom: 0.4rem; }
-.close-name { font-weight: 600; }
-/* 2px gaps between parts; the bar's ends are rounded. */
-.close-bar { display: flex; gap: 2px; height: 1.9rem; }
-.close-part {
-  flex-basis: 0; min-width: 1.9rem;
-  font: inherit; font-size: 0.875rem; font-weight: 600;
-  border: 0; padding: 0; cursor: pointer;
+.own-headline { font-size: 1.125rem; font-weight: 600; margin: 0 0 0.25rem; }
+.own-headline + p { margin-top: 0; }
+.own-list { list-style: none; padding: 0; margin: 1rem 0 0; border-top: 1px solid var(--line); }
+.own-list li { border-bottom: 1px solid var(--line); }
+.own-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem 1rem; align-items: center;
+  width: 100%; padding: 0.75rem 0; text-align: left;
+  font: inherit; color: inherit; background: none; border: 0; cursor: pointer;
 }
-.close-part:first-child { border-radius: 4px 0 0 4px; }
-.close-part:last-child { border-radius: 0 4px 4px 0; }
-.close-part:only-child { border-radius: 4px; }
-.close-part.only-you { background: var(--only-you); color: var(--only-you-ink); }
-.close-part.both { background: var(--both); color: var(--both-ink); }
-.close-part.only-them { background: var(--only-them); color: var(--only-them-ink); }
-.close-part[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; position: relative; }
-.close-part:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.close-detail { margin-top: 0.75rem; font-size: 0.9375rem; }
-.close-detail > .who-said { font-weight: 600; }
-.close-claims { list-style: none; padding: 0; margin: 0.25rem 0 0; }
-.close-claims li { padding: 0.4rem 0; }
-.close-claim { font-weight: 600; }
-.close-claims .who-said { color: var(--muted); font-size: 0.875rem; margin-top: 0.2rem; }
+.own-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.own-theme { font-weight: 600; }
+.own-who { color: var(--muted); font-size: 0.875rem; grid-column: 1; }
+.own-pill { grid-column: 2; grid-row: 1 / 3; font-size: 0.8125rem; padding: 0.2rem 0.6rem; border-radius: 6px; white-space: nowrap; }
+.own-pill.own { background: var(--own-bg); color: var(--own-ink); }
+.own-pill.shared { background: var(--shared-bg); color: var(--shared-ink); }
+.own-pill.crowded { background: var(--crowded-bg); color: var(--crowded-ink); }
+.own-detail { padding: 0 0 0.75rem; font-size: 0.9375rem; }
+.own-detail .who-said { color: var(--muted); font-size: 0.875rem; margin-top: 0.4rem; }
 
 /* Tables scroll sideways on phones instead of squeezing. */
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }

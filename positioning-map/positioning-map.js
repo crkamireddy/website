@@ -235,7 +235,7 @@ function namesOf(companies) {
 function showResults(result, isExample) {
   const names = namesOf(result.companies);
   document.getElementById("example-note").hidden = !isExample;
-  drawCloseness(result.comparison, result.companies, names);
+  drawOwnership(result.comparison, result.companies, names);
   drawWho(result.comparison.rows, result.companies, names);
   drawSide(result.companies, names);
   drawEdges(result.comparison.theySayYouDont, names);
@@ -243,70 +243,85 @@ function showResults(result, isExample) {
   resultsEl.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-// How close each competitor is: one bar per competitor, closest first. The
-// bar splits every checked claim on the two pages into three parts: only you,
-// both, only them. Tapping a part lists those claims and their quotes under
-// the bar. Every part also shows its count in text, so color is never the
-// only way to read it.
-function drawCloseness(comparison, companies, names) {
+// How much of your message is yours: one row per theme on your page, most
+// shared first, with who else says it. A theme no other company says is
+// "yours alone" (on these pages only, not the whole market). The headline and
+// the closest-competitor line are counted from the same rows. Built in the
+// browser from allRows, so the Worker's per-competitor `closeness` isn't used.
+// Tapping a row opens every company's quotes for that theme underneath.
+function drawOwnership(comparison, companies, names) {
   const wrap = document.getElementById("closeness");
   wrap.replaceChildren();
-  const rows = comparison.allRows;
-  if (!rows.length) {
-    wrap.append(el("p", { class: "muted", text: "No claims passed the check, so there's nothing to compare." }));
+  const competitors = companies.map((c) => c.id).filter((id) => id !== "you");
+  const yours = comparison.allRows
+    .map((r, i) => ({ row: r, i, others: competitors.filter((id) => r.companies.includes(id)) }))
+    .filter((t) => t.row.companies.includes("you"))
+    .sort((a, b) => b.others.length - a.others.length || a.i - b.i);
+
+  if (!yours.length) {
+    wrap.append(el("p", { class: "muted", text: "None of your page's claims passed the check, so there's nothing to compare." }));
     return;
   }
-  const you = names.you;
-  for (const c of comparison.closeness) {
-    const them = names[c.company];
-    const parts = [
-      { key: "only-you", ids: c.onlyYou, title: `Only ${you} says`, short: `Only ${you}` },
-      { key: "both", ids: c.shared, title: `Both say`, short: "Both" },
-      { key: "only-them", ids: c.onlyThem, title: `Only ${them} says`, short: `Only ${them}` },
-    ];
-    const total = parts.reduce((n, p) => n + p.ids.length, 0);
-    const head = el("div", { class: "close-head" },
-      el("span", { class: "close-name", text: them }),
-      el("span", { class: "muted small", text: `${c.shared.length} of ${total} themes in common` }));
-    const bar = el("div", { class: "close-bar" });
-    const detail = el("div", { class: "close-detail" });
+
+  const n = yours.length;
+  const owned = yours.filter((t) => !t.others.length).length;
+  const headline =
+    owned === n ? (n === 1 ? "Your one theme is yours alone" : n === 2 ? "Both of your themes are yours alone" : `All ${n} of your themes are yours alone`)
+    : owned === 0 ? (n === 1 ? "Your one theme isn't yours alone" : n === 2 ? "Neither of your themes is yours alone" : `None of your ${n} themes are yours alone`)
+    : `${owned} of your ${n} themes ${owned === 1 ? "is" : "are"} yours alone`;
+
+  // Closest: the competitor that says the most of your themes. A tie names
+  // every competitor in it, in page order.
+  const says = competitors.map((id) => ({ id, k: yours.filter((t) => t.others.includes(id)).length }));
+  const top = Math.max(0, ...says.map((s) => s.k));
+  const closest = says.filter((s) => s.k === top).map((s) => names[s.id]);
+  const ofYours = top === n && n === 2 ? "both" : top === n && n > 2 ? `all ${n}` : `${top} of your ${n}`;
+  const closestText =
+    top === 0 ? "No competitor here says any of your themes."
+    : closest.length === 1 ? `Closest competitor: ${closest[0]}, which says ${ofYours}.`
+    : `Closest competitors: ${listOf(closest)}, which each say ${ofYours}.`;
+
+  wrap.append(
+    el("p", { class: "own-headline", text: headline }),
+    el("p", { class: "muted", text: closestText }),
+  );
+
+  const list = el("ul", { class: "own-list" });
+  for (const t of yours) {
+    const k = t.others.length;
+    const all = k === competitors.length;
+    const level = k === 0 ? "own" : all ? "crowded" : "shared";
+    const pill =
+      k === 0 ? "Only you"
+      : all && k === 2 ? "Shared with both"
+      : all && k > 2 ? `Shared with all ${k}`
+      : `Shared with ${k}`;
+    const who = k === 0 ? "No one else here says this." : `Also said by ${listOf(t.others.map((id) => names[id]))}.`;
+
+    const detail = el("div", { class: "own-detail" });
     detail.hidden = true;
-    const buttons = [];
-    for (const p of parts) {
-      if (!p.ids.length) continue;
-      const b = el("button", {
-        type: "button",
-        class: `close-part ${p.key}`,
-        style: `flex-grow: ${p.ids.length}`,
-        "aria-pressed": "false",
-        "aria-label": `${p.title}: ${p.ids.length} theme${p.ids.length === 1 ? "" : "s"}`,
-        title: `${p.short}: ${p.ids.length}`,
-        text: String(p.ids.length),
-      });
-      b.addEventListener("click", () => {
-        const wasOpen = b.getAttribute("aria-pressed") === "true";
-        buttons.forEach((x) => x.setAttribute("aria-pressed", "false"));
-        detail.hidden = wasOpen;
-        if (wasOpen) return;
-        b.setAttribute("aria-pressed", "true");
-        const list = el("ul", { class: "close-claims" });
-        for (const i of p.ids) {
-          const r = rows[i];
-          const who = p.key === "both" ? ["you", c.company] : p.key === "only-you" ? ["you"] : [c.company];
-          const item = el("li", {}, el("div", { class: "close-claim", text: r.label }));
-          for (const id of who) {
-            item.append(el("div", { class: "who-said", text: `${names[id]}:` }));
-            for (const q of quotesOf(r.quotes[id])) item.append(quoteEl(q.quote));
-          }
-          list.append(item);
-        }
-        detail.replaceChildren(el("div", { class: "who-said", text: `${p.title}:` }), list);
-      });
-      buttons.push(b);
-      bar.append(b);
+    for (const id of ["you", ...t.others]) {
+      detail.append(el("div", { class: "who-said", text: `${names[id]}:` }));
+      for (const q of quotesOf(t.row.quotes[id])) detail.append(quoteEl(q.quote));
     }
-    wrap.append(el("div", { class: "close-row" }, head, bar, detail));
+
+    const button = el("button", { type: "button", class: "own-row", "aria-expanded": "false" },
+      el("span", { class: "own-theme", text: t.row.label }),
+      el("span", { class: `own-pill ${level}`, text: pill }),
+      el("span", { class: "own-who", text: who }));
+    button.addEventListener("click", () => {
+      const open = button.getAttribute("aria-expanded") === "true";
+      button.setAttribute("aria-expanded", String(!open));
+      detail.hidden = open;
+    });
+    list.append(el("li", {}, button, detail));
   }
+  wrap.append(list);
+}
+
+// "A", "A and B", "A, B and C".
+function listOf(items) {
+  return items.length < 3 ? items.join(" and ") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
 }
 
 // Who says what: a dot per company per claim. Tapping a dot opens a row right
