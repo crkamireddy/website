@@ -41,7 +41,6 @@ const inputs = [0, 1, 2, 3].map((i) => document.getElementById(`url-${i}`));
 const fields = [0, 1, 2, 3].map((i) => document.querySelector(`.field[data-index="${i}"]`));
 
 let busy = false;
-let lastResult = null;
 
 // ---------- Small helpers ----------
 
@@ -208,22 +207,10 @@ document.getElementById("try-example").addEventListener("click", async (event) =
 document.getElementById("restart").addEventListener("click", () => {
   inputs.forEach((input, i) => { input.value = ""; removePasteBox(i); });
   resultsEl.hidden = true;
-  lastResult = null;
   setMessage("");
   resetTurnstile();
   window.scrollTo({ top: 0, behavior: "smooth" });
   inputs[0].focus();
-});
-
-document.getElementById("copy").addEventListener("click", async () => {
-  const note = document.getElementById("copy-message");
-  try {
-    await navigator.clipboard.writeText(resultsAsText(lastResult));
-    note.textContent = "Copied.";
-  } catch {
-    note.textContent = "Couldn't copy. Select the results and copy them instead.";
-  }
-  setTimeout(() => { note.textContent = ""; }, 3000);
 });
 
 // ---------- Drawing the results ----------
@@ -235,7 +222,6 @@ function namesOf(companies) {
 }
 
 function showResults(result, isExample) {
-  lastResult = result;
   const names = namesOf(result.companies);
   document.getElementById("example-note").hidden = !isExample;
   drawCloseness(result.comparison, result.companies, names);
@@ -348,7 +334,8 @@ function drawWho(rows, companies, names) {
   table.replaceChildren(el("thead", {}, head), body);
 }
 
-// Side by side: Claude's summary of each field, with the quote behind it.
+// Side by side: Claude's summary of each field. Tapping it opens the quote
+// behind it underneath; tapping again closes it.
 function drawSide(companies, names) {
   const table = document.getElementById("side");
   const head = el("tr", {}, el("th", { scope: "col" }));
@@ -360,7 +347,16 @@ function drawSide(companies, names) {
       const f = c.fields[key];
       const td = el("td");
       if (!f) td.append(el("span", { class: "empty", text: "Not on the page" }));
-      else td.append(el("div", { text: f.summary }), el("q", { class: "cell-quote", text: f.quote }));
+      else {
+        const b = el("button", { type: "button", class: "cell-button", "aria-expanded": "false", text: f.summary });
+        const q = el("q", { class: "cell-quote", text: f.quote });
+        q.hidden = true;
+        b.addEventListener("click", () => {
+          q.hidden = !q.hidden;
+          b.setAttribute("aria-expanded", String(!q.hidden));
+        });
+        td.append(b, q);
+      }
       tr.append(td);
     }
     body.append(tr);
@@ -378,43 +374,17 @@ function drawEdges(theySayYouDont, names) {
       continue;
     }
     const list = el("ul", { class: "edges-list" });
-    for (const e of t.edges) list.append(el("li", {}, el("div", { text: e.label }), quoteEl(e.quote.quote)));
+    // Same as Side by side: tap a claim to open its quote underneath.
+    for (const e of t.edges) {
+      const b = el("button", { type: "button", class: "cell-button", "aria-expanded": "false", text: e.label });
+      const q = quoteEl(e.quote.quote);
+      q.hidden = true;
+      b.addEventListener("click", () => {
+        q.hidden = !q.hidden;
+        b.setAttribute("aria-expanded", String(!q.hidden));
+      });
+      list.append(el("li", {}, b, q));
+    }
     wrap.append(list);
   }
-}
-
-// ---------- Copy results ----------
-
-function resultsAsText(result) {
-  if (!result) return "";
-  const names = namesOf(result.companies);
-  const name = (id) => names[id] + (id === "you" ? " (you)" : "");
-  const cmp = result.comparison;
-  const lines = [`Positioning Map: ${result.companies.map((c) => name(c.id)).join(", ")}`, ""];
-  lines.push("How close each competitor is");
-  for (const c of cmp.closeness) {
-    const total = c.shared.length + c.onlyYou.length + c.onlyThem.length;
-    lines.push(`- ${names[c.company]}: ${c.shared.length} of ${total} claims in common (only ${names.you}: ${c.onlyYou.length}, both: ${c.shared.length}, only ${names[c.company]}: ${c.onlyThem.length})`);
-    for (const i of c.shared) lines.push(`    both: ${cmp.allRows[i].label}`);
-  }
-  lines.push("", "Who says what");
-  for (const r of cmp.rows) {
-    lines.push(`- ${r.label}: ${r.companies.map(name).join(", ")}`);
-    for (const id of r.companies) lines.push(`    ${names[id]}: "${r.quotes[id].quote}"`);
-  }
-  lines.push("", "Side by side");
-  for (const c of result.companies) {
-    lines.push(name(c.id));
-    for (const [key, label] of FIELDS) {
-      const f = c.fields[key];
-      lines.push(f ? `  ${label}: ${f.summary} ("${f.quote}")` : `  ${label}: not on the page`);
-    }
-  }
-  lines.push("", "What they say that you don't");
-  for (const t of cmp.theySayYouDont) {
-    lines.push(names[t.company]);
-    for (const e of t.edges) lines.push(`  - ${e.label}: "${e.quote.quote}"`);
-  }
-  lines.push("", `Made with ${location.origin}${location.pathname}`);
-  return lines.join("\n");
 }
