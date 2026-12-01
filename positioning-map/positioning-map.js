@@ -14,11 +14,13 @@ const WORKER_URL = LOCAL
   ? "http://localhost:8799/compare"
   : "https://positioning-map.catreading.workers.dev/compare";
 
-// Cloudflare Turnstile. The site key is public by design. Same widget as the
-// Voice Guide. Locally we use Cloudflare's test key, which always passes.
+// Cloudflare Turnstile. The site key is public by design. The Positioning Map
+// has its own widget (not the Voice Guide's); the Worker's TURNSTILE_SECRET is
+// that widget's secret, and the two must match. Locally we use Cloudflare's
+// test key, which always passes.
 const TURNSTILE_SITE_KEY = LOCAL
   ? "1x00000000000000000000AA"
-  : "0x4AAAAAAF8FYZvbSMOGsqYN";
+  : "0x4AAAAAAGbqbc7-4qFqyAic";
 
 // "Try an example": Lovable as "you", then Bolt, v0 and Cursor. The result is
 // a saved real run (example.json), so the click is instant and free.
