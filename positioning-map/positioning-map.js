@@ -388,17 +388,12 @@ function drawEdges(theySayYouDont, names) {
       continue;
     }
     const list = el("ul", { class: "edges-list" });
-    // Same as Side by side: tap a theme to open its quotes underneath.
+    // Each theme as plain text with its quotes always shown underneath: no
+    // tapping (Cat, 2026-12-01).
     for (const e of t.edges) {
-      const b = el("button", { type: "button", class: "cell-button", "aria-expanded": "false", text: e.label });
       // e.quotes since comparison v7; e.quote in results saved before.
-      const q = el("div", { class: "edge-quotes" }, ...quotesOf(e.quotes ?? e.quote).map((x) => quoteEl(x.quote)));
-      q.hidden = true;
-      b.addEventListener("click", () => {
-        q.hidden = !q.hidden;
-        b.setAttribute("aria-expanded", String(!q.hidden));
-      });
-      list.append(el("li", {}, b, q));
+      const quotes = quotesOf(e.quotes ?? e.quote).map((x) => quoteEl(x.quote));
+      list.append(el("li", {}, el("div", { class: "edge-label", text: e.label }), ...quotes));
     }
     wrap.append(list);
   }
