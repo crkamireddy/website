@@ -1,0 +1,112 @@
+/* Styles for the Positioning Map page only. Colors and fonts come from the
+   tokens in ../style.css, so dark mode works automatically. Phone first:
+   the base rules are for narrow screens; wider screens only get more room. */
+
+.small { font-size: 0.875rem; }
+
+/* <q> adds quotation marks itself. The site uses straight quotes only. */
+q { quotes: '"' '"' "'" "'"; }
+
+/* ---------- Form ---------- */
+.compare-form { margin: 2rem 0 1rem; }
+.field { margin-bottom: 1rem; }
+.field label { display: block; font-size: 0.9375rem; margin-bottom: 0.25rem; }
+.field input, .field textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+}
+.field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.field textarea { margin-top: 0.5rem; min-height: 8rem; resize: vertical; font-size: 0.9375rem; }
+.paste-note { margin: 0.5rem 0 0; font-size: 0.9375rem; color: var(--error, #b3261e); }
+@media (prefers-color-scheme: dark) { .paste-note { color: #f2b8b5; } }
+
+.turnstile { margin: 0.5rem 0 1rem; min-height: 65px; }
+.form-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+.form-message { min-height: 1.5rem; margin: 0.75rem 0 0; }
+.form-message.working { color: var(--muted); font-style: italic; }
+.form-message.error { color: #b3261e; }
+@media (prefers-color-scheme: dark) { .form-message.error { color: #f2b8b5; } }
+
+.button, .button-quiet {
+  font: inherit;
+  font-size: 0.9375rem;
+  border-radius: 6px;
+  padding: 0.45rem 1rem;
+  cursor: pointer;
+}
+.button { background: var(--accent); color: var(--bg); border: 1px solid var(--accent); }
+.button-quiet { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+.button:disabled { opacity: 0.5; cursor: default; }
+.button:focus-visible, .button-quiet:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Results ---------- */
+.results { margin-top: 2.5rem; border-top: 1px solid var(--line); }
+.results h2 { margin-top: 2.5rem; }
+.caption { color: var(--muted); font-size: 0.9375rem; margin: -0.5rem 0 1rem; }
+
+/* The quote shown after tapping a dot or cell. */
+.detail { margin-top: 0.75rem; font-size: 0.9375rem; }
+.detail:empty { display: none; }
+.detail .who-said { font-weight: 600; }
+.detail .reading { font-weight: 600; margin-top: 0.5rem; }
+.quote { display: block; margin: 0.25rem 0 0.5rem; padding-left: 0.75rem; border-left: 3px solid var(--accent); }
+
+/* Where everyone stands: one line per axis, quotes open underneath. */
+.standings { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.standing { padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
+.standing-axis { font-size: 0.8125rem; color: var(--muted); margin-bottom: 0.15rem; }
+.standing-sentence { font-weight: 600; }
+.standing-quotes { margin-top: 0.5rem; font-size: 0.9375rem; }
+.standing-quotes .who-said { margin-top: 0.4rem; }
+
+/* Tables scroll sideways on phones instead of squeezing. */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { border-collapse: collapse; font-size: 0.9375rem; }
+th, td { border-bottom: 1px solid var(--line); padding: 0.5rem 0.5rem; text-align: left; vertical-align: top; }
+thead th { font-weight: 600; white-space: nowrap; }
+th.you { color: var(--accent); }
+
+/* Who says what: claim labels down the side, a dot per company. */
+.who { width: 100%; }
+.who th[scope="row"] { font-weight: 400; min-width: 7rem; padding-left: 0; }
+.who td { text-align: center; width: 2.75rem; padding: 0.5rem 0.25rem; }
+.who thead th:not(:first-child) { text-align: center; font-size: 0.8125rem; padding: 0.5rem 0.25rem; }
+.dot-button {
+  width: 1.4rem; height: 1.4rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--text);
+  background: var(--text);
+  cursor: pointer;
+  padding: 0;
+}
+.dot-button.you { background: var(--accent); border-color: var(--accent); }
+.dot-button[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Side by side: one column per company; the row names stay put while scrolling. */
+.side { min-width: 100%; }
+.side th[scope="row"] { position: sticky; left: 0; background: var(--bg); font-weight: 600; min-width: 6.5rem; }
+.side td { min-width: 11rem; }
+.cell-button {
+  font: inherit; color: inherit; text-align: left;
+  background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: underline dotted var(--muted);
+  text-underline-offset: 3px;
+}
+.cell-button[aria-expanded="true"] { text-decoration-color: var(--accent); }
+.cell-quote { display: block; margin-top: 0.35rem; color: var(--muted); padding-left: 0.6rem; border-left: 3px solid var(--accent); }
+.empty { color: var(--muted); }
+
+/* What they say that you don't */
+.edge-company { margin: 1.5rem 0 0.25rem; }
+.edges-list { list-style: none; padding: 0; margin: 0; }
+.edges-list li { padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
+.edges-list .quote { color: var(--muted); }
+
+.results-actions { margin-top: 2.5rem; }
+.how { margin-top: 2rem; }
+.how h3 { font-size: 1rem; }
