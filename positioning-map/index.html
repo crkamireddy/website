@@ -62,21 +62,25 @@
     <div id="results" class="results" hidden>
       <p id="example-note" class="muted small" hidden>Example: Lovable as "you", compared with Bolt, v0 and Cursor. Saved from a real run.</p>
 
-      <section aria-labelledby="stand-title">
-        <h2 id="stand-title">Where everyone stands</h2>
-        <p class="caption">Claude's read of each homepage, with the quotes behind it. Only readings a quote backs up are shown. Tap a line to see the quotes.</p>
-        <ul id="standings" class="standings"></ul>
+      <section class="close-chart" aria-labelledby="close-title">
+        <h2 id="close-title">How close each competitor is</h2>
+        <p class="caption">The middle is what you both claim. Tap a part to see the claims.</p>
+        <div class="close-legend" aria-hidden="true">
+          <span><i class="swatch only-you"></i>Only you</span>
+          <span><i class="swatch both"></i>Both</span>
+          <span><i class="swatch only-them"></i>Only them</span>
+        </div>
+        <div id="closeness"></div>
       </section>
 
       <section aria-labelledby="who-title">
         <h2 id="who-title">Who says what</h2>
-        <p class="caption">Full rows are clichés. Rows only you fill are your edge. Rows you're missing from are theirs. Tap a dot to see the quote.</p>
+        <p class="caption">Tap a dot to see the quote.</p>
         <div class="table-scroll"><table id="who" class="who"></table></div>
       </section>
 
       <section aria-labelledby="side-title">
         <h2 id="side-title">Side by side</h2>
-        <p class="caption">Tap a cell to see the quote behind it.</p>
         <div class="table-scroll"><table id="side" class="side"></table></div>
       </section>
 

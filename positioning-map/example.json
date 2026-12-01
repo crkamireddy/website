@@ -34,27 +34,29 @@
     {
       "id": "you",
       "site": "lovable.dev",
+      "name": "Lovable",
       "url": "https://lovable.dev/",
       "fields": {
+        "name": "Lovable",
         "speaks_to": {
           "quote": "Bring a new product, internal tool, or entire company to life.",
-          "summary": "Speaks to founders, teams and businesses wanting to build their own software."
+          "summary": "Speaks to founders and teams wanting to build new products, internal tools, or whole companies."
         },
         "core_promise": {
-          "quote": "Lovable runs on enterprise-grade infrastructure so you can create full-stack software that scales.",
-          "summary": "Promises customers they can build full-stack software that scales on solid infrastructure."
+          "quote": "Bring a new product, internal tool, or entire company to life.",
+          "summary": "Promises users can build software of any scale, from products to whole companies."
         },
         "leads_with": {
-          "quote": "Bring a new product, internal tool, or entire company to life.",
-          "summary": "Leads with building and creating new software quickly."
+          "quote": "Build something Lovable",
+          "summary": "Leads with the act of building, framed as quick and easy creation."
         },
         "tone": {
-          "quote": "Build something Lovable",
-          "summary": "Bold, upbeat and playful."
+          "quote": "Join them and turn ‘someday’ into today.",
+          "summary": "Upbeat and aspirational, with a bold, encouraging voice."
         },
         "proof_style": {
-          "quote": "More than 40,000 businesses build with Lovable today.",
-          "summary": "Usage numbers and named customer stories with measured results."
+          "quote": "85% fewer support tickets",
+          "summary": "Uses specific numbers from named customer stories, such as eXp Realty and Pendo."
         },
         "claims": [
           {
@@ -63,23 +65,31 @@
           },
           {
             "quote": "Local payments, currency conversion, and tax compliance handled in 200+ countries and territories.",
-            "summary": "Handles payments, currency and tax across many countries."
+            "summary": "Handles payments, currency conversion, and tax compliance across many countries."
           },
           {
             "quote": "Lovable runs your hosting, SSL, and backend infrastructure.",
-            "summary": "Runs hosting, SSL and backend infrastructure for customers."
+            "summary": "Runs hosting, SSL, and backend infrastructure for customers."
           },
           {
             "quote": "Your code and data stay yours.",
-            "summary": "Customers keep ownership of their code and data."
+            "summary": "Says customers keep ownership of their code and data."
           },
           {
             "quote": "Meet security and compliance requirements with automatic scans and audit logs.",
-            "summary": "Provides automatic security scans and audit logs."
+            "summary": "Provides automatic security scans and audit logs for compliance."
           },
           {
             "quote": "Build and manage projects on web, desktop, and mobile, or from your favorite tools.",
-            "summary": "Lets users build and manage projects across web, desktop and mobile."
+            "summary": "Lets users build and manage projects across web, desktop, and mobile."
+          },
+          {
+            "quote": "Lovable runs on enterprise-grade infrastructure so you can create full-stack software that scales.",
+            "summary": "Offers enterprise-grade infrastructure for full-stack software that scales."
+          },
+          {
+            "quote": "Read the story",
+            "summary": "Links to customer stories as evidence of results."
           }
         ]
       }
@@ -87,60 +97,62 @@
     {
       "id": "c1",
       "site": "bolt.new",
+      "name": "Bolt",
       "url": "https://bolt.new/",
       "fields": {
+        "name": "Bolt",
         "speaks_to": {
           "quote": "Whatever your role",
-          "summary": "Speaks to many roles, from product managers and entrepreneurs to marketers, agencies and students."
+          "summary": "Addresses many professional roles, such as product managers, entrepreneurs and marketers."
         },
         "core_promise": {
           "quote": "Create stunning apps & websites by chatting with AI.",
           "summary": "Promises users can build polished apps and websites just by chatting with AI."
         },
         "leads_with": {
-          "quote": "Create stunning apps & websites by chatting with AI.",
-          "summary": "Leads with ease of building through simple AI chat."
+          "quote": "Bolt does the heavy lifting for you, so you can focus on your vision instead of fighting errors.",
+          "summary": "Leads with ease and reduced effort, letting users skip the grunt work and errors."
         },
         "tone": {
-          "quote": "Stop stitching together platforms. Bolt Cloud gives you enterprise-grade backend infrastructure",
-          "summary": "Confident, energetic and benefit-driven marketing tone."
+          "quote": "Stop building from scratch. Start building on-brand.",
+          "summary": "Confident and upbeat, with short punchy sentences."
         },
         "proof_style": {
           "quote": "98% fewer errors",
-          "summary": "Uses a headline statistic about error reduction, plus a list of well-known brand logos."
+          "summary": "Uses a headline statistic about reduced errors, plus a logo list of well-known companies."
         },
         "claims": [
           {
             "quote": "Bolt automatically routes to the right model for each task, balancing quality and cost.",
-            "summary": "Automatically picks the best AI model for each task."
+            "summary": "Picks the best AI model for each task while balancing quality and cost."
           },
           {
             "quote": "Bolt automatically tests, refactors, and iterates to reduce errors",
-            "summary": "Automatically tests and fixes code to reduce errors."
+            "summary": "Automatically tests, refactors and iterates to cut errors."
           },
           {
             "quote": "Bolt handles projects 1,000 times larger than before.",
-            "summary": "Handles projects far larger than before."
+            "summary": "Handles projects about 1,000 times larger than before."
           },
           {
             "quote": "Bolt Cloud gives you enterprise-grade backend infrastructure — including hosting, databases, integrations, and more.",
-            "summary": "Provides hosting, databases and integrations in one backend."
+            "summary": "Provides backend infrastructure including hosting, databases and integrations."
+          },
+          {
+            "quote": "Unlimited databases",
+            "summary": "Offers unlimited databases."
+          },
+          {
+            "quote": "User Management & Authentication",
+            "summary": "Includes user management and authentication."
           },
           {
             "quote": "SEO optimization so your project ranks from day one.",
-            "summary": "Includes SEO optimization from the start."
+            "summary": "Optimizes projects for search ranking from the start."
           },
           {
             "quote": "Hosting with analytics & custom domains",
-            "summary": "Offers hosting with analytics and custom domains."
-          },
-          {
-            "quote": "Launch a full business in days, not months. From landing page to product, all in one flow.",
-            "summary": "Lets users launch a full business from landing page to product in one flow."
-          },
-          {
-            "quote": "Build with design system",
-            "summary": "Lets users build on a design system for on-brand results."
+            "summary": "Provides hosting with analytics and custom domains."
           }
         ]
       }
@@ -148,32 +160,34 @@
     {
       "id": "c2",
       "site": "v0.app",
+      "name": "v0",
       "url": "https://v0.app/",
       "fields": {
+        "name": "v0",
         "speaks_to": {
           "quote": "Use your ChatGPT plan in v0",
-          "summary": "Speaks to existing ChatGPT plan holders who want to use v0."
+          "summary": "Speaks to existing ChatGPT plan holders who want to build in v0."
         },
         "core_promise": {
           "quote": "Generate working applications in minutes with AI. Publish as live websites in seconds.",
-          "summary": "Promises fast AI generation of working apps published as live sites."
+          "summary": "Promises fast AI-generated apps that publish as live sites."
         },
         "leads_with": {
           "quote": "Generate working applications in minutes with AI.",
-          "summary": "Leads with speed, building apps in minutes."
+          "summary": "Leads with speed, building apps quickly with AI."
         },
         "tone": {
           "quote": "Build. Publish.",
-          "summary": "Plain, short and confident."
+          "summary": "Plain, short, confident tone."
         },
         "proof_style": {
-          "quote": "Dashboard – M.O.N.K.Y 7.5K",
-          "summary": "Usage counts of sample projects shown as proof."
+          "quote": "Dashboard – M.O.N.K.Y 7.5K 720",
+          "summary": "Shows community template counts with view and like numbers."
         },
         "claims": [
           {
             "quote": "Generate working applications in minutes with AI.",
-            "summary": "Generates working apps in minutes with AI."
+            "summary": "Generates working apps quickly with AI."
           },
           {
             "quote": "Publish as live websites in seconds.",
@@ -181,7 +195,7 @@
           },
           {
             "quote": "Connect to GitHub and push code directly to your repository.",
-            "summary": "Syncs and pushes code to a GitHub repository."
+            "summary": "Syncs and pushes code to GitHub repositories."
           },
           {
             "quote": "Go live instantly with one-click deployment to production in seconds.",
@@ -189,7 +203,7 @@
           },
           {
             "quote": "Fine-tune every detail with visual controls and live preview.",
-            "summary": "Edits designs with visual controls and live preview."
+            "summary": "Offers visual design mode with live preview."
           },
           {
             "quote": "Define colors, typography, and styles that you can use across projects.",
@@ -200,8 +214,8 @@
             "summary": "Plans tasks and connects to databases while building."
           },
           {
-            "quote": "Build anywhere with the v0 iOS app. Design on the go.",
-            "summary": "Builds and designs from an iOS app on mobile."
+            "quote": "Build with your favorite tools and APIs. Automatic integration, no accounts required.",
+            "summary": "Integrates with favorite tools and APIs without accounts."
           }
         ]
       }
@@ -209,11 +223,13 @@
     {
       "id": "c3",
       "site": "cursor.com",
+      "name": "Cursor",
       "url": "https://cursor.com/",
       "fields": {
+        "name": "Cursor",
         "speaks_to": {
           "quote": "Trusted every day by teams that build world-class software",
-          "summary": "Speaks to software teams and builders who ship professional code."
+          "summary": "Speaks to software teams and builders."
         },
         "core_promise": {
           "quote": "Cursor is your coding agent for building ambitious software.",
@@ -221,487 +237,65 @@
         },
         "leads_with": {
           "quote": "Accelerate development by handing off tasks to Cursor, while you focus on making decisions.",
-          "summary": "Leads with speed, saying work gets handed off and development accelerates."
+          "summary": "Leads with speed of development through agent handoff."
         },
         "tone": {
-          "quote": "It just spread like wildfire, all the best builders were using Cursor.",
-          "summary": "Confident and bold, with enthusiastic energy."
+          "quote": "Hand work to AI teammates",
+          "summary": "Confident and modern, with a plain, direct voice."
         },
         "proof_style": {
           "quote": "Trusted by over half of the Fortune 500 to accelerate development, securely and at scale.",
-          "summary": "Uses a large enterprise adoption figure and named testimonials from well-known people."
+          "summary": "Large-company adoption figure, plus named executive testimonials."
         },
         "claims": [
           {
             "quote": "Agents use their own computers to build, test, and demo features end to end for you to review.",
-            "summary": "Agents build, test and demo features end to end for review."
-          },
-          {
-            "quote": "Launch fleets of agents that work in parallel on ambitious tasks for hours or days.",
-            "summary": "Runs parallel agent fleets on long tasks."
+            "summary": "Agents build, test and demo features end to end."
           },
           {
             "quote": "Cursor runs in your terminal, collaborates in Slack, and reviews PRs in GitHub.",
-            "summary": "Works in terminal, Slack and GitHub."
+            "summary": "Runs in terminal, Slack and GitHub."
+          },
+          {
+            "quote": "Launch fleets of agents that work in parallel on ambitious tasks for hours or days.",
+            "summary": "Runs parallel agent fleets for hours or days."
           },
           {
             "quote": "Choose between every cutting-edge model from OpenAI, Anthropic, Gemini, SpaceXAI, and Cursor.",
-            "summary": "Lets users pick among many frontier models."
-          },
-          {
-            "quote": "Bots can sign in to your tools, use them just like you do, and come back with finished work.",
-            "summary": "Bots use your tools and return finished work."
+            "summary": "Offers a choice of many frontier models."
           }
         ]
       }
     }
   ],
   "comparison": {
-    "standings": [
-      {
-        "axis": "leads_with",
-        "sentence": "All 4 lead with growth. None of the pages leads with safety.",
-        "placed": [
-          {
-            "company": "you",
-            "score": 2,
-            "reading": "Clearly leads with growth",
-            "quote": {
-              "id": "you.leads_with",
-              "company": "you",
-              "quote": "Bring a new product, internal tool, or entire company to life.",
-              "summary": "Leads with building and creating new software quickly."
-            }
-          },
-          {
-            "company": "c1",
-            "score": 2,
-            "reading": "Clearly leads with growth",
-            "quote": {
-              "id": "c1.leads_with",
-              "company": "c1",
-              "quote": "Create stunning apps & websites by chatting with AI.",
-              "summary": "Leads with ease of building through simple AI chat."
-            }
-          },
-          {
-            "company": "c2",
-            "score": 1,
-            "reading": "Clearly leads with growth",
-            "quote": {
-              "id": "c2.leads_with",
-              "company": "c2",
-              "quote": "Generate working applications in minutes with AI.",
-              "summary": "Leads with speed, building apps in minutes."
-            }
-          },
-          {
-            "company": "c3",
-            "score": 1,
-            "reading": "Clearly leads with growth",
-            "quote": {
-              "id": "c3.leads_with",
-              "company": "c3",
-              "quote": "Accelerate development by handing off tasks to Cursor, while you focus on making decisions.",
-              "summary": "Leads with speed, saying work gets handed off and development accelerates."
-            }
-          }
-        ],
-        "unclear": []
-      },
-      {
-        "axis": "proof",
-        "sentence": "You and bolt.new prove their claims with numbers. The other pages don't say clearly.",
-        "placed": [
-          {
-            "company": "you",
-            "score": 9,
-            "reading": "Clearly proves its claims with numbers",
-            "quote": {
-              "id": "you.proof_style",
-              "company": "you",
-              "quote": "More than 40,000 businesses build with Lovable today.",
-              "summary": "Usage numbers and named customer stories with measured results."
-            }
-          },
-          {
-            "company": "c1",
-            "score": 8,
-            "reading": "Clearly proves its claims with numbers",
-            "quote": {
-              "id": "c1.proof_style",
-              "company": "c1",
-              "quote": "98% fewer errors",
-              "summary": "Uses a headline statistic about error reduction, plus a list of well-known brand logos."
-            }
-          }
-        ],
-        "unclear": [
-          "c2",
-          "c3"
-        ]
-      },
-      {
-        "axis": "speaks_to",
-        "sentence": "cursor.com talks to enterprises. The other pages don't say clearly.",
-        "placed": [
-          {
-            "company": "c3",
-            "score": 9,
-            "reading": "Clearly talks to enterprises",
-            "quote": {
-              "id": "c3.proof_style",
-              "company": "c3",
-              "quote": "Trusted by over half of the Fortune 500 to accelerate development, securely and at scale.",
-              "summary": "Uses a large enterprise adoption figure and named testimonials from well-known people."
-            }
-          }
-        ],
-        "unclear": [
-          "you",
-          "c1",
-          "c2"
-        ]
-      },
-      {
-        "axis": "tone",
-        "sentence": "cursor.com sounds playful. The other pages don't say clearly.",
-        "placed": [
-          {
-            "company": "c3",
-            "score": 2,
-            "reading": "Clearly sounds playful",
-            "quote": {
-              "id": "c3.tone",
-              "company": "c3",
-              "quote": "It just spread like wildfire, all the best builders were using Cursor.",
-              "summary": "Confident and bold, with enthusiastic energy."
-            }
-          }
-        ],
-        "unclear": [
-          "you",
-          "c1",
-          "c2"
-        ]
-      }
-    ],
     "rows": [
       {
-        "label": "Hosting and backend included",
+        "label": "Enterprise-grade scalable infrastructure",
         "companies": [
           "you",
           "c1"
         ],
         "quotes": {
           "you": {
-            "id": "you.claim3",
+            "id": "you.claim7",
             "company": "you",
-            "quote": "Lovable runs your hosting, SSL, and backend infrastructure.",
-            "summary": "Runs hosting, SSL and backend infrastructure for customers."
+            "quote": "Lovable runs on enterprise-grade infrastructure so you can create full-stack software that scales.",
+            "summary": "Offers enterprise-grade infrastructure for full-stack software that scales."
           },
           "c1": {
             "id": "c1.claim4",
             "company": "c1",
             "quote": "Bolt Cloud gives you enterprise-grade backend infrastructure — including hosting, databases, integrations, and more.",
-            "summary": "Provides hosting, databases and integrations in one backend."
+            "summary": "Provides backend infrastructure including hosting, databases and integrations."
           }
         }
       },
       {
-        "label": "Build and launch fast",
-        "companies": [
-          "c1",
-          "c2"
-        ],
-        "quotes": {
-          "c2": {
-            "id": "c2.claim1",
-            "company": "c2",
-            "quote": "Generate working applications in minutes with AI.",
-            "summary": "Generates working apps in minutes with AI."
-          },
-          "c1": {
-            "id": "c1.claim7",
-            "company": "c1",
-            "quote": "Launch a full business in days, not months. From landing page to product, all in one flow.",
-            "summary": "Lets users launch a full business from landing page to product in one flow."
-          }
-        }
-      },
-      {
-        "label": "Pick from many AI models",
-        "companies": [
-          "c1",
-          "c3"
-        ],
-        "quotes": {
-          "c1": {
-            "id": "c1.claim1",
-            "company": "c1",
-            "quote": "Bolt automatically routes to the right model for each task, balancing quality and cost.",
-            "summary": "Automatically picks the best AI model for each task."
-          },
-          "c3": {
-            "id": "c3.claim4",
-            "company": "c3",
-            "quote": "Choose between every cutting-edge model from OpenAI, Anthropic, Gemini, SpaceXAI, and Cursor.",
-            "summary": "Lets users pick among many frontier models."
-          }
-        }
-      },
-      {
-        "label": "Works with GitHub and team tools",
-        "companies": [
-          "c2",
-          "c3"
-        ],
-        "quotes": {
-          "c2": {
-            "id": "c2.claim3",
-            "company": "c2",
-            "quote": "Connect to GitHub and push code directly to your repository.",
-            "summary": "Syncs and pushes code to a GitHub repository."
-          },
-          "c3": {
-            "id": "c3.claim3",
-            "company": "c3",
-            "quote": "Cursor runs in your terminal, collaborates in Slack, and reviews PRs in GitHub.",
-            "summary": "Works in terminal, Slack and GitHub."
-          }
-        }
-      },
-      {
-        "label": "Reusable design systems",
-        "companies": [
-          "c1",
-          "c2"
-        ],
-        "quotes": {
-          "c1": {
-            "id": "c1.claim8",
-            "company": "c1",
-            "quote": "Build with design system",
-            "summary": "Lets users build on a design system for on-brand results."
-          },
-          "c2": {
-            "id": "c2.claim6",
-            "company": "c2",
-            "quote": "Define colors, typography, and styles that you can use across projects.",
-            "summary": "Creates design systems reusable across projects."
-          }
-        }
-      },
-      {
-        "label": "Cross-platform building",
+        "label": "Integrations without coding",
         "companies": [
           "you",
           "c2"
-        ],
-        "quotes": {
-          "you": {
-            "id": "you.claim6",
-            "company": "you",
-            "quote": "Build and manage projects on web, desktop, and mobile, or from your favorite tools.",
-            "summary": "Lets users build and manage projects across web, desktop and mobile."
-          },
-          "c2": {
-            "id": "c2.claim8",
-            "company": "c2",
-            "quote": "Build anywhere with the v0 iOS app. Design on the go.",
-            "summary": "Builds and designs from an iOS app on mobile."
-          }
-        }
-      },
-      {
-        "label": "Go live in seconds",
-        "companies": [
-          "c2"
-        ],
-        "quotes": {
-          "c2": {
-            "id": "c2.claim2",
-            "company": "c2",
-            "quote": "Publish as live websites in seconds.",
-            "summary": "Publishes apps as live websites in seconds."
-          }
-        }
-      },
-      {
-        "label": "Autonomous agents do the work",
-        "companies": [
-          "c3"
-        ],
-        "quotes": {
-          "c3": {
-            "id": "c3.claim1",
-            "company": "c3",
-            "quote": "Agents use their own computers to build, test, and demo features end to end for you to review.",
-            "summary": "Agents build, test and demo features end to end for review."
-          }
-        }
-      }
-    ],
-    "hiddenRows": 9,
-    "allRows": [
-      {
-        "label": "Hosting and backend included",
-        "companies": [
-          "you",
-          "c1"
-        ],
-        "quotes": {
-          "you": {
-            "id": "you.claim3",
-            "company": "you",
-            "quote": "Lovable runs your hosting, SSL, and backend infrastructure.",
-            "summary": "Runs hosting, SSL and backend infrastructure for customers."
-          },
-          "c1": {
-            "id": "c1.claim4",
-            "company": "c1",
-            "quote": "Bolt Cloud gives you enterprise-grade backend infrastructure — including hosting, databases, integrations, and more.",
-            "summary": "Provides hosting, databases and integrations in one backend."
-          }
-        }
-      },
-      {
-        "label": "Build and launch fast",
-        "companies": [
-          "c1",
-          "c2"
-        ],
-        "quotes": {
-          "c2": {
-            "id": "c2.claim1",
-            "company": "c2",
-            "quote": "Generate working applications in minutes with AI.",
-            "summary": "Generates working apps in minutes with AI."
-          },
-          "c1": {
-            "id": "c1.claim7",
-            "company": "c1",
-            "quote": "Launch a full business in days, not months. From landing page to product, all in one flow.",
-            "summary": "Lets users launch a full business from landing page to product in one flow."
-          }
-        }
-      },
-      {
-        "label": "Pick from many AI models",
-        "companies": [
-          "c1",
-          "c3"
-        ],
-        "quotes": {
-          "c1": {
-            "id": "c1.claim1",
-            "company": "c1",
-            "quote": "Bolt automatically routes to the right model for each task, balancing quality and cost.",
-            "summary": "Automatically picks the best AI model for each task."
-          },
-          "c3": {
-            "id": "c3.claim4",
-            "company": "c3",
-            "quote": "Choose between every cutting-edge model from OpenAI, Anthropic, Gemini, SpaceXAI, and Cursor.",
-            "summary": "Lets users pick among many frontier models."
-          }
-        }
-      },
-      {
-        "label": "Works with GitHub and team tools",
-        "companies": [
-          "c2",
-          "c3"
-        ],
-        "quotes": {
-          "c2": {
-            "id": "c2.claim3",
-            "company": "c2",
-            "quote": "Connect to GitHub and push code directly to your repository.",
-            "summary": "Syncs and pushes code to a GitHub repository."
-          },
-          "c3": {
-            "id": "c3.claim3",
-            "company": "c3",
-            "quote": "Cursor runs in your terminal, collaborates in Slack, and reviews PRs in GitHub.",
-            "summary": "Works in terminal, Slack and GitHub."
-          }
-        }
-      },
-      {
-        "label": "Reusable design systems",
-        "companies": [
-          "c1",
-          "c2"
-        ],
-        "quotes": {
-          "c1": {
-            "id": "c1.claim8",
-            "company": "c1",
-            "quote": "Build with design system",
-            "summary": "Lets users build on a design system for on-brand results."
-          },
-          "c2": {
-            "id": "c2.claim6",
-            "company": "c2",
-            "quote": "Define colors, typography, and styles that you can use across projects.",
-            "summary": "Creates design systems reusable across projects."
-          }
-        }
-      },
-      {
-        "label": "Cross-platform building",
-        "companies": [
-          "you",
-          "c2"
-        ],
-        "quotes": {
-          "you": {
-            "id": "you.claim6",
-            "company": "you",
-            "quote": "Build and manage projects on web, desktop, and mobile, or from your favorite tools.",
-            "summary": "Lets users build and manage projects across web, desktop and mobile."
-          },
-          "c2": {
-            "id": "c2.claim8",
-            "company": "c2",
-            "quote": "Build anywhere with the v0 iOS app. Design on the go.",
-            "summary": "Builds and designs from an iOS app on mobile."
-          }
-        }
-      },
-      {
-        "label": "Go live in seconds",
-        "companies": [
-          "c2"
-        ],
-        "quotes": {
-          "c2": {
-            "id": "c2.claim2",
-            "company": "c2",
-            "quote": "Publish as live websites in seconds.",
-            "summary": "Publishes apps as live websites in seconds."
-          }
-        }
-      },
-      {
-        "label": "Autonomous agents do the work",
-        "companies": [
-          "c3"
-        ],
-        "quotes": {
-          "c3": {
-            "id": "c3.claim1",
-            "company": "c3",
-            "quote": "Agents use their own computers to build, test, and demo features end to end for you to review.",
-            "summary": "Agents build, test and demo features end to end for review."
-          }
-        }
-      },
-      {
-        "label": "Works without integration code",
-        "companies": [
-          "you"
         ],
         "quotes": {
           "you": {
@@ -709,25 +303,73 @@
             "company": "you",
             "quote": "No integration code to write or maintain.",
             "summary": "Connects to the tools a team already uses without integration code."
+          },
+          "c2": {
+            "id": "c2.claim8",
+            "company": "c2",
+            "quote": "Build with your favorite tools and APIs. Automatic integration, no accounts required.",
+            "summary": "Integrates with favorite tools and APIs without accounts."
           }
         }
       },
       {
-        "label": "Automatic error fixing",
+        "label": "Managed hosting and infrastructure",
+        "companies": [
+          "you"
+        ],
+        "quotes": {
+          "you": {
+            "id": "you.claim3",
+            "company": "you",
+            "quote": "Lovable runs your hosting, SSL, and backend infrastructure.",
+            "summary": "Runs hosting, SSL, and backend infrastructure for customers."
+          }
+        }
+      },
+      {
+        "label": "Automatic best model routing",
         "companies": [
           "c1"
         ],
         "quotes": {
           "c1": {
-            "id": "c1.claim2",
+            "id": "c1.claim1",
             "company": "c1",
-            "quote": "Bolt automatically tests, refactors, and iterates to reduce errors",
-            "summary": "Automatically tests and fixes code to reduce errors."
+            "quote": "Bolt automatically routes to the right model for each task, balancing quality and cost.",
+            "summary": "Picks the best AI model for each task while balancing quality and cost."
           }
         }
       },
       {
-        "label": "Payments and tax worldwide",
+        "label": "Choice of AI models",
+        "companies": [
+          "c3"
+        ],
+        "quotes": {
+          "c3": {
+            "id": "c3.claim4",
+            "company": "c3",
+            "quote": "Choose between every cutting-edge model from OpenAI, Anthropic, Gemini, SpaceXAI, and Cursor.",
+            "summary": "Offers a choice of many frontier models."
+          }
+        }
+      },
+      {
+        "label": "Fast AI app generation",
+        "companies": [
+          "c2"
+        ],
+        "quotes": {
+          "c2": {
+            "id": "c2.claim1",
+            "company": "c2",
+            "quote": "Generate working applications in minutes with AI.",
+            "summary": "Generates working apps quickly with AI."
+          }
+        }
+      },
+      {
+        "label": "Global payments and tax handling",
         "companies": [
           "you"
         ],
@@ -736,12 +378,197 @@
             "id": "you.claim2",
             "company": "you",
             "quote": "Local payments, currency conversion, and tax compliance handled in 200+ countries and territories.",
-            "summary": "Handles payments, currency and tax across many countries."
+            "summary": "Handles payments, currency conversion, and tax compliance across many countries."
           }
         }
       },
       {
-        "label": "Scale to huge projects",
+        "label": "Automated testing reduces errors",
+        "companies": [
+          "c1"
+        ],
+        "quotes": {
+          "c1": {
+            "id": "c1.claim2",
+            "company": "c1",
+            "quote": "Bolt automatically tests, refactors, and iterates to reduce errors",
+            "summary": "Automatically tests, refactors and iterates to cut errors."
+          }
+        }
+      }
+    ],
+    "hiddenRows": 14,
+    "allRows": [
+      {
+        "label": "Enterprise-grade scalable infrastructure",
+        "companies": [
+          "you",
+          "c1"
+        ],
+        "quotes": {
+          "you": {
+            "id": "you.claim7",
+            "company": "you",
+            "quote": "Lovable runs on enterprise-grade infrastructure so you can create full-stack software that scales.",
+            "summary": "Offers enterprise-grade infrastructure for full-stack software that scales."
+          },
+          "c1": {
+            "id": "c1.claim4",
+            "company": "c1",
+            "quote": "Bolt Cloud gives you enterprise-grade backend infrastructure — including hosting, databases, integrations, and more.",
+            "summary": "Provides backend infrastructure including hosting, databases and integrations."
+          }
+        }
+      },
+      {
+        "label": "Integrations without coding",
+        "companies": [
+          "you",
+          "c2"
+        ],
+        "quotes": {
+          "you": {
+            "id": "you.claim1",
+            "company": "you",
+            "quote": "No integration code to write or maintain.",
+            "summary": "Connects to the tools a team already uses without integration code."
+          },
+          "c2": {
+            "id": "c2.claim8",
+            "company": "c2",
+            "quote": "Build with your favorite tools and APIs. Automatic integration, no accounts required.",
+            "summary": "Integrates with favorite tools and APIs without accounts."
+          }
+        }
+      },
+      {
+        "label": "Managed hosting and infrastructure",
+        "companies": [
+          "you"
+        ],
+        "quotes": {
+          "you": {
+            "id": "you.claim3",
+            "company": "you",
+            "quote": "Lovable runs your hosting, SSL, and backend infrastructure.",
+            "summary": "Runs hosting, SSL, and backend infrastructure for customers."
+          }
+        }
+      },
+      {
+        "label": "Automatic best model routing",
+        "companies": [
+          "c1"
+        ],
+        "quotes": {
+          "c1": {
+            "id": "c1.claim1",
+            "company": "c1",
+            "quote": "Bolt automatically routes to the right model for each task, balancing quality and cost.",
+            "summary": "Picks the best AI model for each task while balancing quality and cost."
+          }
+        }
+      },
+      {
+        "label": "Choice of AI models",
+        "companies": [
+          "c3"
+        ],
+        "quotes": {
+          "c3": {
+            "id": "c3.claim4",
+            "company": "c3",
+            "quote": "Choose between every cutting-edge model from OpenAI, Anthropic, Gemini, SpaceXAI, and Cursor.",
+            "summary": "Offers a choice of many frontier models."
+          }
+        }
+      },
+      {
+        "label": "Fast AI app generation",
+        "companies": [
+          "c2"
+        ],
+        "quotes": {
+          "c2": {
+            "id": "c2.claim1",
+            "company": "c2",
+            "quote": "Generate working applications in minutes with AI.",
+            "summary": "Generates working apps quickly with AI."
+          }
+        }
+      },
+      {
+        "label": "Global payments and tax handling",
+        "companies": [
+          "you"
+        ],
+        "quotes": {
+          "you": {
+            "id": "you.claim2",
+            "company": "you",
+            "quote": "Local payments, currency conversion, and tax compliance handled in 200+ countries and territories.",
+            "summary": "Handles payments, currency conversion, and tax compliance across many countries."
+          }
+        }
+      },
+      {
+        "label": "Automated testing reduces errors",
+        "companies": [
+          "c1"
+        ],
+        "quotes": {
+          "c1": {
+            "id": "c1.claim2",
+            "company": "c1",
+            "quote": "Bolt automatically tests, refactors, and iterates to reduce errors",
+            "summary": "Automatically tests, refactors and iterates to cut errors."
+          }
+        }
+      },
+      {
+        "label": "Instant publishing and deployment",
+        "companies": [
+          "c2"
+        ],
+        "quotes": {
+          "c2": {
+            "id": "c2.claim2",
+            "company": "c2",
+            "quote": "Publish as live websites in seconds.",
+            "summary": "Publishes apps as live websites in seconds."
+          }
+        }
+      },
+      {
+        "label": "Works in terminal and Slack",
+        "companies": [
+          "c3"
+        ],
+        "quotes": {
+          "c3": {
+            "id": "c3.claim2",
+            "company": "c3",
+            "quote": "Cursor runs in your terminal, collaborates in Slack, and reviews PRs in GitHub.",
+            "summary": "Runs in terminal, Slack and GitHub."
+          }
+        }
+      },
+      {
+        "label": "Customers own code and data",
+        "companies": [
+          "you"
+        ],
+        "quotes": {
+          "you": {
+            "id": "you.claim4",
+            "company": "you",
+            "quote": "Your code and data stay yours.",
+            "summary": "Says customers keep ownership of their code and data."
+          }
+        }
+      },
+      {
+        "label": "Handles much larger projects",
         "companies": [
           "c1"
         ],
@@ -750,7 +577,63 @@
             "id": "c1.claim3",
             "company": "c1",
             "quote": "Bolt handles projects 1,000 times larger than before.",
-            "summary": "Handles projects far larger than before."
+            "summary": "Handles projects about 1,000 times larger than before."
+          }
+        }
+      },
+      {
+        "label": "GitHub code sync",
+        "companies": [
+          "c2"
+        ],
+        "quotes": {
+          "c2": {
+            "id": "c2.claim3",
+            "company": "c2",
+            "quote": "Connect to GitHub and push code directly to your repository.",
+            "summary": "Syncs and pushes code to GitHub repositories."
+          }
+        }
+      },
+      {
+        "label": "Parallel agent fleets",
+        "companies": [
+          "c3"
+        ],
+        "quotes": {
+          "c3": {
+            "id": "c3.claim3",
+            "company": "c3",
+            "quote": "Launch fleets of agents that work in parallel on ambitious tasks for hours or days.",
+            "summary": "Runs parallel agent fleets for hours or days."
+          }
+        }
+      },
+      {
+        "label": "Security and compliance tooling",
+        "companies": [
+          "you"
+        ],
+        "quotes": {
+          "you": {
+            "id": "you.claim5",
+            "company": "you",
+            "quote": "Meet security and compliance requirements with automatic scans and audit logs.",
+            "summary": "Provides automatic security scans and audit logs for compliance."
+          }
+        }
+      },
+      {
+        "label": "Unlimited databases",
+        "companies": [
+          "c1"
+        ],
+        "quotes": {
+          "c1": {
+            "id": "c1.claim5",
+            "company": "c1",
+            "quote": "Unlimited databases",
+            "summary": "Offers unlimited databases."
           }
         }
       },
@@ -764,40 +647,68 @@
             "id": "c2.claim5",
             "company": "c2",
             "quote": "Fine-tune every detail with visual controls and live preview.",
-            "summary": "Edits designs with visual controls and live preview."
+            "summary": "Offers visual design mode with live preview."
           }
         }
       },
       {
-        "label": "Code and data ownership",
+        "label": "Build on any platform",
         "companies": [
           "you"
         ],
         "quotes": {
           "you": {
-            "id": "you.claim4",
+            "id": "you.claim6",
             "company": "you",
-            "quote": "Your code and data stay yours.",
-            "summary": "Customers keep ownership of their code and data."
+            "quote": "Build and manage projects on web, desktop, and mobile, or from your favorite tools.",
+            "summary": "Lets users build and manage projects across web, desktop, and mobile."
           }
         }
       },
       {
-        "label": "SEO from day one",
+        "label": "Built-in user authentication",
         "companies": [
           "c1"
         ],
         "quotes": {
           "c1": {
-            "id": "c1.claim5",
+            "id": "c1.claim6",
             "company": "c1",
-            "quote": "SEO optimization so your project ranks from day one.",
-            "summary": "Includes SEO optimization from the start."
+            "quote": "User Management & Authentication",
+            "summary": "Includes user management and authentication."
           }
         }
       },
       {
-        "label": "AI planning and databases",
+        "label": "Reusable design systems",
+        "companies": [
+          "c2"
+        ],
+        "quotes": {
+          "c2": {
+            "id": "c2.claim6",
+            "company": "c2",
+            "quote": "Define colors, typography, and styles that you can use across projects.",
+            "summary": "Creates design systems reusable across projects."
+          }
+        }
+      },
+      {
+        "label": "SEO ranking from day one",
+        "companies": [
+          "c1"
+        ],
+        "quotes": {
+          "c1": {
+            "id": "c1.claim7",
+            "company": "c1",
+            "quote": "SEO optimization so your project ranks from day one.",
+            "summary": "Optimizes projects for search ranking from the start."
+          }
+        }
+      },
+      {
+        "label": "Plans tasks while building",
         "companies": [
           "c2"
         ],
@@ -809,20 +720,70 @@
             "summary": "Plans tasks and connects to databases while building."
           }
         }
+      }
+    ],
+    "closeness": [
+      {
+        "company": "c1",
+        "shared": [
+          0
+        ],
+        "onlyYou": [
+          1,
+          2,
+          6,
+          10,
+          14,
+          17
+        ],
+        "onlyThem": [
+          3,
+          7,
+          11,
+          15,
+          18,
+          20
+        ]
       },
       {
-        "label": "Security and compliance tools",
-        "companies": [
-          "you"
+        "company": "c2",
+        "shared": [
+          1
         ],
-        "quotes": {
-          "you": {
-            "id": "you.claim5",
-            "company": "you",
-            "quote": "Meet security and compliance requirements with automatic scans and audit logs.",
-            "summary": "Provides automatic security scans and audit logs."
-          }
-        }
+        "onlyYou": [
+          0,
+          2,
+          6,
+          10,
+          14,
+          17
+        ],
+        "onlyThem": [
+          5,
+          8,
+          12,
+          16,
+          19,
+          21
+        ]
+      },
+      {
+        "company": "c3",
+        "shared": [],
+        "onlyYou": [
+          0,
+          1,
+          2,
+          6,
+          10,
+          14,
+          17
+        ],
+        "onlyThem": [
+          4,
+          9,
+          13
+        ]
       }
     ],
     "theySayYouDont": [
@@ -830,30 +791,30 @@
         "company": "c1",
         "edges": [
           {
-            "label": "Scale to huge projects",
+            "label": "Automatic best model routing",
+            "quote": {
+              "id": "c1.claim1",
+              "company": "c1",
+              "quote": "Bolt automatically routes to the right model for each task, balancing quality and cost.",
+              "summary": "Picks the best AI model for each task while balancing quality and cost."
+            }
+          },
+          {
+            "label": "Handles much larger projects",
             "quote": {
               "id": "c1.claim3",
               "company": "c1",
               "quote": "Bolt handles projects 1,000 times larger than before.",
-              "summary": "Handles projects far larger than before."
+              "summary": "Handles projects about 1,000 times larger than before."
             }
           },
           {
-            "label": "Automatic error fixing",
+            "label": "SEO ranking from day one",
             "quote": {
-              "id": "c1.claim2",
-              "company": "c1",
-              "quote": "Bolt automatically tests, refactors, and iterates to reduce errors",
-              "summary": "Automatically tests and fixes code to reduce errors."
-            }
-          },
-          {
-            "label": "SEO from day one",
-            "quote": {
-              "id": "c1.claim5",
+              "id": "c1.claim7",
               "company": "c1",
               "quote": "SEO optimization so your project ranks from day one.",
-              "summary": "Includes SEO optimization from the start."
+              "summary": "Optimizes projects for search ranking from the start."
             }
           }
         ]
@@ -862,7 +823,16 @@
         "company": "c2",
         "edges": [
           {
-            "label": "Go live in seconds",
+            "label": "Fast AI app generation",
+            "quote": {
+              "id": "c2.claim1",
+              "company": "c2",
+              "quote": "Generate working applications in minutes with AI.",
+              "summary": "Generates working apps quickly with AI."
+            }
+          },
+          {
+            "label": "Instant publishing and deployment",
             "quote": {
               "id": "c2.claim2",
               "company": "c2",
@@ -871,21 +841,12 @@
             }
           },
           {
-            "label": "Works with GitHub and team tools",
+            "label": "Visual editing with live preview",
             "quote": {
-              "id": "c2.claim3",
+              "id": "c2.claim5",
               "company": "c2",
-              "quote": "Connect to GitHub and push code directly to your repository.",
-              "summary": "Syncs and pushes code to a GitHub repository."
-            }
-          },
-          {
-            "label": "AI planning and databases",
-            "quote": {
-              "id": "c2.claim7",
-              "company": "c2",
-              "quote": "v0 plans, creates tasks, and connects to databases as it builds.",
-              "summary": "Plans tasks and connects to databases while building."
+              "quote": "Fine-tune every detail with visual controls and live preview.",
+              "summary": "Offers visual design mode with live preview."
             }
           }
         ]
@@ -894,60 +855,58 @@
         "company": "c3",
         "edges": [
           {
-            "label": "Autonomous agents do the work",
+            "label": "Parallel agent fleets",
             "quote": {
-              "id": "c3.claim1",
+              "id": "c3.claim3",
               "company": "c3",
-              "quote": "Agents use their own computers to build, test, and demo features end to end for you to review.",
-              "summary": "Agents build, test and demo features end to end for review."
+              "quote": "Launch fleets of agents that work in parallel on ambitious tasks for hours or days.",
+              "summary": "Runs parallel agent fleets for hours or days."
             }
           },
           {
-            "label": "Pick from many AI models",
+            "label": "Choice of AI models",
             "quote": {
               "id": "c3.claim4",
               "company": "c3",
               "quote": "Choose between every cutting-edge model from OpenAI, Anthropic, Gemini, SpaceXAI, and Cursor.",
-              "summary": "Lets users pick among many frontier models."
+              "summary": "Offers a choice of many frontier models."
             }
           },
           {
-            "label": "Works with GitHub and team tools",
+            "label": "Works in terminal and Slack",
             "quote": {
-              "id": "c3.claim3",
+              "id": "c3.claim2",
               "company": "c3",
               "quote": "Cursor runs in your terminal, collaborates in Slack, and reviews PRs in GitHub.",
-              "summary": "Works in terminal, Slack and GitHub."
+              "summary": "Runs in terminal, Slack and GitHub."
             }
           }
         ]
       }
     ],
     "dropped": [
-      "placement you/tone: the check said quote \"you.tone\" doesn't show \"Clearly sounds playful\"",
-      "placement c1/tone: the check said quote \"c1.tone\" doesn't show \"Leans toward sounding playful\"",
-      "placement c2/tone: the check said quote \"c2.tone\" doesn't show \"Leans toward sounding playful\"",
-      "placement c2/proof: the check said quote \"c2.proof_style\" doesn't show \"Leans toward proving claims with numbers\"",
-      "placement c3/proof: the check said quote \"c3.proof_style\" doesn't show \"Leans toward proving claims with numbers\""
+      "group 1: the check said c1's quote \"Hosting with analytics & custom domains\" doesn't make the claim \"Managed hosting and infrastructure\" (The quote mentions hosting alongside analytics and custom domains, which states hosting is offered but not that it is managed infrastructure.)",
+      "group 8: the check said you's quote \"Read the story\" doesn't make the claim \"Customer success stories\" (The quote 'Read the story' is a call to action with no indication of customer success content beyond the link text itself.)",
+      "group 11: the check said c3's quote \"Agents use their own computers to build, test, and demo features end to end for you to review.\" doesn't make the claim \"Automated testing reduces errors\" (The quote describes agents building and testing features end to end, but does not say this reduces errors.)"
     ]
   },
   "usage": {
-    "input_tokens": 13338,
-    "output_tokens": 6969,
-    "cost_usd": 0.0048183,
+    "input_tokens": 12478,
+    "output_tokens": 7231,
+    "cost_usd": 0.0048633,
     "calls": 6
   },
   "versions": {
     "model": "claude-haiku-5-5",
-    "extraction": "v4",
-    "comparison": "v5"
+    "extraction": "v5",
+    "comparison": "v6"
   },
   "timings": {
-    "fetch_ms": 795,
-    "extract_ms": 5544,
-    "compare_ms": 18199,
-    "check_ms": 2555,
-    "total_ms": 27129
+    "fetch_ms": 670,
+    "extract_ms": 4033,
+    "compare_ms": 14102,
+    "check_ms": 5772,
+    "total_ms": 24611
   },
   "example": true
 }

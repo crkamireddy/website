@@ -49,20 +49,50 @@ q { quotes: '"' '"' "'" "'"; }
 .results h2 { margin-top: 2.5rem; }
 .caption { color: var(--muted); font-size: 0.9375rem; margin: -0.5rem 0 1rem; }
 
-/* The quote shown after tapping a dot or cell. */
-.detail { margin-top: 0.75rem; font-size: 0.9375rem; }
-.detail:empty { display: none; }
-.detail .who-said { font-weight: 600; }
-.detail .reading { font-weight: 600; margin-top: 0.5rem; }
 .quote { display: block; margin: 0.25rem 0 0.5rem; padding-left: 0.75rem; border-left: 3px solid var(--accent); }
 
-/* Where everyone stands: one line per axis, quotes open underneath. */
-.standings { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
-.standing { padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
-.standing-axis { font-size: 0.8125rem; color: var(--muted); margin-bottom: 0.15rem; }
-.standing-sentence { font-weight: 600; }
-.standing-quotes { margin-top: 0.5rem; font-size: 0.9375rem; }
-.standing-quotes .who-said { margin-top: 0.4rem; }
+/* How close each competitor is: one bar per competitor, split into only you,
+   both, only them. Colors match the dots (teal = you, ink = them); "both" is
+   a gray between them. Every part also shows its count, so color is never
+   the only cue. Dark mode gets its own steps, not an automatic flip. */
+.close-chart {
+  --only-you: var(--accent); --only-you-ink: #ffffff;
+  --both: #a3aaa8;           --both-ink: #1c1c1c;
+  --only-them: var(--text);  --only-them-ink: var(--bg);
+}
+@media (prefers-color-scheme: dark) {
+  .close-chart { --only-you-ink: #141615; --both: #5c6361; --both-ink: #e9e9e6; }
+}
+.close-legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.875rem; color: var(--muted); margin-bottom: 0.5rem; }
+.close-legend .swatch { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 3px; margin-right: 0.4rem; vertical-align: -0.05rem; }
+.swatch.only-you { background: var(--only-you); }
+.swatch.both { background: var(--both); }
+.swatch.only-them { background: var(--only-them); }
+.close-row { padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
+.close-row:first-child { border-top: 1px solid var(--line); }
+.close-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; margin-bottom: 0.4rem; }
+.close-name { font-weight: 600; }
+/* 2px gaps between parts; the bar's ends are rounded. */
+.close-bar { display: flex; gap: 2px; height: 1.9rem; }
+.close-part {
+  flex-basis: 0; min-width: 1.9rem;
+  font: inherit; font-size: 0.875rem; font-weight: 600;
+  border: 0; padding: 0; cursor: pointer;
+}
+.close-part:first-child { border-radius: 4px 0 0 4px; }
+.close-part:last-child { border-radius: 0 4px 4px 0; }
+.close-part:only-child { border-radius: 4px; }
+.close-part.only-you { background: var(--only-you); color: var(--only-you-ink); }
+.close-part.both { background: var(--both); color: var(--both-ink); }
+.close-part.only-them { background: var(--only-them); color: var(--only-them-ink); }
+.close-part[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; position: relative; }
+.close-part:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.close-detail { margin-top: 0.75rem; font-size: 0.9375rem; }
+.close-detail > .who-said { font-weight: 600; }
+.close-claims { list-style: none; padding: 0; margin: 0.25rem 0 0; }
+.close-claims li { padding: 0.4rem 0; }
+.close-claim { font-weight: 600; }
+.close-claims .who-said { color: var(--muted); font-size: 0.875rem; margin-top: 0.2rem; }
 
 /* Tables scroll sideways on phones instead of squeezing. */
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -96,13 +126,6 @@ th.you { color: var(--accent); }
 .side { min-width: 100%; }
 .side th[scope="row"] { position: sticky; left: 0; background: var(--bg); font-weight: 600; min-width: 6.5rem; }
 .side td { min-width: 11rem; }
-.cell-button {
-  font: inherit; color: inherit; text-align: left;
-  background: none; border: 0; padding: 0; cursor: pointer;
-  text-decoration: underline dotted var(--muted);
-  text-underline-offset: 3px;
-}
-.cell-button[aria-expanded="true"] { text-decoration-color: var(--accent); }
 .cell-quote { display: block; margin-top: 0.35rem; color: var(--muted); padding-left: 0.6rem; border-left: 3px solid var(--accent); }
 .empty { color: var(--muted); }
 

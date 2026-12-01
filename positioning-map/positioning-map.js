@@ -24,15 +24,6 @@ const TURNSTILE_SITE_KEY = LOCAL
 // a saved real run (example.json), so the click is instant and free.
 const EXAMPLE_URLS = ["lovable.dev", "bolt.new", "v0.app", "cursor.com"];
 
-// Names of the 4 axes, matching the Worker's menu (compare.ts). The sentences
-// and readings themselves come from the Worker.
-const AXES = {
-  speaks_to: { label: "Speaks to" },
-  leads_with: { label: "Leads with" },
-  tone: { label: "Tone" },
-  proof: { label: "Proof" },
-};
-
 // Rows of the side-by-side table.
 const FIELDS = [
   ["speaks_to", "Speaks to"],
@@ -72,11 +63,6 @@ function quoteEl(text) {
 function setMessage(text, kind = "") {
   formMessage.textContent = text;
   formMessage.className = `form-message ${kind}`;
-}
-
-// "lovable.dev" -> "lovable"; keeps names short enough for phone columns.
-function shortName(site) {
-  return site.split(".")[0];
 }
 
 // ---------- Turnstile ----------
@@ -242,55 +228,93 @@ document.getElementById("copy").addEventListener("click", async () => {
 
 // ---------- Drawing the results ----------
 
+// Each company's name as its page writes it ("WorkWhile"). The Worker falls
+// back to the site when the page doesn't show a name it could check.
+function namesOf(companies) {
+  return Object.fromEntries(companies.map((c) => [c.id, c.name ?? c.site]));
+}
+
 function showResults(result, isExample) {
   lastResult = result;
-  const sites = Object.fromEntries(result.companies.map((c) => [c.id, c.site]));
+  const names = namesOf(result.companies);
   document.getElementById("example-note").hidden = !isExample;
-  drawStandings(result.comparison.standings, sites);
-  drawWho(result.comparison.rows, result.companies);
-  drawSide(result.companies);
-  drawEdges(result.comparison.theySayYouDont, sites);
+  drawCloseness(result.comparison, result.companies, names);
+  drawWho(result.comparison.rows, result.companies, names);
+  drawSide(result.companies, names);
+  drawEdges(result.comparison.theySayYouDont, names);
   resultsEl.hidden = false;
   resultsEl.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-// Where everyone stands: one sentence per axis. Tapping it shows each
-// company's checked reading and the quote behind it.
-function drawStandings(standings, sites) {
-  const list = document.getElementById("standings");
-  list.replaceChildren();
-  for (const st of standings) {
-    const details = el("div", { class: "standing-quotes" });
-    details.hidden = true;
-    for (const p of st.placed) {
-      details.append(
-        el("div", { class: "who-said", text: `${sites[p.company]}${p.company === "you" ? " (you)" : ""}: ${p.reading}` }),
-        quoteEl(p.quote.quote),
-      );
-    }
-    if (st.unclear.length) {
-      details.append(el("div", { class: "muted small", text: `Doesn't say clearly: ${st.unclear.map((c) => sites[c]).join(", ")}.` }));
-    }
-    let sentence;
-    if (st.placed.length) {
-      sentence = el("button", { type: "button", class: "cell-button standing-sentence", "aria-expanded": "false", text: st.sentence });
-      sentence.addEventListener("click", () => {
-        details.hidden = !details.hidden;
-        sentence.setAttribute("aria-expanded", String(!details.hidden));
+// How close each competitor is: one bar per competitor, closest first. The
+// bar splits every checked claim on the two pages into three parts: only you,
+// both, only them. Tapping a part lists those claims and their quotes under
+// the bar. Every part also shows its count in text, so color is never the
+// only way to read it.
+function drawCloseness(comparison, companies, names) {
+  const wrap = document.getElementById("closeness");
+  wrap.replaceChildren();
+  const rows = comparison.allRows;
+  if (!rows.length) {
+    wrap.append(el("p", { class: "muted", text: "No claims passed the check, so there's nothing to compare." }));
+    return;
+  }
+  const you = names.you;
+  for (const c of comparison.closeness) {
+    const them = names[c.company];
+    const parts = [
+      { key: "only-you", ids: c.onlyYou, title: `Only ${you} says`, short: `Only ${you}` },
+      { key: "both", ids: c.shared, title: `Both say`, short: "Both" },
+      { key: "only-them", ids: c.onlyThem, title: `Only ${them} says`, short: `Only ${them}` },
+    ];
+    const total = parts.reduce((n, p) => n + p.ids.length, 0);
+    const head = el("div", { class: "close-head" },
+      el("span", { class: "close-name", text: them }),
+      el("span", { class: "muted small", text: `${c.shared.length} of ${total} claims in common` }));
+    const bar = el("div", { class: "close-bar" });
+    const detail = el("div", { class: "close-detail" });
+    detail.hidden = true;
+    const buttons = [];
+    for (const p of parts) {
+      if (!p.ids.length) continue;
+      const b = el("button", {
+        type: "button",
+        class: `close-part ${p.key}`,
+        style: `flex-grow: ${p.ids.length}`,
+        "aria-pressed": "false",
+        "aria-label": `${p.title}: ${p.ids.length} claim${p.ids.length === 1 ? "" : "s"}`,
+        title: `${p.short}: ${p.ids.length}`,
+        text: String(p.ids.length),
       });
-    } else {
-      sentence = el("span", { class: "muted", text: st.sentence });
+      b.addEventListener("click", () => {
+        const wasOpen = b.getAttribute("aria-pressed") === "true";
+        buttons.forEach((x) => x.setAttribute("aria-pressed", "false"));
+        detail.hidden = wasOpen;
+        if (wasOpen) return;
+        b.setAttribute("aria-pressed", "true");
+        const list = el("ul", { class: "close-claims" });
+        for (const i of p.ids) {
+          const r = rows[i];
+          const who = p.key === "both" ? ["you", c.company] : p.key === "only-you" ? ["you"] : [c.company];
+          const item = el("li", {}, el("div", { class: "close-claim", text: r.label }));
+          for (const id of who) item.append(el("div", { class: "who-said", text: `${names[id]}:` }), quoteEl(r.quotes[id].quote));
+          list.append(item);
+        }
+        detail.replaceChildren(el("div", { class: "who-said", text: `${p.title}:` }), list);
+      });
+      buttons.push(b);
+      bar.append(b);
     }
-    list.append(el("li", { class: "standing" }, el("div", { class: "standing-axis", text: AXES[st.axis].label }), sentence, details));
+    wrap.append(el("div", { class: "close-row" }, head, bar, detail));
   }
 }
 
 // Who says what: a dot per company per claim. Tapping a dot opens a row right
 // under that claim with the quote; tapping it again (or another dot) closes it.
-function drawWho(rows, companies) {
+function drawWho(rows, companies, names) {
   const table = document.getElementById("who");
   const head = el("tr", {}, el("th", { scope: "col" }, el("span", { class: "muted small", text: "Claim" })));
-  for (const c of companies) head.append(el("th", { scope: "col", class: c.id === "you" ? "you" : "", title: c.site, text: shortName(c.site) }));
+  for (const c of companies) head.append(el("th", { scope: "col", class: c.id === "you" ? "you" : "", title: c.site, text: names[c.id] }));
   const body = el("tbody");
   const buttons = [];
   let openRow = null; // the quote row currently shown, if any
@@ -300,7 +324,7 @@ function drawWho(rows, companies) {
       const td = el("td");
       const q = r.quotes[c.id];
       if (q) {
-        const b = el("button", { type: "button", class: `dot-button${c.id === "you" ? " you" : ""}`, "aria-pressed": "false", "aria-label": `${c.site}: ${r.label}` });
+        const b = el("button", { type: "button", class: `dot-button${c.id === "you" ? " you" : ""}`, "aria-pressed": "false", "aria-label": `${names[c.id]}: ${r.label}` });
         b.addEventListener("click", () => {
           const wasOpen = b.getAttribute("aria-pressed") === "true";
           buttons.forEach((x) => x.setAttribute("aria-pressed", "false"));
@@ -309,7 +333,7 @@ function drawWho(rows, companies) {
           if (wasOpen) return;
           b.setAttribute("aria-pressed", "true");
           const cell = el("td", { colspan: String(companies.length + 1) },
-            el("div", { class: "who-said", text: `${c.site}${c.id === "you" ? " (you)" : ""} says:` }),
+            el("div", { class: "who-said", text: `${names[c.id]}${c.id === "you" ? " (you)" : ""} says:` }),
             quoteEl(q.quote));
           openRow = el("tr", { class: "who-quote-row" }, cell);
           tr.after(openRow);
@@ -324,28 +348,19 @@ function drawWho(rows, companies) {
   table.replaceChildren(el("thead", {}, head), body);
 }
 
-function drawSide(companies) {
+// Side by side: Claude's summary of each field, with the quote behind it.
+function drawSide(companies, names) {
   const table = document.getElementById("side");
   const head = el("tr", {}, el("th", { scope: "col" }));
-  for (const c of companies) head.append(el("th", { scope: "col", class: c.id === "you" ? "you" : "", text: c.site + (c.id === "you" ? " (you)" : "") }));
+  for (const c of companies) head.append(el("th", { scope: "col", class: c.id === "you" ? "you" : "", text: names[c.id] + (c.id === "you" ? " (you)" : "") }));
   const body = el("tbody");
   for (const [key, name] of FIELDS) {
     const tr = el("tr", {}, el("th", { scope: "row", text: name }));
     for (const c of companies) {
       const f = c.fields[key];
       const td = el("td");
-      if (!f) {
-        td.append(el("span", { class: "empty", text: "Not on the page" }));
-      } else {
-        const b = el("button", { type: "button", class: "cell-button", "aria-expanded": "false", text: f.summary });
-        const q = el("q", { class: "cell-quote", text: f.quote });
-        q.hidden = true;
-        b.addEventListener("click", () => {
-          q.hidden = !q.hidden;
-          b.setAttribute("aria-expanded", String(!q.hidden));
-        });
-        td.append(b, q);
-      }
+      if (!f) td.append(el("span", { class: "empty", text: "Not on the page" }));
+      else td.append(el("div", { text: f.summary }), el("q", { class: "cell-quote", text: f.quote }));
       tr.append(td);
     }
     body.append(tr);
@@ -353,11 +368,11 @@ function drawSide(companies) {
   table.replaceChildren(el("thead", {}, head), body);
 }
 
-function drawEdges(theySayYouDont, sites) {
+function drawEdges(theySayYouDont, names) {
   const wrap = document.getElementById("edges");
   wrap.replaceChildren();
   for (const t of theySayYouDont) {
-    wrap.append(el("h3", { class: "edge-company", text: sites[t.company] }));
+    wrap.append(el("h3", { class: "edge-company", text: names[t.company] }));
     if (!t.edges.length) {
       wrap.append(el("p", { class: "muted", text: "Nothing on this page that yours doesn't also say." }));
       continue;
@@ -372,19 +387,20 @@ function drawEdges(theySayYouDont, sites) {
 
 function resultsAsText(result) {
   if (!result) return "";
-  const sites = Object.fromEntries(result.companies.map((c) => [c.id, c.site]));
-  const name = (id) => sites[id] + (id === "you" ? " (you)" : "");
+  const names = namesOf(result.companies);
+  const name = (id) => names[id] + (id === "you" ? " (you)" : "");
+  const cmp = result.comparison;
   const lines = [`Positioning Map: ${result.companies.map((c) => name(c.id)).join(", ")}`, ""];
-  lines.push("Where everyone stands");
-  for (const st of result.comparison.standings) {
-    lines.push(`- ${AXES[st.axis].label}: ${st.sentence}`);
-    for (const p of st.placed) lines.push(`    ${sites[p.company]}: ${p.reading}, "${p.quote.quote}"`);
+  lines.push("How close each competitor is");
+  for (const c of cmp.closeness) {
+    const total = c.shared.length + c.onlyYou.length + c.onlyThem.length;
+    lines.push(`- ${names[c.company]}: ${c.shared.length} of ${total} claims in common (only ${names.you}: ${c.onlyYou.length}, both: ${c.shared.length}, only ${names[c.company]}: ${c.onlyThem.length})`);
+    for (const i of c.shared) lines.push(`    both: ${cmp.allRows[i].label}`);
   }
-  lines.push("");
-  lines.push("Who says what");
-  for (const r of result.comparison.rows) {
+  lines.push("", "Who says what");
+  for (const r of cmp.rows) {
     lines.push(`- ${r.label}: ${r.companies.map(name).join(", ")}`);
-    for (const id of r.companies) lines.push(`    ${sites[id]}: "${r.quotes[id].quote}"`);
+    for (const id of r.companies) lines.push(`    ${names[id]}: "${r.quotes[id].quote}"`);
   }
   lines.push("", "Side by side");
   for (const c of result.companies) {
@@ -395,8 +411,8 @@ function resultsAsText(result) {
     }
   }
   lines.push("", "What they say that you don't");
-  for (const t of result.comparison.theySayYouDont) {
-    lines.push(sites[t.company]);
+  for (const t of cmp.theySayYouDont) {
+    lines.push(names[t.company]);
     for (const e of t.edges) lines.push(`  - ${e.label}: "${e.quote.quote}"`);
   }
   lines.push("", `Made with ${location.origin}${location.pathname}`);
