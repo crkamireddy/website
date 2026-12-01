@@ -148,8 +148,37 @@ function showUser(text) {
   return body.parentElement;
 }
 
-function fillAssistant(body, text, finished) {
+// Each reply ends with a hint for the reply box (see the Worker's
+// web-instructions.md): <<<BOX: what to type next>>>. The page hides it from
+// the chat and shows it as the box's placeholder.
+const BOX_HINT = /\n?<<<BOX:([^\n]*?)>>>\s*$/;
+// While a reply streams in, the hint arrives a few characters at a time. Hide
+// any unfinished piece of it ("<<", "<<<BO", "<<<BOX: The na") until it's done.
+const PARTIAL_BOX_HINT = /\n?<{1,3}(?:B(?:O(?:X(?::[^\n]*)?)?)?)?$/;
+
+function splitHint(text) {
+  const match = text.match(BOX_HINT);
+  if (match) return { text: text.slice(0, match.index), hint: match[1].trim() || null };
+  return { text: text.replace(PARTIAL_BOX_HINT, ""), hint: null };
+}
+
+const FIRST_PLACEHOLDER = input.placeholder; // the one written in index.html
+const DEFAULT_PLACEHOLDER = "Type your answer here.";
+const LIMIT_PLACEHOLDER = "This conversation has reached its length limit. Download your guide or start over.";
+
+// The box's grey hint text follows the conversation: the opening prompt before
+// the first message, then whatever Claude's latest reply asked for.
+function updatePlaceholder() {
+  const last = messages[messages.length - 1];
+  if (messages.length >= MAX_MESSAGES) input.placeholder = LIMIT_PLACEHOLDER;
+  else if (!last) input.placeholder = FIRST_PLACEHOLDER;
+  else if (last.role === "assistant") input.placeholder = splitHint(textOf(last.content)).hint ?? DEFAULT_PLACEHOLDER;
+  else input.placeholder = DEFAULT_PLACEHOLDER;
+}
+
+function fillAssistant(body, fullText, finished) {
   body.replaceChildren();
+  const { text } = splitHint(fullText);
   const parts = splitGuide(text);
   if (parts.before.trim()) body.append(...renderMarkdown(parts.before));
   if (parts.guide !== null) {
@@ -207,9 +236,7 @@ function setBusy(value) {
   busy = value;
   sendButton.disabled = value;
   input.disabled = value || messages.length >= MAX_MESSAGES;
-  if (messages.length >= MAX_MESSAGES) {
-    input.placeholder = "This conversation has reached its length limit. Download your guide or start over.";
-  }
+  updatePlaceholder();
 }
 
 async function send(text) {
