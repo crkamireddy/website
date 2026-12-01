@@ -15,11 +15,11 @@
 /* ---------- Conversation ---------- */
 .chat {
   margin: 2rem 0 1rem;
-  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
 }
 .message {
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--line);
   overflow-wrap: anywhere;
 }
 .message .who {
@@ -27,7 +27,26 @@
   color: var(--muted);
   margin-bottom: 0.25rem;
 }
-.message.user .body { white-space: pre-wrap; }
+
+/* Your turns: right-aligned bubble, tinted with the accent color.
+   color-mix keeps the tint right in both light and dark mode. */
+.message.user {
+  align-self: flex-end;
+  max-width: 80%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.message.user .body {
+  white-space: pre-wrap;
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+  border-radius: 14px 14px 4px 14px;
+  padding: 0.6rem 0.9rem;
+}
+
+/* Voice Guide's turns: left-aligned, full width, no bubble, so long
+   replies and tables stay easy to read. */
+.message.assistant { align-self: stretch; }
 .message .body > :first-child { margin-top: 0; }
 .message .body > :last-child { margin-bottom: 0; }
 .message .body p { margin: 0 0 0.75rem; }
