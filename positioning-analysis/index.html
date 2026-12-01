@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Positioning Analysis · Cat R. Kamireddy</title>
+  <meta name="description" content="Compare your homepage with 2 or 3 competitors': who says what, what only you say, and what they say that you don't.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="positioning-map.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="site-name" href="../index.html">Cat R. Kamireddy</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../projects.html">Projects</a>
+        <a href="../experience.html">Experience</a>
+        <a href="../about.html">About</a>
+        <a href="https://www.linkedin.com/in/catkamireddy/">LinkedIn ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Positioning Analysis</h1>
+    <p class="lede">See what your homepage says next to your competitors'.</p>
+
+    <form id="compare-form" class="compare-form" novalidate>
+      <div class="field" data-index="0">
+        <label for="url-0">Your homepage</label>
+        <input id="url-0" type="text" inputmode="url" autocomplete="off" placeholder="yourcompany.com" required>
+      </div>
+      <div class="field" data-index="1">
+        <label for="url-1">Competitor 1</label>
+        <input id="url-1" type="text" inputmode="url" autocomplete="off" placeholder="competitor.com" required>
+      </div>
+      <div class="field" data-index="2">
+        <label for="url-2">Competitor 2</label>
+        <input id="url-2" type="text" inputmode="url" autocomplete="off" placeholder="competitor.com" required>
+      </div>
+      <div class="field" data-index="3">
+        <label for="url-3">Competitor 3 <span class="muted small">(optional)</span></label>
+        <input id="url-3" type="text" inputmode="url" autocomplete="off" placeholder="competitor.com">
+      </div>
+
+      <!-- Cloudflare's check that you're a person. -->
+      <div id="turnstile-check" class="turnstile"></div>
+
+      <div class="form-row">
+        <button type="submit" id="compare" class="button">Compare</button>
+        <a href="#" id="try-example">Try an example</a>
+      </div>
+      <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+    </form>
+
+    <!-- Results appear here. -->
+    <div id="results" class="results" hidden>
+      <p id="example-note" class="muted small" hidden>Example: Lovable as "you", compared with Bolt, v0 and Cursor. Saved from a real run.</p>
+
+      <section class="own-chart" aria-labelledby="close-title">
+        <h2 id="close-title">What's yours, what's shared</h2>
+        <p class="caption">Your themes, compared with the pages above. Tap a theme to see the quotes.</p>
+        <div id="closeness"></div>
+      </section>
+
+      <section aria-labelledby="who-title">
+        <h2 id="who-title">Who says what</h2>
+        <p class="caption">Tap a dot to see the quote.</p>
+        <div class="table-scroll"><table id="who" class="who"></table></div>
+      </section>
+
+      <section aria-labelledby="side-title">
+        <h2 id="side-title">Side by side</h2>
+        <p class="caption">Tap a cell to see the quote.</p>
+        <div class="table-scroll"><table id="side" class="side"></table></div>
+      </section>
+
+      <section aria-labelledby="edges-title">
+        <h2 id="edges-title">What they say that you don't</h2>
+        <div id="edges"></div>
+      </section>
+
+      <div class="form-row results-actions">
+        <button type="button" id="restart" class="button-quiet">Start over</button>
+      </div>
+
+      <section class="how" aria-labelledby="how-title">
+        <h3 id="how-title">How this works</h3>
+        <p class="muted small">The tool reads the text on each homepage. Claude (Haiku) pulls out who each page speaks to, what it promises, how it sounds and what it claims. Then Claude (Sonnet) groups the claims into themes, and Haiku checks that each quote fits its theme. Every quote you see was checked word for word against the page it came from. Anything that didn't match was dropped. Nothing you enter is stored.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      © 2026 Cat R. Kamireddy · <a href="https://www.linkedin.com/in/catkamireddy/">LinkedIn ↗</a>
+    </div>
+  </footer>
+
+  <script src="positioning-map.js"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad" async defer></script>
+  <!-- Cloudflare Web Analytics: cookieless visit counts, read by /admin. The token is public by design. -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "62c23d77f9214eeeaff887e779476430"}'></script>
+</body>
+</html>
