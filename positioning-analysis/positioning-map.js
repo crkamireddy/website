@@ -236,7 +236,9 @@ function showResults(result, isExample) {
   const names = namesOf(result.companies);
   document.getElementById("example-note").hidden = !isExample;
   drawOwnership(result.comparison, result.companies, names);
-  drawWho(result.comparison.rows, result.companies, names);
+  // Every theme, so the grid can't leave out one the summary above names.
+  // Results saved before allRows existed only have rows.
+  drawWho(result.comparison.allRows ?? result.comparison.rows, result.companies, names);
   drawSide(result.companies, names);
   drawEdges(result.comparison.theySayYouDont, names);
   resultsEl.hidden = false;
@@ -326,6 +328,9 @@ function listOf(items) {
 
 // Who says what: a dot per company per claim. Tapping a dot opens a row right
 // under that claim with the quote; tapping it again (or another dot) closes it.
+// The first WHO_ROWS themes show; "Show N more themes" opens the rest (Cat,
+// 2026-12-01). Same order as the Worker's 8 `rows`, so the first 8 match.
+const WHO_ROWS = 8;
 function drawWho(rows, companies, names) {
   const table = document.getElementById("who");
   const head = el("tr", {}, el("th", { scope: "col" }, el("span", { class: "muted small", text: "Theme" })));
@@ -333,8 +338,10 @@ function drawWho(rows, companies, names) {
   const body = el("tbody");
   const buttons = [];
   let openRow = null; // the quote row currently shown, if any
+  const extraRows = []; // rows past WHO_ROWS, hidden until "Show more"
   for (const r of rows) {
     const tr = el("tr", {}, el("th", { scope: "row", text: r.label }));
+    if (body.children.length >= WHO_ROWS) { tr.hidden = true; extraRows.push(tr); }
     for (const c of companies) {
       const td = el("td");
       const qs = quotesOf(r.quotes[c.id]);
@@ -361,6 +368,25 @@ function drawWho(rows, companies, names) {
     body.append(tr);
   }
   table.replaceChildren(el("thead", {}, head), body);
+
+  const more = document.getElementById("who-more");
+  const n = extraRows.length;
+  const label = (open) => (open ? "Show fewer" : `Show ${n} more ${n === 1 ? "theme" : "themes"}`);
+  more.hidden = n === 0;
+  more.setAttribute("aria-expanded", "false");
+  more.textContent = label(false);
+  more.onclick = () => {
+    const open = more.getAttribute("aria-expanded") !== "true";
+    extraRows.forEach((tr) => { tr.hidden = !open; });
+    // Closing: drop a quote left open under a row that's now hidden.
+    if (!open && openRow?.previousElementSibling?.hidden) {
+      openRow.remove();
+      openRow = null;
+      buttons.forEach((x) => x.setAttribute("aria-pressed", "false"));
+    }
+    more.setAttribute("aria-expanded", String(open));
+    more.textContent = label(open);
+  };
 }
 
 // Side by side: Claude's summary of each field. Tapping it opens the quote

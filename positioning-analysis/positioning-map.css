@@ -138,3 +138,6 @@ th.you { color: var(--accent); }
 .results-actions { margin-top: 2.5rem; }
 .how { margin-top: 2rem; }
 .how h3 { font-size: 1rem; }
+
+/* Who says what: opens the themes past the first 8. */
+.who-more { margin-top: 0.75rem; }
