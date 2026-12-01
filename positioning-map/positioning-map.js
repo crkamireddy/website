@@ -59,6 +59,15 @@ function quoteEl(text) {
   return el("q", { class: "quote", text });
 }
 
+// A company's quotes in a theme. Since comparison v7 a theme can hold several
+// quotes per company (a list); results saved before then hold one (an
+// object), such as an old example.json or an example the Worker kept from
+// the day before. Both work.
+function quotesOf(value) {
+  if (Array.isArray(value)) return value;
+  return value ? [value] : [];
+}
+
 function setMessage(text, kind = "") {
   formMessage.textContent = text;
   formMessage.className = `form-message ${kind}`;
@@ -256,7 +265,7 @@ function drawCloseness(comparison, companies, names) {
     const total = parts.reduce((n, p) => n + p.ids.length, 0);
     const head = el("div", { class: "close-head" },
       el("span", { class: "close-name", text: them }),
-      el("span", { class: "muted small", text: `${c.shared.length} of ${total} claims in common` }));
+      el("span", { class: "muted small", text: `${c.shared.length} of ${total} themes in common` }));
     const bar = el("div", { class: "close-bar" });
     const detail = el("div", { class: "close-detail" });
     detail.hidden = true;
@@ -268,7 +277,7 @@ function drawCloseness(comparison, companies, names) {
         class: `close-part ${p.key}`,
         style: `flex-grow: ${p.ids.length}`,
         "aria-pressed": "false",
-        "aria-label": `${p.title}: ${p.ids.length} claim${p.ids.length === 1 ? "" : "s"}`,
+        "aria-label": `${p.title}: ${p.ids.length} theme${p.ids.length === 1 ? "" : "s"}`,
         title: `${p.short}: ${p.ids.length}`,
         text: String(p.ids.length),
       });
@@ -283,7 +292,10 @@ function drawCloseness(comparison, companies, names) {
           const r = rows[i];
           const who = p.key === "both" ? ["you", c.company] : p.key === "only-you" ? ["you"] : [c.company];
           const item = el("li", {}, el("div", { class: "close-claim", text: r.label }));
-          for (const id of who) item.append(el("div", { class: "who-said", text: `${names[id]}:` }), quoteEl(r.quotes[id].quote));
+          for (const id of who) {
+            item.append(el("div", { class: "who-said", text: `${names[id]}:` }));
+            for (const q of quotesOf(r.quotes[id])) item.append(quoteEl(q.quote));
+          }
           list.append(item);
         }
         detail.replaceChildren(el("div", { class: "who-said", text: `${p.title}:` }), list);
@@ -299,7 +311,7 @@ function drawCloseness(comparison, companies, names) {
 // under that claim with the quote; tapping it again (or another dot) closes it.
 function drawWho(rows, companies, names) {
   const table = document.getElementById("who");
-  const head = el("tr", {}, el("th", { scope: "col" }, el("span", { class: "muted small", text: "Claim" })));
+  const head = el("tr", {}, el("th", { scope: "col" }, el("span", { class: "muted small", text: "Theme" })));
   for (const c of companies) head.append(el("th", { scope: "col", class: c.id === "you" ? "you" : "", title: c.site, text: names[c.id] }));
   const body = el("tbody");
   const buttons = [];
@@ -308,8 +320,8 @@ function drawWho(rows, companies, names) {
     const tr = el("tr", {}, el("th", { scope: "row", text: r.label }));
     for (const c of companies) {
       const td = el("td");
-      const q = r.quotes[c.id];
-      if (q) {
+      const qs = quotesOf(r.quotes[c.id]);
+      if (qs.length) {
         const b = el("button", { type: "button", class: `dot-button${c.id === "you" ? " you" : ""}`, "aria-pressed": "false", "aria-label": `${names[c.id]}: ${r.label}` });
         b.addEventListener("click", () => {
           const wasOpen = b.getAttribute("aria-pressed") === "true";
@@ -320,7 +332,7 @@ function drawWho(rows, companies, names) {
           b.setAttribute("aria-pressed", "true");
           const cell = el("td", { colspan: String(companies.length + 1) },
             el("div", { class: "who-said", text: `${names[c.id]}${c.id === "you" ? " (you)" : ""} says:` }),
-            quoteEl(q.quote));
+            ...qs.map((q) => quoteEl(q.quote)));
           openRow = el("tr", { class: "who-quote-row" }, cell);
           tr.after(openRow);
         });
@@ -374,10 +386,11 @@ function drawEdges(theySayYouDont, names) {
       continue;
     }
     const list = el("ul", { class: "edges-list" });
-    // Same as Side by side: tap a claim to open its quote underneath.
+    // Same as Side by side: tap a theme to open its quotes underneath.
     for (const e of t.edges) {
       const b = el("button", { type: "button", class: "cell-button", "aria-expanded": "false", text: e.label });
-      const q = quoteEl(e.quote.quote);
+      // e.quotes since comparison v7; e.quote in results saved before.
+      const q = el("div", { class: "edge-quotes" }, ...quotesOf(e.quotes ?? e.quote).map((x) => quoteEl(x.quote)));
       q.hidden = true;
       b.addEventListener("click", () => {
         q.hidden = !q.hidden;
