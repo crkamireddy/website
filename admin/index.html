@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Admin · Cat R. Kamireddy</title>
   <!-- Just for Cat. Keep it out of search results. The page itself holds no
-       data: it asks the Voice Guide Worker, which only answers with the key. -->
+       data: it asks the Voice Guide Worker, which only answers with Cat's passphrase. -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,7 +21,7 @@
       <a class="site-name" href="../index.html">Cat R. Kamireddy</a>
       <nav class="site-nav" aria-label="Admin">
         <button type="button" class="link-button" id="refresh" hidden>Refresh</button>
-        <button type="button" class="link-button" id="forget" hidden>Forget key</button>
+        <button type="button" class="link-button" id="forget" hidden>Forget password</button>
       </nav>
     </div>
   </header>
@@ -31,10 +31,10 @@
     <p class="muted" id="status">Loading…</p>
 
     <form id="key-form" class="key-form" hidden>
-      <label for="key">Admin key</label>
-      <p class="muted">The long key you set on the Voice Guide Worker. This browser remembers it.</p>
+      <label for="key">Password</label>
+      <p class="muted">Your admin passphrase. This browser remembers it.</p>
       <div class="key-row">
-        <input id="key" type="password" autocomplete="off" spellcheck="false" required>
+        <input id="key" name="password" type="password" autocomplete="current-password" spellcheck="false" required>
         <button type="submit">Show stats</button>
       </div>
       <p class="error" id="key-error" hidden></p>

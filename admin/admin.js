@@ -1,8 +1,8 @@
 // The /admin page: Cat's private numbers for catkamireddy.com.
 //
 // This file is public, like everything on GitHub Pages, and holds no data. It
-// asks the Voice Guide Worker for the numbers, sending the admin key Cat pastes
-// in. Without the right key the Worker answers "Not found".
+// asks the Voice Guide Worker for the numbers, sending the passphrase Cat types
+// in (the Worker's ADMIN_KEY). Without it the Worker answers "Not found".
 // See voice-guide-skill/web/worker/src/admin.ts.
 
 const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
@@ -69,7 +69,7 @@ async function load() {
   }
   if (response.status === 404) {
     forgetKey();
-    return askForKey("That key didn't work.");
+    return askForKey("That password didn't work.");
   }
   if (!response.ok) {
     statusEl.textContent = `The Worker answered ${response.status}. Try again in a minute.`;
