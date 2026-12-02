@@ -378,13 +378,17 @@ function insightOf(strength, competitors, names) {
   return `${listOf(leaders)} ${verb(leaders, "puts", "put")} this up front; on your page it's a side point.`;
 }
 
-// Why a quote counts as strong or not, in words, under the quote. Facts first
-// (a heading on the page, one of the company's top 2 claims), then the
-// check's judgment if it was only a passing mention.
+// Why a quote counts as strong or not, in words, under the quote. The heading
+// it leads with first (the quote itself when it's a heading, or a heading
+// above it the check said is about the theme), then one of the company's top
+// 2 claims, then the check's judgment if it was only a passing mention.
+// Results saved before heading chains (2026-12-02) have no `headings`, so
+// they keep the old "Heading on the page" tag.
 function whyTags(q) {
   if (q.rank == null) return null; // saved before strength existed
   const tags = [];
-  if (q.heading) tags.push("Heading on the page");
+  if (q.leadHeading) tags.push(`Leads with it: “${q.leadHeading}”`);
+  else if (q.heading && !q.headings) tags.push("Heading on the page");
   if (q.rank <= 2) tags.push("One of its top 2 claims");
   if (q.focus === "passing") tags.push("Mentions it in passing");
   if (!tags.length) return null;
