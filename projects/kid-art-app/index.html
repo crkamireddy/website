@@ -69,7 +69,7 @@
         </ul>
         <div class="prompt">
           <div class="prompt-head"><span>Prompt to paste</span><button type="button" class="copy">Copy</button></div>
-<pre class="prompt-text">I want to build a small, private, phone-friendly web app for saving my kids' artwork. Before writing any code, interview me, then write SPEC.md. The app has two jobs, in this order: (1) capturing a piece takes under ten seconds: take or pick a photo, tap which kid, save, with the date taken from the photo's EXIF data and falling back to today; (2) looking back is fun: a gallery filterable by kid and year, plus a "Show me one" random-piece button. It's for <mark>[NUMBER]</mark> adults in one household, on <mark>[PHONE TYPES]</mark>, and is never public. Ask me for my kids' names for the picker. Removing a piece only hides it, and the app goes onto the phones as a home-screen icon. Include a "Later" list for anything that isn't needed today, and a "Rigor budget": no test suite, and if something fails twice, pick the simpler option. Then start DECISIONS.md and log every "which one" choice in it (storage, hosting, access), with the reason.</pre>
+<pre class="prompt-text">I want to build a small, private, phone-friendly web app for saving my kids' artwork. Before writing any code, interview me, then write SPEC.md. The app has two jobs, in this order: (1) capturing a piece takes under ten seconds: take or pick a photo, tap which kid, save, with the date taken from the photo's EXIF data and falling back to today; (2) looking back is fun: a gallery filterable by kid and year, plus a "Show me one" random-piece button. It's for <mark>[NUMBER OF ADULTS]</mark> adults in <mark>[NUMBER OF HOUSEHOLDS]</mark> household(s), on <mark>[PHONE TYPES]</mark>, and is never public. Ask me for my kids' names for the picker. Removing a piece only hides it, and the app goes onto the phones as a home-screen icon. Include a "Later" list for anything that isn't needed today, and a "Rigor budget": no test suite, and if something fails twice, pick the simpler option. Then start DECISIONS.md and log every "which one" choice in it (storage, hosting, access), with the reason.</pre>
         </div>
       </li>
 
@@ -143,7 +143,7 @@
       <li class="step">
         <h3>6. Make it 3D <span class="optional">(optional)</span></h3>
         <p>You'll need an image-model API key on a paid account. The agent will add the button, the model call, a toggle between the original and the 3D version, and a daily cap.</p>
-        <p class="tip"><span aria-hidden="true">💡</span> Claude can't make images (it reads them but only writes text), so this needs a second provider. I used Google's Gemini image model. GPT Image is a reasonable alternative.</p>
+        <p class="tip"><span aria-hidden="true">💡</span> Claude can draw with code (flat, cartoon-style pictures made of shapes), but it can't take a photo of a drawing and render it as a realistic 3D toy. That takes an image model, so this needs a second provider. I used Google's Gemini image model. GPT Image is a reasonable alternative.</p>
         <p class="steps-label">Steps:</p>
         <ul class="step-list">
           <li>Get an API key from Google AI Studio on a Cloud project with billing turned on. Read the current terms yourself. As I understood them, Google could use inputs and outputs from unpaid keys to improve its products. That's one more reason to stay on a paid account.</li>
