@@ -245,7 +245,7 @@ function showResults(result, isExample) {
   document.getElementById("example-note").hidden = !isExample;
   // Every theme. Results saved before allRows existed only have rows.
   const themes = result.comparison.allRows ?? result.comparison.rows;
-  document.getElementById("who-summary").textContent = summaryOf(themes, result.companies, names);
+  drawSummary(themes, result.companies, names);
   drawWho(themes, result.companies, names);
   drawSide(result.companies, names);
   drawEdges(result.comparison.theySayYouDont, names);
@@ -328,48 +328,107 @@ function listOf(items) {
   return items.length < 3 ? items.join(" and ") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
 }
 
-// The takeaway above the graph, in one or two sentences (Cat, 2026-12-02):
-// your unique selling points (themes on your page no competitor here says),
-// the closest competitor (says the most of your themes) and the furthest
-// (says the fewest). Counted from the same rows the graph draws. Ties name
-// every competitor in them; when all are equally close there's no furthest.
-// Each unique theme is said in Sonnet's plain phrase ("taking bookings for
-// services", comparison v7.1); results saved before that have none, so they
-// keep the theme names in quotation marks.
-const MAX_USPS = 3; // more are summed up as "and N more"
-function summaryOf(rows, companies, names) {
-  const competitors = companies.map((c) => c.id).filter((id) => id !== "you");
+// Summary at the top of the results (Cat, 2026-12-02): four lines worked out
+// by rule from the theme grid, no model call of its own, so each line can be
+// checked against Who says what.
+//   Where you stand apart: your themes no competitor here says, in Sonnet's
+//     plain phrases (comparison v7.1) or, in results saved before those, the
+//     theme names in quotation marks.
+//   Where it's crowded: themes on every homepage or all but one, with at
+//     least 3 companies (in a 3-company run, all three); a 2-company run gets
+//     "Where you overlap" instead.
+//   Closest competitor: says the most of your themes; furthest: the fewest.
+//   What you're not saying: themes competitors have and you don't, the most
+//     shared first, in the same plain phrases as the first line (Cat,
+//     2026-12-02); theme names with who says them in older results.
+const SUMMARY_LIST = 3; // names per line; the rest are "N more"
+const NUMBER_WORDS = ["no", "one", "two", "three", "four"];
+function executiveSummary(rows, companies, names) {
+  const ids = companies.map((c) => c.id);
+  const competitors = ids.filter((id) => id !== "you");
   const says = (r, id) => quotesOf(r.quotes[id]).length > 0;
+  const sayers = (r) => ids.filter((id) => says(r, id));
+  const nameOf = (id) => (id === "you" ? "you" : names[id]);
   const yours = rows.filter((r) => says(r, "you"));
-  if (!yours.length) return "None of your page's claims passed the check, so there's nothing to compare.";
-
-  const uniqueRows = yours.filter((r) => !competitors.some((id) => says(r, id)));
-  const plain = uniqueRows.every((r) => r.phrase);
-  const unique = uniqueRows.map((r) => (plain ? r.phrase : `“${r.label}”`));
-  const extra = unique.length > MAX_USPS ? unique.length - MAX_USPS : 0;
-  const shown = unique.slice(0, MAX_USPS);
+  if (!yours.length) return [{ label: "Summary", text: "None of your page's claims passed the check, so there's nothing to compare." }];
+  const m = yours.length;
+  const solo = competitors.length === 1 ? names[competitors[0]] : null; // the one competitor in a 2-company run
+  const upTo = (items) => (items.length > SUMMARY_LIST ? [...items.slice(0, SUMMARY_LIST), `${items.length - SUMMARY_LIST} more`] : items);
   // Phrases often hold an "and" of their own, so the last one joins with
-  // ", as well as" (Cat's example wording); quoted names join as usual.
-  const joined = !plain ? listOf(extra ? [...shown, `${extra} more`] : shown)
-    : (shown.length > 1 ? `${shown.slice(0, -1).join(", ")}, as well as ${shown.at(-1)}` : shown[0]) + (extra ? `, plus ${extra} more` : "");
-  const usp = `Your unique selling ${unique.length === 1 ? "point is" : "points are"} ${joined}`;
+  // ", as well as" on the first line and ", and" on the last (Cat's wording
+  // for each); quoted names join as usual.
+  const phrases = (list, last, extra = 0) =>
+    (list.length > 1 ? `${list.slice(0, -1).join(", ")}${list.length === 2 && last === "and" ? "" : ","} ${last} ${list.at(-1)}` : list[0]) + (extra ? `, plus ${extra} more` : "");
+  const lines = [];
 
+  // Where you stand apart.
+  const unique = yours.filter((r) => !competitors.some((id) => says(r, id)));
+  if (!unique.length) {
+    lines.push({ label: "Where you stand apart", text: `Nowhere yet: every theme on your homepage is also on ${solo ? `${solo}'s` : "a competitor's"}.` });
+  } else {
+    const plain = unique.every((r) => r.phrase);
+    const named = unique.map((r) => (plain ? r.phrase : `“${r.label}”`));
+    const shown = named.slice(0, SUMMARY_LIST);
+    const extra = named.length - shown.length;
+    const list = plain ? phrases(shown, "as well as", extra) : listOf(upTo(named));
+    const them = unique.length === 1 ? "it" : "these";
+    const others = solo ? `${solo} doesn't say ${them} on their homepage` : `no one else here says ${them} on their homepages`;
+    lines.push({ label: "Where you stand apart", text: `Only you talk about ${list}; ${others}.` });
+  }
+
+  // Where it's crowded (or, with one competitor, where you overlap).
+  if (solo) {
+    const shared = yours.filter((r) => says(r, competitors[0]));
+    lines.push({ label: "Where you overlap", text: shared.length
+      ? `You and ${solo} both talk about ${listOf(upTo(shared.map((r) => r.label)))}.`
+      : `Nowhere: you and ${solo} share no themes.` });
+  } else {
+    const least = Math.max(3, ids.length - 1);
+    const busy = rows.map((r) => ({ r, who: sayers(r) })).filter((x) => x.who.length >= least)
+      .sort((a, b) => b.who.length - a.who.length);
+    const items = busy.map(({ r, who }) => {
+      const missing = ids.filter((id) => !who.includes(id));
+      return `${r.label} (${missing.length ? `everyone but ${nameOf(missing[0])}` : "everyone"})`;
+    });
+    lines.push({ label: "Where it's crowded", text: items.length ? `${listOf(upTo(items))}.`
+      : ids.length === 3 ? "Nowhere: no theme is on all three homepages."
+      : `Nowhere: no theme is on ${NUMBER_WORDS[least] ?? least} or more of the ${NUMBER_WORDS[ids.length] ?? ids.length} homepages.` });
+  }
+
+  // Closest competitor, and the furthest.
   const count = Object.fromEntries(competitors.map((id) => [id, yours.filter((r) => says(r, id)).length]));
   const most = Math.max(...competitors.map((id) => count[id]));
   const fewest = Math.min(...competitors.map((id) => count[id]));
-  if (most === 0) return `${usp}. No competitor here says any of your themes.`;
-
   const at = (k) => competitors.filter((id) => count[id] === k).map((id) => names[id]);
-  const closest = at(most);
-  const furthest = at(fewest);
-  const close = closest.length === 1
-    ? `${closest[0]} is the closest to you, based on what's on their homepage`
-    : `${listOf(closest)} are equally close to you, based on what's on their homepages`;
-  const far = most === fewest ? ""
-    : ` ${listOf(furthest)} ${furthest.length === 1 ? "is" : "are"} the furthest from your homepage.`;
-  const start = unique.length ? `${usp}, and ${close}.`
-    : `You have no unique selling point on these pages: every theme on your homepage is also on a competitor's. ${close[0].toUpperCase()}${close.slice(1)}.`;
-  return start + far;
+  const ofYours = (k) => (m === 1 ? "your one theme" : k === m ? (m === 2 ? "both of your themes" : `all ${m} of your themes`) : `${k} of your ${m} themes`);
+  const which = (list) => (list.length === 1 ? "which says" : "which each say");
+  let closest;
+  if (most === 0) closest = "None: no competitor here says any of your themes.";
+  else if (solo) closest = `${solo}, which says ${ofYours(most)}.`;
+  else if (most === fewest) closest = `${listOf(at(most))} each say ${ofYours(most)}, so none is closer than the others.`;
+  else closest = `${listOf(at(most))}, ${which(at(most))} ${ofYours(most)}. Furthest: ${listOf(at(fewest))}, ${which(at(fewest))} ${fewest === 0 ? "none of them" : fewest}.`;
+  lines.push({ label: "Closest competitor", text: closest });
+
+  // What you're not saying.
+  const theirs = rows.filter((r) => !says(r, "you") && competitors.some((id) => says(r, id)))
+    .sort((a, b) => sayers(b).length - sayers(a).length);
+  const who = solo ?? "your competitors";
+  const talk = solo ? "talks" : "talk";
+  const k = theirs.length;
+  const top = theirs.slice(0, SUMMARY_LIST);
+  // Plain phrases when every theme named has one; else names, with who says them.
+  const item = (r) => (solo ? r.label : `${r.label} (${listOf(sayers(r).map((id) => names[id]))})`);
+  const named = top.every((r) => r.phrase) ? phrases(top.map((r) => r.phrase), "and") : listOf(top.map(item));
+  lines.push({ label: "What you're not saying", text: !k ? `Nothing: you talk about every theme ${who} ${solo ? "does" : "do"}.`
+    : k <= SUMMARY_LIST ? `${k === 1 ? "One theme" : `${NUMBER_WORDS[k][0].toUpperCase()}${NUMBER_WORDS[k].slice(1)} themes`} ${who} ${talk} about and you don't: ${named}.`
+    : `${k} themes ${who} ${talk} about and you don't, including ${named}.` });
+  return lines;
+}
+
+function drawSummary(rows, companies, names) {
+  document.getElementById("summary").replaceChildren(
+    ...executiveSummary(rows, companies, names).map(({ label, text }) => el("li", {}, el("strong", { text: `${label}: ` }), text)),
+  );
 }
 
 // Who says what: a row per theme, a dot per company that says it. Tapping a

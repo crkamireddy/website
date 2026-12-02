@@ -62,10 +62,14 @@
     <div id="results" class="results" hidden>
       <p id="example-note" class="muted small" hidden>Example: Lovable as "you", compared with Bolt, v0 and Cursor. Saved from a real run.</p>
 
+      <section class="summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Summary</h2>
+        <ul id="summary" class="summary-list"></ul>
+      </section>
+
       <section aria-labelledby="who-title">
         <h2 id="who-title">Who says what</h2>
         <p class="caption">Your themes, compared with the others.<span data-leads hidden> "Leads with it" means the company gives the theme a heading on its page, or says it in one of its top claims or in several.</span> Tap a theme to see the quotes.</p>
-        <p id="who-summary" class="who-summary"></p>
         <div class="table-scroll"><table id="who" class="who"></table></div>
         <button type="button" id="who-more" class="button-quiet who-more" aria-controls="who" aria-expanded="false" hidden></button>
       </section>
@@ -87,7 +91,7 @@
 
       <section class="how" aria-labelledby="how-title">
         <h3 id="how-title">How this works</h3>
-        <p class="muted small">The tool reads the text on each homepage. Claude (Haiku) pulls out who each page speaks to, what it promises, how it sounds and what it claims. Then Claude (Sonnet) groups the claims into themes. Then Haiku checks each quote: does it fit its theme<span data-leads hidden>, is it mainly about it or only a passing mention, and is any heading above it on the page about the theme</span>?<span data-leads hidden> The tool reads page headings, so sites without real heading tags may under-report what they lead with.</span> Results can vary a little from run to run. Every quote you see was checked word for word against the page it came from. Anything that didn't match was dropped. Nothing you enter is stored.</p>
+        <p class="muted small">The tool reads the text on each homepage. Claude (Haiku) pulls out who each page speaks to, what it promises, how it sounds and what it claims. Then Claude (Opus) groups the claims into themes. Then Haiku checks each quote: does it fit its theme<span data-leads hidden>, is it mainly about it or only a passing mention, and is any heading above it on the page about the theme</span>?<span data-leads hidden> The tool reads page headings, so sites without real heading tags may under-report what they lead with.</span> Results can vary a little from run to run. Every quote you see was checked word for word against the page it came from. Anything that didn't match was dropped. Nothing you enter is stored.</p>
       </section>
     </div>
   </main>

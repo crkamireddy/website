@@ -244,8 +244,8 @@
   "comparison": {
     "rows": [
       {
-        "label": "Building fast",
-        "phrase": "going from idea to live product quickly",
+        "label": "Build speed",
+        "phrase": "building and launching products in hours",
         "companies": [
           "you",
           "c1",
@@ -294,19 +294,6 @@
                 "Product managers"
               ],
               "focus": "main"
-            },
-            {
-              "id": "c1.claim7",
-              "company": "c1",
-              "quote": "Spin up high-performing campaign pages in hours, with SEO and hosting built in.",
-              "summary": "Lets marketers launch campaign pages in hours.",
-              "rank": 7,
-              "heading": false,
-              "headings": [
-                "Bolt gives you superpowers",
-                "Marketers"
-              ],
-              "focus": "main"
             }
           ],
           "c2": [
@@ -332,8 +319,8 @@
         }
       },
       {
-        "label": "Hosting and deployment",
-        "phrase": "running hosting and deployment for you",
+        "label": "Hosting and infrastructure",
+        "phrase": "running hosting and backend for you",
         "companies": [
           "you",
           "c1",
@@ -367,24 +354,10 @@
               "headings": [
                 "Everything you need to scale. Built in."
               ],
-              "focus": "passing"
+              "focus": "main"
             }
           ],
           "c2": [
-            {
-              "id": "c2.claim4",
-              "company": "c2",
-              "quote": "Go live instantly with one-click deployment to production in seconds.",
-              "summary": "Deploys to production with one click.",
-              "rank": 4,
-              "heading": false,
-              "headings": [
-                "Start with a template",
-                "Deploy to Vercel"
-              ],
-              "focus": "main",
-              "leadHeading": "Deploy to Vercel"
-            },
             {
               "id": "c2.claim6",
               "company": "c2",
@@ -395,23 +368,22 @@
               "headings": [
                 "Start building with v0"
               ],
-              "focus": "main"
+              "focus": "passing"
             }
           ]
         },
         "strength": {
           "you": "strong",
           "c1": "mentioned",
-          "c2": "strong"
+          "c2": "mentioned"
         }
       },
       {
         "label": "Tool integrations",
-        "phrase": "connecting with the tools you already use",
+        "phrase": "connecting the tools you already use",
         "companies": [
           "you",
-          "c2",
-          "c3"
+          "c2"
         ],
         "quotes": {
           "you": [
@@ -428,19 +400,6 @@
               ],
               "focus": "main",
               "leadHeading": "Your app stack, connected"
-            },
-            {
-              "id": "you.claim5",
-              "company": "you",
-              "quote": "Build and manage projects on web, desktop, and mobile, or from your favorite tools.",
-              "summary": "Lets users build and manage projects across web, desktop, and mobile.",
-              "rank": 5,
-              "heading": false,
-              "headings": [
-                "For building and beyond",
-                "Works wherever, whenever"
-              ],
-              "focus": "passing"
             }
           ],
           "c2": [
@@ -472,6 +431,36 @@
               "focus": "main",
               "leadHeading": "Sync with a repo"
             }
+          ]
+        },
+        "strength": {
+          "you": "strong",
+          "c2": "strong"
+        }
+      },
+      {
+        "label": "Cross-platform workspaces",
+        "phrase": "working from any device or tool",
+        "companies": [
+          "you",
+          "c3"
+        ],
+        "quotes": {
+          "you": [
+            {
+              "id": "you.claim5",
+              "company": "you",
+              "quote": "Build and manage projects on web, desktop, and mobile, or from your favorite tools.",
+              "summary": "Lets users build and manage projects across web, desktop, and mobile.",
+              "rank": 5,
+              "heading": false,
+              "headings": [
+                "For building and beyond",
+                "Works wherever, whenever"
+              ],
+              "focus": "main",
+              "leadHeading": "Works wherever, whenever"
+            }
           ],
           "c3": [
             {
@@ -492,32 +481,17 @@
         },
         "strength": {
           "you": "strong",
-          "c2": "strong",
           "c3": "strong"
         }
       },
       {
         "label": "Autonomous agents",
-        "phrase": "letting AI agents do finished work",
+        "phrase": "letting agents finish work on their own",
         "companies": [
           "c3"
         ],
         "quotes": {
           "c3": [
-            {
-              "id": "c3.claim1",
-              "company": "c3",
-              "quote": "Agents use their own computers to build, test, and demo features end to end for you to review.",
-              "summary": "Agents build, test and demo features end to end for review.",
-              "rank": 1,
-              "heading": false,
-              "headings": [
-                "Trusted every day by teams that build world-class software",
-                "Works autonomously, runs in parallel"
-              ],
-              "focus": "main",
-              "leadHeading": "Works autonomously, runs in parallel"
-            },
             {
               "id": "c3.claim4",
               "company": "c3",
@@ -533,18 +507,18 @@
               "leadHeading": "Build with autonomous agents"
             },
             {
-              "id": "c3.claim7",
+              "id": "c3.claim1",
               "company": "c3",
-              "quote": "Bots can sign in to your tools, use them just like you do, and come back with finished work.",
-              "summary": "Bots use your tools like you and return finished work.",
-              "rank": 7,
+              "quote": "Agents use their own computers to build, test, and demo features end to end for you to review.",
+              "summary": "Agents build, test and demo features end to end for review.",
+              "rank": 1,
               "heading": false,
               "headings": [
                 "Trusted every day by teams that build world-class software",
-                "Hand work to AI teammates"
+                "Works autonomously, runs in parallel"
               ],
               "focus": "main",
-              "leadHeading": "Hand work to AI teammates"
+              "leadHeading": "Works autonomously, runs in parallel"
             },
             {
               "id": "c3.claim2",
@@ -557,6 +531,20 @@
                 "The new way to build software."
               ],
               "focus": "passing"
+            },
+            {
+              "id": "c3.claim7",
+              "company": "c3",
+              "quote": "Bots can sign in to your tools, use them just like you do, and come back with finished work.",
+              "summary": "Bots use your tools like you and return finished work.",
+              "rank": 7,
+              "heading": false,
+              "headings": [
+                "Trusted every day by teams that build world-class software",
+                "Hand work to AI teammates"
+              ],
+              "focus": "main",
+              "leadHeading": "Hand work to AI teammates"
             }
           ]
         },
@@ -565,8 +553,35 @@
         }
       },
       {
+        "label": "Deployment",
+        "phrase": "going live with one click",
+        "companies": [
+          "c2"
+        ],
+        "quotes": {
+          "c2": [
+            {
+              "id": "c2.claim4",
+              "company": "c2",
+              "quote": "Go live instantly with one-click deployment to production in seconds.",
+              "summary": "Deploys to production with one click.",
+              "rank": 4,
+              "heading": false,
+              "headings": [
+                "Start with a template",
+                "Deploy to Vercel"
+              ],
+              "focus": "main"
+            }
+          ]
+        },
+        "strength": {
+          "c2": "mentioned"
+        }
+      },
+      {
         "label": "Security and compliance",
-        "phrase": "meeting security and compliance requirements automatically",
+        "phrase": "meeting security and compliance requirements",
         "companies": [
           "you"
         ],
@@ -593,8 +608,8 @@
         }
       },
       {
-        "label": "Reliability and scale",
-        "phrase": "handling bigger projects with fewer errors",
+        "label": "Code quality",
+        "phrase": "cutting errors on larger projects",
         "companies": [
           "c1"
         ],
@@ -612,89 +627,19 @@
                 "The best model, every time"
               ],
               "focus": "main"
-            },
-            {
-              "id": "c1.claim2",
-              "company": "c1",
-              "quote": "Bolt handles projects 1,000 times larger than before.",
-              "summary": "Handles projects far larger than before.",
-              "rank": 2,
-              "heading": false,
-              "headings": [
-                "Empowering product builders with the most powerful coding agents",
-                "Build big without breaking"
-              ],
-              "focus": "main",
-              "leadHeading": "Build big without breaking"
             }
           ]
         },
         "strength": {
           "c1": "strong"
-        }
-      },
-      {
-        "label": "Visual editing",
-        "phrase": "fine-tuning details with live preview",
-        "companies": [
-          "c2"
-        ],
-        "quotes": {
-          "c2": [
-            {
-              "id": "c2.claim5",
-              "company": "c2",
-              "quote": "Fine-tune every detail with visual controls and live preview.",
-              "summary": "Offers visual controls and live preview for editing details.",
-              "rank": 5,
-              "heading": false,
-              "headings": [
-                "Start with a template",
-                "Edit with design mode"
-              ],
-              "focus": "main",
-              "leadHeading": "Edit with design mode"
-            }
-          ]
-        },
-        "strength": {
-          "c2": "strong"
-        }
-      },
-      {
-        "label": "AI model choice",
-        "phrase": "letting you pick any AI model",
-        "companies": [
-          "c3"
-        ],
-        "quotes": {
-          "c3": [
-            {
-              "id": "c3.claim3",
-              "company": "c3",
-              "quote": "Choose between every cutting-edge model from OpenAI, Anthropic, Gemini, SpaceXAI, and Cursor.",
-              "summary": "Lets users pick among many cutting-edge AI models.",
-              "rank": 3,
-              "heading": false,
-              "headings": [
-                "Stay on the frontier",
-                "Use the best model for every task"
-              ],
-              "focus": "main",
-              "leadHeading": "Use the best model for every task"
-            }
-          ]
-        },
-        "strength": {
-          "c3": "strong"
         }
       }
     ],
-    "hiddenRows": 3,
+    "hiddenRows": 5,
     "allRows": [
       {
-        "label": "Building fast",
-        "phrase": "going from idea to live product quickly",
+        "label": "Build speed",
+        "phrase": "building and launching products in hours",
         "companies": [
           "you",
           "c1",
@@ -743,19 +688,6 @@
                 "Product managers"
               ],
               "focus": "main"
-            },
-            {
-              "id": "c1.claim7",
-              "company": "c1",
-              "quote": "Spin up high-performing campaign pages in hours, with SEO and hosting built in.",
-              "summary": "Lets marketers launch campaign pages in hours.",
-              "rank": 7,
-              "heading": false,
-              "headings": [
-                "Bolt gives you superpowers",
-                "Marketers"
-              ],
-              "focus": "main"
             }
           ],
           "c2": [
@@ -781,8 +713,8 @@
         }
       },
       {
-        "label": "Hosting and deployment",
-        "phrase": "running hosting and deployment for you",
+        "label": "Hosting and infrastructure",
+        "phrase": "running hosting and backend for you",
         "companies": [
           "you",
           "c1",
@@ -816,24 +748,10 @@
               "headings": [
                 "Everything you need to scale. Built in."
               ],
-              "focus": "passing"
+              "focus": "main"
             }
           ],
           "c2": [
-            {
-              "id": "c2.claim4",
-              "company": "c2",
-              "quote": "Go live instantly with one-click deployment to production in seconds.",
-              "summary": "Deploys to production with one click.",
-              "rank": 4,
-              "heading": false,
-              "headings": [
-                "Start with a template",
-                "Deploy to Vercel"
-              ],
-              "focus": "main",
-              "leadHeading": "Deploy to Vercel"
-            },
             {
               "id": "c2.claim6",
               "company": "c2",
@@ -844,23 +762,22 @@
               "headings": [
                 "Start building with v0"
               ],
-              "focus": "main"
+              "focus": "passing"
             }
           ]
         },
         "strength": {
           "you": "strong",
           "c1": "mentioned",
-          "c2": "strong"
+          "c2": "mentioned"
         }
       },
       {
         "label": "Tool integrations",
-        "phrase": "connecting with the tools you already use",
+        "phrase": "connecting the tools you already use",
         "companies": [
           "you",
-          "c2",
-          "c3"
+          "c2"
         ],
         "quotes": {
           "you": [
@@ -877,19 +794,6 @@
               ],
               "focus": "main",
               "leadHeading": "Your app stack, connected"
-            },
-            {
-              "id": "you.claim5",
-              "company": "you",
-              "quote": "Build and manage projects on web, desktop, and mobile, or from your favorite tools.",
-              "summary": "Lets users build and manage projects across web, desktop, and mobile.",
-              "rank": 5,
-              "heading": false,
-              "headings": [
-                "For building and beyond",
-                "Works wherever, whenever"
-              ],
-              "focus": "passing"
             }
           ],
           "c2": [
@@ -921,6 +825,36 @@
               "focus": "main",
               "leadHeading": "Sync with a repo"
             }
+          ]
+        },
+        "strength": {
+          "you": "strong",
+          "c2": "strong"
+        }
+      },
+      {
+        "label": "Cross-platform workspaces",
+        "phrase": "working from any device or tool",
+        "companies": [
+          "you",
+          "c3"
+        ],
+        "quotes": {
+          "you": [
+            {
+              "id": "you.claim5",
+              "company": "you",
+              "quote": "Build and manage projects on web, desktop, and mobile, or from your favorite tools.",
+              "summary": "Lets users build and manage projects across web, desktop, and mobile.",
+              "rank": 5,
+              "heading": false,
+              "headings": [
+                "For building and beyond",
+                "Works wherever, whenever"
+              ],
+              "focus": "main",
+              "leadHeading": "Works wherever, whenever"
+            }
           ],
           "c3": [
             {
@@ -941,32 +875,17 @@
         },
         "strength": {
           "you": "strong",
-          "c2": "strong",
           "c3": "strong"
         }
       },
       {
         "label": "Autonomous agents",
-        "phrase": "letting AI agents do finished work",
+        "phrase": "letting agents finish work on their own",
         "companies": [
           "c3"
         ],
         "quotes": {
           "c3": [
-            {
-              "id": "c3.claim1",
-              "company": "c3",
-              "quote": "Agents use their own computers to build, test, and demo features end to end for you to review.",
-              "summary": "Agents build, test and demo features end to end for review.",
-              "rank": 1,
-              "heading": false,
-              "headings": [
-                "Trusted every day by teams that build world-class software",
-                "Works autonomously, runs in parallel"
-              ],
-              "focus": "main",
-              "leadHeading": "Works autonomously, runs in parallel"
-            },
             {
               "id": "c3.claim4",
               "company": "c3",
@@ -982,18 +901,18 @@
               "leadHeading": "Build with autonomous agents"
             },
             {
-              "id": "c3.claim7",
+              "id": "c3.claim1",
               "company": "c3",
-              "quote": "Bots can sign in to your tools, use them just like you do, and come back with finished work.",
-              "summary": "Bots use your tools like you and return finished work.",
-              "rank": 7,
+              "quote": "Agents use their own computers to build, test, and demo features end to end for you to review.",
+              "summary": "Agents build, test and demo features end to end for review.",
+              "rank": 1,
               "heading": false,
               "headings": [
                 "Trusted every day by teams that build world-class software",
-                "Hand work to AI teammates"
+                "Works autonomously, runs in parallel"
               ],
               "focus": "main",
-              "leadHeading": "Hand work to AI teammates"
+              "leadHeading": "Works autonomously, runs in parallel"
             },
             {
               "id": "c3.claim2",
@@ -1006,6 +925,20 @@
                 "The new way to build software."
               ],
               "focus": "passing"
+            },
+            {
+              "id": "c3.claim7",
+              "company": "c3",
+              "quote": "Bots can sign in to your tools, use them just like you do, and come back with finished work.",
+              "summary": "Bots use your tools like you and return finished work.",
+              "rank": 7,
+              "heading": false,
+              "headings": [
+                "Trusted every day by teams that build world-class software",
+                "Hand work to AI teammates"
+              ],
+              "focus": "main",
+              "leadHeading": "Hand work to AI teammates"
             }
           ]
         },
@@ -1014,8 +947,35 @@
         }
       },
       {
+        "label": "Deployment",
+        "phrase": "going live with one click",
+        "companies": [
+          "c2"
+        ],
+        "quotes": {
+          "c2": [
+            {
+              "id": "c2.claim4",
+              "company": "c2",
+              "quote": "Go live instantly with one-click deployment to production in seconds.",
+              "summary": "Deploys to production with one click.",
+              "rank": 4,
+              "heading": false,
+              "headings": [
+                "Start with a template",
+                "Deploy to Vercel"
+              ],
+              "focus": "main"
+            }
+          ]
+        },
+        "strength": {
+          "c2": "mentioned"
+        }
+      },
+      {
         "label": "Security and compliance",
-        "phrase": "meeting security and compliance requirements automatically",
+        "phrase": "meeting security and compliance requirements",
         "companies": [
           "you"
         ],
@@ -1042,8 +1002,8 @@
         }
       },
       {
-        "label": "Reliability and scale",
-        "phrase": "handling bigger projects with fewer errors",
+        "label": "Code quality",
+        "phrase": "cutting errors on larger projects",
         "companies": [
           "c1"
         ],
@@ -1061,20 +1021,6 @@
                 "The best model, every time"
               ],
               "focus": "main"
-            },
-            {
-              "id": "c1.claim2",
-              "company": "c1",
-              "quote": "Bolt handles projects 1,000 times larger than before.",
-              "summary": "Handles projects far larger than before.",
-              "rank": 2,
-              "heading": false,
-              "headings": [
-                "Empowering product builders with the most powerful coding agents",
-                "Build big without breaking"
-              ],
-              "focus": "main",
-              "leadHeading": "Build big without breaking"
             }
           ]
         },
@@ -1083,63 +1029,7 @@
         }
       },
       {
-        "label": "Visual editing",
-        "phrase": "fine-tuning details with live preview",
-        "companies": [
-          "c2"
-        ],
-        "quotes": {
-          "c2": [
-            {
-              "id": "c2.claim5",
-              "company": "c2",
-              "quote": "Fine-tune every detail with visual controls and live preview.",
-              "summary": "Offers visual controls and live preview for editing details.",
-              "rank": 5,
-              "heading": false,
-              "headings": [
-                "Start with a template",
-                "Edit with design mode"
-              ],
-              "focus": "main",
-              "leadHeading": "Edit with design mode"
-            }
-          ]
-        },
-        "strength": {
-          "c2": "strong"
-        }
-      },
-      {
-        "label": "AI model choice",
-        "phrase": "letting you pick any AI model",
-        "companies": [
-          "c3"
-        ],
-        "quotes": {
-          "c3": [
-            {
-              "id": "c3.claim3",
-              "company": "c3",
-              "quote": "Choose between every cutting-edge model from OpenAI, Anthropic, Gemini, SpaceXAI, and Cursor.",
-              "summary": "Lets users pick among many cutting-edge AI models.",
-              "rank": 3,
-              "heading": false,
-              "headings": [
-                "Stay on the frontier",
-                "Use the best model for every task"
-              ],
-              "focus": "main",
-              "leadHeading": "Use the best model for every task"
-            }
-          ]
-        },
-        "strength": {
-          "c3": "strong"
-        }
-      },
-      {
-        "label": "Payments and tax",
+        "label": "Global payments",
         "phrase": "handling payments and tax worldwide",
         "companies": [
           "you"
@@ -1167,13 +1057,26 @@
         }
       },
       {
-        "label": "Search visibility",
-        "phrase": "getting found in search from day one",
+        "label": "SEO and marketing",
+        "phrase": "getting campaign pages ranking fast",
         "companies": [
           "c1"
         ],
         "quotes": {
           "c1": [
+            {
+              "id": "c1.claim7",
+              "company": "c1",
+              "quote": "Spin up high-performing campaign pages in hours, with SEO and hosting built in.",
+              "summary": "Lets marketers launch campaign pages in hours.",
+              "rank": 7,
+              "heading": false,
+              "headings": [
+                "Bolt gives you superpowers",
+                "Marketers"
+              ],
+              "focus": "passing"
+            },
             {
               "id": "c1.claim4",
               "company": "c1",
@@ -1194,8 +1097,64 @@
         }
       },
       {
-        "label": "Team productivity",
-        "phrase": "delivering more without adding headcount",
+        "label": "Visual editing",
+        "phrase": "fine-tuning details with live preview",
+        "companies": [
+          "c2"
+        ],
+        "quotes": {
+          "c2": [
+            {
+              "id": "c2.claim5",
+              "company": "c2",
+              "quote": "Fine-tune every detail with visual controls and live preview.",
+              "summary": "Offers visual controls and live preview for editing details.",
+              "rank": 5,
+              "heading": false,
+              "headings": [
+                "Start with a template",
+                "Edit with design mode"
+              ],
+              "focus": "main",
+              "leadHeading": "Edit with design mode"
+            }
+          ]
+        },
+        "strength": {
+          "c2": "strong"
+        }
+      },
+      {
+        "label": "AI model choice",
+        "phrase": "letting you pick any AI model",
+        "companies": [
+          "c3"
+        ],
+        "quotes": {
+          "c3": [
+            {
+              "id": "c3.claim3",
+              "company": "c3",
+              "quote": "Choose between every cutting-edge model from OpenAI, Anthropic, Gemini, SpaceXAI, and Cursor.",
+              "summary": "Lets users pick among many cutting-edge AI models.",
+              "rank": 3,
+              "heading": false,
+              "headings": [
+                "Stay on the frontier",
+                "Use the best model for every task"
+              ],
+              "focus": "main",
+              "leadHeading": "Use the best model for every task"
+            }
+          ]
+        },
+        "strength": {
+          "c3": "strong"
+        }
+      },
+      {
+        "label": "Agency scaling",
+        "phrase": "delivering more projects without hiring",
         "companies": [
           "c1"
         ],
@@ -1230,11 +1189,13 @@
           2
         ],
         "onlyYou": [
-          4,
+          3,
+          6,
           8
         ],
         "onlyThem": [
-          6
+          5,
+          10
         ]
       },
       {
@@ -1245,29 +1206,31 @@
         ],
         "onlyYou": [
           2,
-          4,
+          3,
+          6,
           8
         ],
         "onlyThem": [
-          5,
+          7,
           9,
-          10
+          12
         ]
       },
       {
         "company": "c3",
         "shared": [
-          2
+          3
         ],
         "onlyYou": [
           0,
           1,
-          4,
+          2,
+          6,
           8
         ],
         "onlyThem": [
-          3,
-          7
+          4,
+          11
         ]
       }
     ],
@@ -1276,8 +1239,39 @@
         "company": "c1",
         "edges": [
           {
-            "label": "Search visibility",
+            "label": "Code quality",
             "quotes": [
+              {
+                "id": "c1.claim1",
+                "company": "c1",
+                "quote": "98% fewer errors",
+                "summary": "Reduces errors by 98 percent through automatic testing and iteration.",
+                "rank": 1,
+                "heading": false,
+                "headings": [
+                  "Empowering product builders with the most powerful coding agents",
+                  "The best model, every time"
+                ],
+                "focus": "main"
+              }
+            ]
+          },
+          {
+            "label": "SEO and marketing",
+            "quotes": [
+              {
+                "id": "c1.claim7",
+                "company": "c1",
+                "quote": "Spin up high-performing campaign pages in hours, with SEO and hosting built in.",
+                "summary": "Lets marketers launch campaign pages in hours.",
+                "rank": 7,
+                "heading": false,
+                "headings": [
+                  "Bolt gives you superpowers",
+                  "Marketers"
+                ],
+                "focus": "passing"
+              },
               {
                 "id": "c1.claim4",
                 "company": "c1",
@@ -1294,39 +1288,7 @@
             ]
           },
           {
-            "label": "Reliability and scale",
-            "quotes": [
-              {
-                "id": "c1.claim1",
-                "company": "c1",
-                "quote": "98% fewer errors",
-                "summary": "Reduces errors by 98 percent through automatic testing and iteration.",
-                "rank": 1,
-                "heading": false,
-                "headings": [
-                  "Empowering product builders with the most powerful coding agents",
-                  "The best model, every time"
-                ],
-                "focus": "main"
-              },
-              {
-                "id": "c1.claim2",
-                "company": "c1",
-                "quote": "Bolt handles projects 1,000 times larger than before.",
-                "summary": "Handles projects far larger than before.",
-                "rank": 2,
-                "heading": false,
-                "headings": [
-                  "Empowering product builders with the most powerful coding agents",
-                  "Build big without breaking"
-                ],
-                "focus": "main",
-                "leadHeading": "Build big without breaking"
-              }
-            ]
-          },
-          {
-            "label": "Team productivity",
+            "label": "Agency scaling",
             "quotes": [
               {
                 "id": "c1.claim8",
@@ -1348,6 +1310,24 @@
       {
         "company": "c2",
         "edges": [
+          {
+            "label": "Deployment",
+            "quotes": [
+              {
+                "id": "c2.claim4",
+                "company": "c2",
+                "quote": "Go live instantly with one-click deployment to production in seconds.",
+                "summary": "Deploys to production with one click.",
+                "rank": 4,
+                "heading": false,
+                "headings": [
+                  "Start with a template",
+                  "Deploy to Vercel"
+                ],
+                "focus": "main"
+              }
+            ]
+          },
           {
             "label": "Visual editing",
             "quotes": [
@@ -1376,20 +1356,6 @@
             "label": "Autonomous agents",
             "quotes": [
               {
-                "id": "c3.claim1",
-                "company": "c3",
-                "quote": "Agents use their own computers to build, test, and demo features end to end for you to review.",
-                "summary": "Agents build, test and demo features end to end for review.",
-                "rank": 1,
-                "heading": false,
-                "headings": [
-                  "Trusted every day by teams that build world-class software",
-                  "Works autonomously, runs in parallel"
-                ],
-                "focus": "main",
-                "leadHeading": "Works autonomously, runs in parallel"
-              },
-              {
                 "id": "c3.claim4",
                 "company": "c3",
                 "quote": "Launch fleets of agents that work in parallel on ambitious tasks for hours or days.",
@@ -1404,18 +1370,18 @@
                 "leadHeading": "Build with autonomous agents"
               },
               {
-                "id": "c3.claim7",
+                "id": "c3.claim1",
                 "company": "c3",
-                "quote": "Bots can sign in to your tools, use them just like you do, and come back with finished work.",
-                "summary": "Bots use your tools like you and return finished work.",
-                "rank": 7,
+                "quote": "Agents use their own computers to build, test, and demo features end to end for you to review.",
+                "summary": "Agents build, test and demo features end to end for review.",
+                "rank": 1,
                 "heading": false,
                 "headings": [
                   "Trusted every day by teams that build world-class software",
-                  "Hand work to AI teammates"
+                  "Works autonomously, runs in parallel"
                 ],
                 "focus": "main",
-                "leadHeading": "Hand work to AI teammates"
+                "leadHeading": "Works autonomously, runs in parallel"
               },
               {
                 "id": "c3.claim2",
@@ -1428,6 +1394,20 @@
                   "The new way to build software."
                 ],
                 "focus": "passing"
+              },
+              {
+                "id": "c3.claim7",
+                "company": "c3",
+                "quote": "Bots can sign in to your tools, use them just like you do, and come back with finished work.",
+                "summary": "Bots use your tools like you and return finished work.",
+                "rank": 7,
+                "heading": false,
+                "headings": [
+                  "Trusted every day by teams that build world-class software",
+                  "Hand work to AI teammates"
+                ],
+                "focus": "main",
+                "leadHeading": "Hand work to AI teammates"
               }
             ]
           },
@@ -1454,9 +1434,10 @@
       }
     ],
     "dropped": [
-      "group 1: the check said you's quote \"New projects every week\" isn't about the theme \"Building fast\" (Frequent new projects is about output volume, not speed of building a single project; too vague.)",
-      "group 1: the check said c3's quote \"Build Live Apps in Cursor\" isn't about the theme \"Building fast\" (Building live apps in Cursor is a changelog title with no speed claim.)",
-      "group 8: the check said you's quote \"83,000 agents connected in one hub\" isn't about the theme \"Reliability and scale\" (Agent count in a hub is a vague scale figure with no reliability claim.)"
+      "group 1: the check said c3's quote \"Build Live Apps in Cursor\" isn't about the theme \"Build speed\" (Quote is a title about building live apps, with no speed content.)",
+      "group 9: the check said c1's quote \"Bolt handles projects 1,000 times larger than before.\" isn't about the theme \"Code quality\" (Quote says Bolt handles projects 1,000 times larger, which is about scale of projects rather than code quality.)",
+      "group 14: the check said you's quote \"83,000 agents connected in one hub\" isn't about the theme \"Customer proof\" (Quote is about 83,000 agents connected in a hub, which is a product statistic rather than customer proof.)",
+      "group 14: the check said you's quote \"New projects every week\" isn't about the theme \"Customer proof\" (Quote says new projects every week, which is vague and not clearly customer proof.)"
     ]
   },
   "pages": [
@@ -1493,19 +1474,20 @@
   "timings": {
     "fetch_ms": 775,
     "extract_ms": 10572,
-    "compare_ms": 10528,
-    "check_ms": 6373,
-    "total_ms": 28262
+    "compare_ms": 12569,
+    "check_ms": 6341,
+    "total_ms": 30257
   },
   "usage": {
-    "input_tokens": 17608,
-    "output_tokens": 9035,
-    "cost_usd": 0.0261846,
-    "calls": 7
+    "input_tokens": 6136,
+    "output_tokens": 3309,
+    "cost_usd": 0.0447,
+    "calls": 2,
+    "note": "Grouping (Opus) and check only. The extraction is reused from the live run of 2026-12-02 and is not counted."
   },
   "versions": {
     "model": "claude-haiku-5-5",
-    "groupingModel": "claude-sonnet-5-5",
+    "groupingModel": "claude-opus-5-5",
     "checkModel": "claude-haiku-5-5",
     "extraction": "v9",
     "comparison": "v7.1"
