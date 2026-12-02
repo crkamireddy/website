@@ -1,0 +1,119 @@
+/* ==========================================================
+   Kid Art guide only. Loads after ../../style.css, so it reuses
+   the site's tokens (--accent, --line, --muted…) and only adds
+   the pieces this how-to page needs.
+   ========================================================== */
+
+/* A faint tint for boxes, built from the accent color so it
+   follows light and dark mode on its own. color-mix blends two
+   colors: here 6% teal into the page background. */
+:root {
+  --tint: color-mix(in srgb, var(--accent) 6%, var(--bg));
+  --mark: color-mix(in srgb, var(--accent) 18%, var(--bg));
+  /* Neutral gray for the 💡 tips, so they don't look like prompt boxes. */
+  --gray: color-mix(in srgb, var(--text) 5%, var(--bg));
+}
+
+/* ---------- At a glance ----------
+   Label on the left, value on the right, like Experience's dates. */
+.facts {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  margin: 2rem 0 0;
+  border-top: 1px solid var(--line);
+}
+.facts dt,
+.facts dd {
+  margin: 0;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.facts dt { color: var(--muted); font-size: 0.9375rem; padding-top: 0.7rem; }
+
+/* ---------- Steps ---------- */
+/* The numbers are already in each heading ("1. Write…"), so hide
+   the list's own numbers. */
+.build-steps {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
+}
+.step {
+  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+}
+.step h3 { font-size: 1.375rem; margin-bottom: 0.5rem; }
+.step .optional { color: var(--muted); font-weight: 400; }
+.step p { margin: 0.5rem 0; }
+.steps-label { font-weight: 600; margin-top: 1rem !important; }
+/* disc: inside the steps list, browsers default nested bullets to hollow circles. */
+.step-list { margin: 0.25rem 0 0; padding-left: 1.1rem; list-style: disc; }
+.step-list li { margin-bottom: 0.4rem; }
+.step-list li::marker { color: var(--accent); }
+
+/* ---------- Tip callout ---------- */
+.tip {
+  margin: 1.25rem 0 !important;
+  padding: 0.75rem 1rem;
+  background: var(--gray);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+}
+
+/* ---------- Prompt to paste ---------- */
+.prompt {
+  margin-top: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--tint);
+  overflow: hidden;
+}
+.prompt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.75rem 0.5rem 1rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.copy {
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--accent);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0.2rem 0.75rem;
+  cursor: pointer;
+}
+.copy:hover { border-color: var(--accent); }
+.copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* <pre> keeps the prompt's line breaks; pre-wrap also lets long
+   lines wrap instead of scrolling sideways. The font is the device's
+   own sans-serif (system-ui), so prompts look distinct from Cat's
+   writing but still read as sentences. Not a code font: they're long.
+   Sans-serif looks bigger than Newsreader at the same size, hence 0.875rem. */
+.prompt-text {
+  margin: 0;
+  padding: 1rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;   /* long file names can break on phones */
+}
+/* Fill-in-the-blank placeholders like [KID NAMES]. */
+.prompt-text mark {
+  background: var(--mark);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 0.15em;
+}
+
+@media (max-width: 600px) {
+  .facts { grid-template-columns: 1fr; }
+  .facts dt { border-bottom: 0; padding-bottom: 0; }
+  .facts dd { padding-top: 0.1rem; }
+}

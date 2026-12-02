@@ -324,7 +324,8 @@ function renderVisitors(data, days30, recentVG) {
   const visitsByDay = Object.fromEntries(v.byDay.map((d) => [d.date, d]));
   const totalViews = v.byDay.reduce((t, d) => t + d.pageViews, 0);
   const totalVisits = v.byDay.reduce((t, d) => t + d.visits, 0);
-  const vgPage = v.pages.filter((p) => p.name.startsWith("/voice-guide")).reduce((t, p) => t + p.pageViews, 0);
+  // Old paths stay in the list so views from before the Dec 1, 2026 move still count.
+  const vgPage = v.pages.filter((p) => ["/projects/voice-guide", "/voice-guide"].some((path) => p.name.startsWith(path))).reduce((t, p) => t + p.pageViews, 0);
   const started = recentVG.reduce((t, d) => t + (d.conversations || 0), 0);
   const guides = recentVG.reduce((t, d) => t + (d.guides || 0), 0);
 
@@ -443,7 +444,8 @@ function renderPositioningMap(pm, pmDays, visitors) {
   // Page views come from the Voice Guide Worker's Cloudflare numbers (top 15 pages only).
   const pageTile = [];
   if (visitors.status === "ok") {
-    const views = visitors.pages.filter((p) => (p.name.startsWith("/positioning-analysis") || p.name.startsWith("/positioning-map"))).reduce((t, p) => t + p.pageViews, 0);
+    // Old paths stay in the list so views from before the Dec 1, 2026 move still count.
+    const views = visitors.pages.filter((p) => ["/projects/positioning-analysis", "/positioning-analysis", "/positioning-map"].some((path) => p.name.startsWith(path))).reduce((t, p) => t + p.pageViews, 0);
     const runs30 = total(recent, "runs");
     pageTile.push([pct(runs30, views), "of Positioning Map views ran a comparison", `${fmt(views)} views, ${fmt(runs30)} comparisons, last 30 days`]);
   }

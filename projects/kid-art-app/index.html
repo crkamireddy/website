@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build your own Kid Art app · Cat R. Kamireddy</title>
+  <meta name="description" content="A step-by-step guide, with prompts to paste into a coding agent, for building a private phone app that saves your kids' artwork.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="kid-art.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="site-name" href="../../index.html">Cat R. Kamireddy</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../">Projects</a>
+        <a href="../../experience.html">Experience</a>
+        <a href="../../about.html">About</a>
+        <a href="https://www.linkedin.com/in/catkamireddy/">LinkedIn ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Copy comes from Cat's Google Doc "kid art setup". Quotes are straight
+       (site rule). Prompts live in <pre class="prompt-text">: line breaks
+       inside them show as written, and the Copy button copies exactly that
+       text. Wrap fill-in-the-blank placeholders in <mark> so they stand out. -->
+  <main class="container">
+    <h1>Build your own Kid Art app</h1>
+    <p class="lede">The pile of drawings can go in the recycling, guilt-free, because it's easy to save every one.</p>
+
+    <dl class="facts">
+      <dt>Setup</dt>
+      <dd>One afternoon for the core app, an evening for each add-on</dd>
+      <dt>Built with</dt>
+      <dd>Claude Code, Next.js, Supabase, and Vercel (other agents and hosts work too)</dd>
+      <dt>You own</dt>
+      <dd>The code, photos and accounts; nothing lives in someone else's app</dd>
+      <dt>You need</dt>
+      <dd>A laptop, a coding agent, your phone, and a drawing</dd>
+      <dt>Costs</dt>
+      <dd>Free to start; Supabase's free plan holds a few hundred photos and pauses after a week with no use</dd>
+    </dl>
+
+    <h2>What it is</h2>
+    <p>A web app that opens from an icon on your phone's home screen, like a regular mobile app. In the app, tap a button to take a photo or pick a photo from your photo album, select which child made it, and save it. Add a note if you want.</p>
+    <p>The app will create a grid of thumbnails, newest first, that you can filter by child or year, plus a "Show me one" button that pulls up a random piece full-screen. You can also share the app with other adults using a custom passcode.</p>
+    <p>If you want, you can set up the project to copy every art piece you upload into a Google Photos album, and you can turn a drawing into a picture that looks like a 3D toy (just for fun).</p>
+
+    <h2>The build</h2>
+    <p>There are four steps for the core app, with two optional add-ons. You make the calls, like what to name things, which accounts to use, and where the photos live. The agent writes and runs the code.</p>
+
+    <ol class="build-steps">
+
+      <!-- Step 1 -->
+      <li class="step">
+        <h3>1. Write the one-page spec first.</h3>
+        <p>To start, the agent interviews you, writes SPEC.md, and keeps a DECISIONS.md log.</p>
+        <p class="steps-label">Steps:</p>
+        <ul class="step-list">
+          <li>Make an empty folder and open your coding agent in it. I named mine kid-art because I'm creative.</li>
+          <li>Paste the prompt below and answer its questions.</li>
+          <li>Read the spec and cross out anything you don't need.</li>
+        </ul>
+        <div class="prompt">
+          <div class="prompt-head"><span>Prompt to paste</span><button type="button" class="copy">Copy</button></div>
+<pre class="prompt-text">I want to build a small, private, phone-friendly web app for saving my kids' artwork. Before writing any code, interview me, then write SPEC.md. The app has two jobs, in this order: (1) capturing a piece takes under ten seconds: take or pick a photo, tap which kid, save, with the date taken from the photo's EXIF data and falling back to today; (2) looking back is fun: a gallery filterable by kid and year, plus a "Show me one" random-piece button. It's for <mark>[NUMBER]</mark> adults in one household, on <mark>[PHONE TYPES]</mark>, and is never public. Ask me for my kids' names for the picker. Removing a piece only hides it, and the app goes onto the phones as a home-screen icon. Include a "Later" list for anything that isn't needed today, and a "Rigor budget": no test suite, and if something fails twice, pick the simpler option. Then start DECISIONS.md and log every "which one" choice in it (storage, hosting, access), with the reason.</pre>
+        </div>
+      </li>
+
+      <!-- Step 2 -->
+      <li class="step">
+        <h3>2. Give the photos a private home.</h3>
+        <p>Create a Supabase project and copy two values into your local file. The agent then writes the database table, the private storage bucket, and the security rules.</p>
+        <p class="steps-label">Steps:</p>
+        <ul class="step-list">
+          <li>Create a new project in Supabase. Don't reuse a project that holds other data.</li>
+          <li>Click Connect at the top of your Supabase project and copy the project URL. Then open Project Settings → API Keys and copy the secret key (it starts sb_secret_). When it's ready, your agent will tell you to paste both values into .env.local. Don't paste them into the chat.</li>
+          <li>When the agent gives you a schema.sql file, paste it into Supabase's SQL Editor and click Run.</li>
+        </ul>
+        <div class="prompt">
+          <div class="prompt-head"><span>Prompt to paste</span><button type="button" class="copy">Copy</button></div>
+<pre class="prompt-text">Set up storage for this app in Supabase. I've put SUPABASE_URL and SUPABASE_SECRET_KEY in .env.local. Write supabase/schema.sql for me to run once in the SQL editor. It needs: a pieces table (id, kid with a check constraint listing exactly <mark>[KID NAMES]</mark>, made_on date, an optional note up to 200 characters, photo_path, thumb_path, created_at, hidden_at); row-level security ON with NO policies; an index for the gallery order that skips hidden pieces; and a PRIVATE storage bucket called art. Only the server may talk to Supabase. Put the client in one file that imports "server-only" so the build fails if a browser component ever imports it, and make it refuse to start if the key is the publishable one. Keep the list of kids in one config file, with a comment saying the SQL check constraint has to change too. Write .env.example with placeholder values and setup instructions, and make sure .env.local is ignored. Log the choices in DECISIONS.md.</pre>
+        </div>
+      </li>
+
+      <!-- Step 3 -->
+      <li class="step">
+        <h3>3. Build the app.</h3>
+        <p>The agent builds the flow, the galleries, filters, etc., and you'll try it out with a real drawing.</p>
+        <p class="steps-label">Steps:</p>
+        <ul class="step-list">
+          <li>This one is easy; just paste the prompt below.</li>
+          <li>When it's done, open the local link in your laptop's browser and save a photo of a real drawing.</li>
+        </ul>
+        <div class="prompt">
+          <div class="prompt-head"><span>Prompt to paste</span><button type="button" class="copy">Copy</button></div>
+<pre class="prompt-text">Build the app from SPEC.md. Before writing Next.js code, read the guide that ships in node_modules/next/dist/docs/, since this version may differ from what you remember. Gallery page: a thumbnail grid, newest first, with filter chips for kid and year (keep the filters in the URL), plus a big Add button fixed at the bottom. Add flow: open the camera or photo library; read the EXIF date on the phone, falling back to today; make a ~500px JPEG thumbnail on the phone with a canvas, and shrink the original to about 2,400px on the long edge to save storage; have the server create two signed upload URLs so the original and the thumbnail go straight to Supabase Storage (never through the server, because of the request-size limit); show one big button per kid; an optional note; then save. A piece page with the full image, kid, date, note, and a "Remove" button that only sets hidden_at, after a confirm. A "Show me one" page that shows a random piece. Every server action has to treat its inputs as untrusted and validate them. Explain anything I haven't seen before as you go.</pre>
+        </div>
+      </li>
+
+      <!-- Step 4 -->
+      <li class="step">
+        <h3>4. Ship it.</h3>
+        <p>Pick a passcode and create a Vercel account. The agent builds the lock and the home-screen icon and deploys the app. Then you add the icon to your phone.</p>
+        <p class="steps-label">Steps:</p>
+        <ul class="step-list">
+          <li>Choose a passcode that you (and any adults you share it with) will remember. Don't stress about something cryptic; it's just there to keep the link from working for a stranger.</li>
+          <li>The agent will deploy from the folder with the Vercel CLI. You don't need a GitHub repo. When it asks, copy each value from .env.local into Vercel → your project → Settings → Environment Variables, then redeploy.</li>
+          <li>On each phone, open the link, enter the passcode, and choose Add to Home Screen (under Safari's Share button on iPhone, or Chrome's ⋮ menu on Android).</li>
+        </ul>
+        <div class="prompt">
+          <div class="prompt-head"><span>Prompt to paste</span><button type="button" class="copy">Copy</button></div>
+<pre class="prompt-text">Add a household passcode lock and deploy. HOUSE_PASSCODE and COOKIE_SECRET go in .env.local (generate the secret with openssl rand -hex 32). On unlock, set a cookie holding an HMAC of the passcode made with COOKIE_SECRET, valid for one year. Compare values in constant time. Redirect locked visitors to /unlock at the front door (read the Next.js docs for whether that's middleware or proxy in this version), AND check again inside every server action and data load, so the front door is never the only lock. Leave the home-screen icon files and the manifest reachable without the cookie, because phones fetch those without it. Add a web manifest and icons so "Add to Home Screen" opens full-screen. Add a .vercelignore that keeps .env files out of uploads. Then deploy with the Vercel CLI, walk me through adding each environment variable in the Vercel dashboard (never print the secret values in chat), and redeploy.</pre>
+        </div>
+      </li>
+
+      <!-- Step 5 (optional) -->
+      <li class="step">
+        <h3>5. Copy each piece to a Google Photos album <span class="optional">(optional)</span></h3>
+        <p>Set up a Google Cloud project and click through Google's consent screens. The agent writes a script that you'll run. I added this so the art also shows up in the Google Photos app everyone already has, but Supabase stays the real home; Google is a second place to see the art.</p>
+        <p class="steps-label">Steps:</p>
+        <ul class="step-list">
+          <li>In Google Cloud Console, create a project and enable the Photos Library API.</li>
+          <li>In Google Auth Platform (formerly the OAuth consent screen), choose External and add yourself as a test user. Then go to Audience and click Publish app so the status says "In production." This one matters: if you leave it in Testing, the sign-in expires after 7 days and copying quietly stops.</li>
+          <li>To publish, Google asks for a homepage and a privacy-policy link on a domain you own. Your agent can add a plain /privacy page to the app that sits outside the passcode. Use your app's full domain (like your-app.vercel.app). Google won't accept the bare vercel.app.</li>
+          <li>Under Credentials, create an OAuth client ID of type Desktop app. Its two values go in .env.local.</li>
+          <li>Run the setup script your agent writes. It opens Google's Allow page, creates one album per kid, and saves the results to .env.local. Copy the new values into Vercel too.</li>
+        </ul>
+        <p class="tip"><span aria-hidden="true">💡</span> An app can only add photos to albums it created, which is why a script makes the albums instead of you. The app also can't delete photos it uploaded. So when you remove a piece in the app, it stays in Google Photos until you delete it there by hand.</p>
+        <div class="prompt">
+          <div class="prompt-head"><span>Prompt to paste</span><button type="button" class="copy">Copy</button></div>
+<pre class="prompt-text">Add an optional copy of each saved piece into a per-kid Google Photos album on my account. Write scripts/google-setup.mjs, a one-time script I run locally with node --env-file=.env.local. It should use a loopback redirect to a throwaway local server, request offline access with only the photoslibrary.appendonly and photoslibrary.edit.appcreateddata scopes, create one album per kid in <mark>[KID NAMES]</mark>, and append the refresh token and album IDs to .env.local. Refuse to run if a refresh token already exists, so it can't create duplicate albums. Keep the sign-in flow off the deployed site. In the save action, run the copy with after() so saving stays instant; a failure only gets logged. If the Google values are blank, the copy should turn itself off. Add a plain public /privacy page outside the passcode, with no photos or data on it. Log each choice in DECISIONS.md, including what doesn't sync (older pieces, and removals).</pre>
+        </div>
+      </li>
+
+      <!-- Step 6 (optional) -->
+      <li class="step">
+        <h3>6. Make it 3D <span class="optional">(optional)</span></h3>
+        <p>You'll need an image-model API key on a paid account. The agent will add the button, the model call, a toggle between the original and the 3D version, and a daily cap.</p>
+        <p class="tip"><span aria-hidden="true">💡</span> Claude can't make images (it reads them but only writes text), so this needs a second provider. I used Google's Gemini image model. GPT Image is a reasonable alternative.</p>
+        <p class="steps-label">Steps:</p>
+        <ul class="step-list">
+          <li>Get an API key from Google AI Studio on a Cloud project with billing turned on. Read the current terms yourself. As I understood them, Google could use inputs and outputs from unpaid keys to improve its products. That's one more reason to stay on a paid account.</li>
+          <li>The only guard is a household cap, set at 30 attempts a day for me. At about $0.03–0.07 per image, the worst case is a dollar or two a day.</li>
+          <li>The style prompt is where the real work is. Image models "fix" kids' drawings: they add fingers, straighten wobbly lines, change colors, and make a purple cat look realistic. My style prompt forbids all of that.</li>
+        </ul>
+        <div class="prompt">
+          <div class="prompt-head"><span>Prompt to paste</span><button type="button" class="copy">Copy</button></div>
+<pre class="prompt-text">Add a "Make it 3D" button to the piece page. First, check <mark>[PROVIDER]</mark>'s current docs for the recommended image-editing model, its ID and its price per image, and tell me what you found before writing code. The call runs on the server, behind the passcode check, using <mark>[API KEY NAME]</mark> from .env.local; the phone never sees the key. Send the original photo plus the style prompt below, and request one image at 1K resolution. Put the model ID and the prompt in one file so I can change them. Save the result to the same private bucket as {id}/render-{timestamp}, and add a render_path column to pieces (give me the SQL to run). Show a "Making it 3D…" state, then an Original / 3D toggle; "Try again" replaces what's on screen but keeps the old files. Cap the household at <mark>[N]</mark> attempts a day, using a small table that records each attempt BEFORE the model call (a failed call can still be billed). Show kid-readable messages ("That's <mark>[N]</mark> for today. Try tomorrow!") instead of errors. Saving a new piece must still make no AI call.
+
+# Style prompt: This photo shows a child's drawing. Turn it into a still from a 3D animated film: the drawing's subject rebuilt as a soft, rounded 3D toy or clay figure, with gentle studio lighting, soft shadows, on a plain light background.
+
+The child must instantly recognize it as THEIR drawing, so stay faithful to it:
+
+Keep the exact shapes, outlines and proportions, including wobbly lines, odd sizes and lopsided parts. Do not straighten, smooth out or "correct" anything.
+Keep every color exactly as drawn, even unrealistic ones (a purple cat stays purple). Do not add colors that aren't in the drawing.
+Keep the same number of everything: heads, eyes, legs, arms, fingers, ears, tails, windows, flowers. Do not add or remove any.
+Keep any letters, words or numbers, spelled exactly as written, even if misspelled or backwards.
+Keep the same layout: things stay where the child put them, at the sizes they drew them.
+Do not:
+
+add new objects, characters, scenery or details that aren't in the drawing
+make it more realistic, more detailed or "better drawn"
+show the paper, the table, hands, crayons or the photo's own background — only the drawing's subject in 3D.</pre>
+        </div>
+      </li>
+    </ol>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      © 2026 Cat R. Kamireddy · <a href="https://www.linkedin.com/in/catkamireddy/">LinkedIn ↗</a>
+    </div>
+  </footer>
+
+  <script src="kid-art.js"></script>
+  <!-- Cloudflare Web Analytics: cookieless visit counts, read by /admin. The token is public by design. -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "62c23d77f9214eeeaff887e779476430"}'></script>
+</body>
+</html>
