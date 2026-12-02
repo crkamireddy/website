@@ -51,37 +51,11 @@ q { quotes: '"' '"' "'" "'"; }
 
 .quote { display: block; margin: 0.25rem 0 0.5rem; padding-left: 0.75rem; border-left: 3px solid var(--accent); }
 
-/* What's yours, what's shared: one row per theme on your page. The label on
-   the right says it in words; color is a second cue. Teal (the site accent)
-   = only you, gray = shared with some, coral = shared with every competitor.
-   Dark mode gets its own steps. */
-.own-chart {
-  --own-bg: color-mix(in srgb, var(--accent) 14%, transparent); --own-ink: var(--accent);
-  --shared-bg: color-mix(in srgb, var(--text) 8%, transparent); --shared-ink: var(--text);
-  --crowded-bg: #faece7; --crowded-ink: #712b13;
-}
-@media (prefers-color-scheme: dark) {
-  .own-chart { --own-bg: color-mix(in srgb, var(--accent) 22%, transparent); --shared-bg: color-mix(in srgb, var(--text) 12%, transparent); --crowded-bg: #4a1b0c; --crowded-ink: #f5c4b3; }
-}
-.own-headline { font-size: 1.125rem; font-weight: 600; margin: 0 0 0.25rem; }
-.own-headline + p { margin-top: 0; }
-.own-list { list-style: none; padding: 0; margin: 1rem 0 0; border-top: 1px solid var(--line); }
-.own-list li { border-bottom: 1px solid var(--line); }
-.own-row {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem 1rem; align-items: center;
-  width: 100%; padding: 0.75rem 0; text-align: left;
-  font: inherit; color: inherit; background: none; border: 0; cursor: pointer;
-}
-.own-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.own-theme { font-weight: 600; }
-.own-who { color: var(--muted); font-size: 0.875rem; grid-column: 1; }
-.own-pill { grid-column: 2; grid-row: 1 / 3; font-size: 0.8125rem; padding: 0.2rem 0.6rem; border-radius: 6px; white-space: nowrap; }
-.own-pill.own { background: var(--own-bg); color: var(--own-ink); }
-.own-pill.shared { background: var(--shared-bg); color: var(--shared-ink); }
-.own-pill.crowded { background: var(--crowded-bg); color: var(--crowded-ink); }
-/* Under each theme: three buckets, Leads with it / Mentions it / Doesn't
-   say it, with a chip per company. You in teal; Doesn't say it is muted. */
-.buckets { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; margin: 0.5rem 0 0.25rem; }
+/* In an open theme (only with SHOW_LEADS on): three buckets, Leads with it /
+   Mentions it / Doesn't say it, with a chip per company. You in teal;
+   Doesn't say it is muted. */
+.who-insight { margin: 0.25rem 0 0; }
+.buckets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; margin: 0.5rem 0 0.25rem; }
 .bucket { background: color-mix(in srgb, var(--text) 5%, transparent); border-radius: 6px; padding: 0.4rem 0.5rem; }
 .bucket-label { display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 0.25rem; }
 .bucket-names { display: flex; flex-wrap: wrap; gap: 0.25rem; }
@@ -91,8 +65,6 @@ q { quotes: '"' '"' "'" "'"; }
 .bucket-empty { font-size: 0.8125rem; color: var(--muted); }
 .why-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: -0.25rem 0 0.5rem 0.75rem; }
 .why-tags span { font-size: 0.75rem; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0.05rem 0.4rem; }
-.own-detail { padding: 0 0 0.75rem; font-size: 0.9375rem; }
-.own-detail .who-said { color: var(--muted); font-size: 0.875rem; margin-top: 0.4rem; }
 
 /* Tables scroll sideways on phones instead of squeezing. */
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -106,21 +78,27 @@ th.you { color: var(--accent); }
 .who th[scope="row"] { font-weight: 400; min-width: 7rem; padding-left: 0; }
 .who td { text-align: center; width: 2.75rem; padding: 0.5rem 0.25rem; }
 .who thead th:not(:first-child) { text-align: center; font-size: 0.8125rem; padding: 0.5rem 0.25rem; }
-.dot-button {
+.who-row { cursor: pointer; }
+.who-theme {
+  font: inherit; color: inherit; text-align: left;
+  background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: underline dotted var(--muted); text-underline-offset: 3px;
+}
+.who-theme[aria-expanded="true"] { text-decoration-color: var(--accent); font-weight: 600; }
+.who-theme:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dot {
+  display: inline-block; vertical-align: middle;
   width: 1.4rem; height: 1.4rem;
   border-radius: 50%;
-  border: 1.5px solid var(--text);
   background: var(--text);
-  cursor: pointer;
-  padding: 0;
 }
-.dot-button.you { background: var(--accent); border-color: var(--accent); }
-.dot-button[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
-/* The quote row that opens under a claim. Overrides the centered dot cells. */
+.dot.you { background: var(--accent); }
+/* The quotes row that opens under a theme. Overrides the centered dot cells. */
 .who tr.who-quote-row td { text-align: left; width: auto; padding: 0 0 0.75rem; font-size: 0.9375rem; }
-.who tr.who-quote-row .quote { margin-bottom: 0; }
+.who tr.who-quote-row .quote { margin-bottom: 0.25rem; }
+.who tr.who-quote-row .who-said { color: var(--muted); font-size: 0.875rem; margin-top: 0.5rem; }
 /* The claim row and its open quote read as one block: no line between them. */
-.who tr:has(+ .who-quote-row) > * { border-bottom: 0; }
+.who tr.open > * { border-bottom: 0; }
 
 /* Side by side: one column per company; the row names stay put while scrolling. */
 .side { min-width: 100%; }

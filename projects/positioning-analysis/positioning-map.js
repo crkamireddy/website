@@ -243,9 +243,7 @@ function namesOf(companies) {
 function showResults(result, isExample) {
   const names = namesOf(result.companies);
   document.getElementById("example-note").hidden = !isExample;
-  drawOwnership(result.comparison, result.companies, names);
-  // Every theme, so the grid can't leave out one the summary above names.
-  // Results saved before allRows existed only have rows.
+  // Every theme. Results saved before allRows existed only have rows.
   drawWho(result.comparison.allRows ?? result.comparison.rows, result.companies, names);
   drawSide(result.companies, names);
   drawEdges(result.comparison.theySayYouDont, names);
@@ -261,86 +259,6 @@ function updateSideHint() {
   document.getElementById("side-hint").hidden = box.scrollWidth <= box.clientWidth;
 }
 window.addEventListener("resize", updateSideHint);
-
-// How much of your message is yours: one row per theme on your page, most
-// shared first, with who else says it. A theme no other company says is
-// "yours alone" (on these pages only, not the whole market). The headline and
-// the closest-competitor line are counted from the same rows. Built in the
-// browser from allRows, so the Worker's per-competitor `closeness` isn't used.
-// Tapping a row opens every company's quotes for that theme underneath.
-function drawOwnership(comparison, companies, names) {
-  const wrap = document.getElementById("closeness");
-  wrap.replaceChildren();
-  const competitors = companies.map((c) => c.id).filter((id) => id !== "you");
-  const yours = comparison.allRows
-    .map((r, i) => ({ row: r, i, others: competitors.filter((id) => r.companies.includes(id)) }))
-    .filter((t) => t.row.companies.includes("you"))
-    .sort((a, b) => b.others.length - a.others.length || a.i - b.i);
-
-  if (!yours.length) {
-    wrap.append(el("p", { class: "muted", text: "None of your page's claims passed the check, so there's nothing to compare." }));
-    return;
-  }
-
-  const n = yours.length;
-  const owned = yours.filter((t) => !t.others.length).length;
-  const headline =
-    owned === n ? (n === 1 ? "Your one theme is yours alone" : n === 2 ? "Both of your themes are yours alone" : `All ${n} of your themes are yours alone`)
-    : owned === 0 ? (n === 1 ? "Your one theme isn't yours alone" : n === 2 ? "Neither of your themes is yours alone" : `None of your ${n} themes are yours alone`)
-    : `${owned} of your ${n} themes ${owned === 1 ? "is" : "are"} yours alone`;
-
-  // Closest: the competitor that says the most of your themes. A tie names
-  // every competitor in it, in page order.
-  const says = competitors.map((id) => ({ id, k: yours.filter((t) => t.others.includes(id)).length }));
-  const top = Math.max(0, ...says.map((s) => s.k));
-  const closest = says.filter((s) => s.k === top).map((s) => names[s.id]);
-  const ofYours = top === n && n === 2 ? "both" : top === n && n > 2 ? `all ${n}` : `${top} of your ${n}`;
-  const closestText =
-    top === 0 ? "No competitor here says any of your themes."
-    : closest.length === 1 ? `Closest competitor: ${closest[0]}, which says ${ofYours}.`
-    : `Closest competitors: ${listOf(closest)}, which each say ${ofYours}.`;
-
-  wrap.append(
-    el("p", { class: "own-headline", text: headline }),
-    el("p", { class: "muted", text: closestText }),
-  );
-
-  const list = el("ul", { class: "own-list" });
-  for (const t of yours) {
-    const k = t.others.length;
-    const all = k === competitors.length;
-    const level = k === 0 ? "own" : all ? "crowded" : "shared";
-    const pill =
-      k === 0 ? "Only you"
-      : all && k === 2 ? "Shared with both"
-      : all && k > 2 ? `Shared with all ${k}`
-      : `Shared with ${k}`;
-    // With strength: a sentence that reads the buckets for you. Without
-    // (results saved before strength existed): who else says it, as before.
-    const who = SHOW_LEADS && t.row.strength ? insightOf(t.row.strength, competitors, names)
-      : k === 0 ? "No one else here says this." : `Also said by ${listOf(t.others.map((id) => names[id]))}.`;
-
-    const detail = el("div", { class: "own-detail" });
-    detail.hidden = true;
-    for (const id of ["you", ...t.others]) {
-      detail.append(el("div", { class: "who-said", text: `${names[id]}:` }));
-      for (const q of quotesOf(t.row.quotes[id])) detail.append(...[quoteEl(q.quote), SHOW_LEADS && whyTags(q)].filter(Boolean));
-    }
-
-    const button = el("button", { type: "button", class: "own-row", "aria-expanded": "false" },
-      el("span", { class: "own-theme", text: t.row.label }),
-      el("span", { class: `own-pill ${level}`, text: pill }),
-      el("span", { class: "own-who", text: who }),
-      SHOW_LEADS ? strengthBuckets(t.row, companies, names) : null);
-    button.addEventListener("click", () => {
-      const open = button.getAttribute("aria-expanded") === "true";
-      button.setAttribute("aria-expanded", String(!open));
-      detail.hidden = open;
-    });
-    list.append(el("li", {}, button, detail));
-  }
-  wrap.append(list);
-}
 
 // How strongly each company says one theme, as three buckets: Leads with it,
 // Mentions it, Doesn't say it. The Worker decides the level (strengthOf in
@@ -408,8 +326,13 @@ function listOf(items) {
   return items.length < 3 ? items.join(" and ") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
 }
 
-// Who says what: a dot per company per claim. Tapping a dot opens a row right
-// under that claim with the quote; tapping it again (or another dot) closes it.
+// Who says what: a row per theme, a dot per company that says it. Tapping a
+// theme (its name, or anywhere on its row) opens a row underneath with every
+// company's quotes for it, yours first; tapping again closes it. Several can
+// be open. This replaced "What's yours, what's shared", which said the same
+// thing twice (Cat, 2026-12-02). The dots are markers, not buttons, so a
+// keyboard tabs once per theme. With SHOW_LEADS on, the open row also shows
+// the buckets, the sentence that reads them, and the tags under each quote.
 // The first WHO_ROWS themes show; "Show N more themes" opens the rest (Cat,
 // 2026-12-01). Same order as the Worker's 8 `rows`, so the first 8 match.
 const WHO_ROWS = 8;
@@ -417,54 +340,59 @@ function drawWho(rows, companies, names) {
   const table = document.getElementById("who");
   const head = el("tr", {}, el("th", { scope: "col" }, el("span", { class: "muted small", text: "Theme" })));
   for (const c of companies) head.append(el("th", { scope: "col", class: c.id === "you" ? "you" : "", title: c.site, text: names[c.id] }));
+  const competitors = companies.map((c) => c.id).filter((id) => id !== "you");
   const body = el("tbody");
-  const buttons = [];
-  let openRow = null; // the quote row currently shown, if any
-  const extraRows = []; // rows past WHO_ROWS, hidden until "Show more"
-  for (const r of rows) {
-    const tr = el("tr", {}, el("th", { scope: "row", text: r.label }));
-    if (body.children.length >= WHO_ROWS) { tr.hidden = true; extraRows.push(tr); }
+  const themes = []; // { tr, button, detail } per theme
+  rows.forEach((r, i) => {
+    const sayers = companies.filter((c) => quotesOf(r.quotes[c.id]).length);
+    const button = el("button", { type: "button", class: "who-theme", "aria-expanded": "false", text: r.label });
+    const tr = el("tr", { class: "who-row" }, el("th", { scope: "row" }, button));
     for (const c of companies) {
-      const td = el("td");
-      const qs = quotesOf(r.quotes[c.id]);
-      if (qs.length) {
-        const b = el("button", { type: "button", class: `dot-button${c.id === "you" ? " you" : ""}`, "aria-pressed": "false", "aria-label": `${names[c.id]}: ${r.label}` });
-        b.addEventListener("click", () => {
-          const wasOpen = b.getAttribute("aria-pressed") === "true";
-          buttons.forEach((x) => x.setAttribute("aria-pressed", "false"));
-          if (openRow) openRow.remove();
-          openRow = null;
-          if (wasOpen) return;
-          b.setAttribute("aria-pressed", "true");
-          const cell = el("td", { colspan: String(companies.length + 1) },
-            el("div", { class: "who-said", text: `${names[c.id]}${c.id === "you" ? " (you)" : ""} says:` }),
-            ...qs.map((q) => quoteEl(q.quote)));
-          openRow = el("tr", { class: "who-quote-row" }, cell);
-          tr.after(openRow);
-        });
-        buttons.push(b);
-        td.append(b);
-      }
-      tr.append(td);
+      const says = sayers.includes(c);
+      tr.append(el("td", {}, says ? el("span", { class: `dot${c.id === "you" ? " you" : ""}`, role: "img", "aria-label": `${names[c.id]} says it` }) : null));
     }
-    body.append(tr);
-  }
+
+    const cell = el("td", { colspan: String(companies.length + 1) });
+    if (SHOW_LEADS && r.strength) {
+      if (r.strength.you) cell.append(el("p", { class: "who-insight", text: insightOf(r.strength, competitors, names) }));
+      cell.append(strengthBuckets(r, companies, names));
+    }
+    for (const c of sayers) {
+      cell.append(el("div", { class: "who-said", text: `${names[c.id]}${c.id === "you" ? " (you)" : ""}:` }));
+      for (const q of quotesOf(r.quotes[c.id])) cell.append(...[quoteEl(q.quote), SHOW_LEADS && whyTags(q)].filter(Boolean));
+    }
+    const detail = el("tr", { class: "who-quote-row" }, cell);
+    detail.hidden = true;
+
+    const toggle = () => {
+      const open = button.getAttribute("aria-expanded") !== "true";
+      button.setAttribute("aria-expanded", String(open));
+      detail.hidden = !open;
+      tr.classList.toggle("open", open);
+    };
+    button.addEventListener("click", toggle);
+    // A tap anywhere else on the row (a dot, the gaps) does the same.
+    tr.addEventListener("click", (e) => { if (!button.contains(e.target)) toggle(); });
+
+    if (i >= WHO_ROWS) tr.hidden = true;
+    themes.push({ tr, button, detail });
+    body.append(tr, detail);
+  });
   table.replaceChildren(el("thead", {}, head), body);
 
+  const extra = themes.slice(WHO_ROWS);
   const more = document.getElementById("who-more");
-  const n = extraRows.length;
+  const n = extra.length;
   const label = (open) => (open ? "Show fewer" : `Show ${n} more ${n === 1 ? "theme" : "themes"}`);
   more.hidden = n === 0;
   more.setAttribute("aria-expanded", "false");
   more.textContent = label(false);
   more.onclick = () => {
     const open = more.getAttribute("aria-expanded") !== "true";
-    extraRows.forEach((tr) => { tr.hidden = !open; });
-    // Closing: drop a quote left open under a row that's now hidden.
-    if (!open && openRow?.previousElementSibling?.hidden) {
-      openRow.remove();
-      openRow = null;
-      buttons.forEach((x) => x.setAttribute("aria-pressed", "false"));
+    for (const t of extra) {
+      t.tr.hidden = !open;
+      // Closing: a theme left open under a hidden row closes with it.
+      if (!open && t.button.getAttribute("aria-expanded") === "true") t.button.click();
     }
     more.setAttribute("aria-expanded", String(open));
     more.textContent = label(open);
