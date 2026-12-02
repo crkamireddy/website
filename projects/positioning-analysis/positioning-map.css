@@ -73,6 +73,8 @@ th, td { border-bottom: 1px solid var(--line); padding: 0.5rem 0.5rem; text-alig
 thead th { font-weight: 600; white-space: nowrap; }
 th.you { color: var(--accent); }
 
+/* Who says what: the takeaway sentence above the graph. */
+.who-summary { font-size: 1.0625rem; margin: 0 0 1rem; }
 /* Who says what: claim labels down the side, a dot per company. */
 .who { width: 100%; }
 .who th[scope="row"] { font-weight: 400; min-width: 7rem; padding-left: 0; }

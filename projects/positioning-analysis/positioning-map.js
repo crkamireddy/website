@@ -244,7 +244,9 @@ function showResults(result, isExample) {
   const names = namesOf(result.companies);
   document.getElementById("example-note").hidden = !isExample;
   // Every theme. Results saved before allRows existed only have rows.
-  drawWho(result.comparison.allRows ?? result.comparison.rows, result.companies, names);
+  const themes = result.comparison.allRows ?? result.comparison.rows;
+  document.getElementById("who-summary").textContent = summaryOf(themes, result.companies, names);
+  drawWho(themes, result.companies, names);
   drawSide(result.companies, names);
   drawEdges(result.comparison.theySayYouDont, names);
   resultsEl.hidden = false;
@@ -324,6 +326,50 @@ function whyTags(q) {
 // "A", "A and B", "A, B and C".
 function listOf(items) {
   return items.length < 3 ? items.join(" and ") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
+}
+
+// The takeaway above the graph, in one or two sentences (Cat, 2026-12-02):
+// your unique selling points (themes on your page no competitor here says),
+// the closest competitor (says the most of your themes) and the furthest
+// (says the fewest). Counted from the same rows the graph draws. Ties name
+// every competitor in them; when all are equally close there's no furthest.
+// Each unique theme is said in Sonnet's plain phrase ("taking bookings for
+// services", comparison v7.1); results saved before that have none, so they
+// keep the theme names in quotation marks.
+const MAX_USPS = 3; // more are summed up as "and N more"
+function summaryOf(rows, companies, names) {
+  const competitors = companies.map((c) => c.id).filter((id) => id !== "you");
+  const says = (r, id) => quotesOf(r.quotes[id]).length > 0;
+  const yours = rows.filter((r) => says(r, "you"));
+  if (!yours.length) return "None of your page's claims passed the check, so there's nothing to compare.";
+
+  const uniqueRows = yours.filter((r) => !competitors.some((id) => says(r, id)));
+  const plain = uniqueRows.every((r) => r.phrase);
+  const unique = uniqueRows.map((r) => (plain ? r.phrase : `“${r.label}”`));
+  const extra = unique.length > MAX_USPS ? unique.length - MAX_USPS : 0;
+  const shown = unique.slice(0, MAX_USPS);
+  // Phrases often hold an "and" of their own, so the last one joins with
+  // ", as well as" (Cat's example wording); quoted names join as usual.
+  const joined = !plain ? listOf(extra ? [...shown, `${extra} more`] : shown)
+    : (shown.length > 1 ? `${shown.slice(0, -1).join(", ")}, as well as ${shown.at(-1)}` : shown[0]) + (extra ? `, plus ${extra} more` : "");
+  const usp = `Your unique selling ${unique.length === 1 ? "point is" : "points are"} ${joined}`;
+
+  const count = Object.fromEntries(competitors.map((id) => [id, yours.filter((r) => says(r, id)).length]));
+  const most = Math.max(...competitors.map((id) => count[id]));
+  const fewest = Math.min(...competitors.map((id) => count[id]));
+  if (most === 0) return `${usp}. No competitor here says any of your themes.`;
+
+  const at = (k) => competitors.filter((id) => count[id] === k).map((id) => names[id]);
+  const closest = at(most);
+  const furthest = at(fewest);
+  const close = closest.length === 1
+    ? `${closest[0]} is the closest to you, based on what's on their homepage`
+    : `${listOf(closest)} are equally close to you, based on what's on their homepages`;
+  const far = most === fewest ? ""
+    : ` ${listOf(furthest)} ${furthest.length === 1 ? "is" : "are"} the furthest from your homepage.`;
+  const start = unique.length ? `${usp}, and ${close}.`
+    : `You have no unique selling point on these pages: every theme on your homepage is also on a competitor's. ${close[0].toUpperCase()}${close.slice(1)}.`;
+  return start + far;
 }
 
 // Who says what: a row per theme, a dot per company that says it. Tapping a
