@@ -26,6 +26,14 @@ const TURNSTILE_SITE_KEY = LOCAL
 // a saved real run (example.json), so the click is instant and free.
 const EXAMPLE_URLS = ["lovable.dev", "bolt.new", "v0.app", "cursor.com"];
 
+// "Leads with it / Mentions it / Doesn't say it": off for now (Cat,
+// 2026-12-02: hidden pending a redesign of how claims are chosen). Off hides
+// the buckets under each theme, the sentences that read them, the tags under
+// each quote, and the page text marked data-leads in index.html. The Worker
+// still sends strength; set to true to show it all again.
+const SHOW_LEADS = false;
+for (const node of document.querySelectorAll("[data-leads]")) node.hidden = !SHOW_LEADS;
+
 // Rows of the side-by-side table.
 const FIELDS = [
   ["speaks_to", "Speaks to"],
@@ -309,21 +317,21 @@ function drawOwnership(comparison, companies, names) {
       : `Shared with ${k}`;
     // With strength: a sentence that reads the buckets for you. Without
     // (results saved before strength existed): who else says it, as before.
-    const who = t.row.strength ? insightOf(t.row.strength, competitors, names)
+    const who = SHOW_LEADS && t.row.strength ? insightOf(t.row.strength, competitors, names)
       : k === 0 ? "No one else here says this." : `Also said by ${listOf(t.others.map((id) => names[id]))}.`;
 
     const detail = el("div", { class: "own-detail" });
     detail.hidden = true;
     for (const id of ["you", ...t.others]) {
       detail.append(el("div", { class: "who-said", text: `${names[id]}:` }));
-      for (const q of quotesOf(t.row.quotes[id])) detail.append(...[quoteEl(q.quote), whyTags(q)].filter(Boolean));
+      for (const q of quotesOf(t.row.quotes[id])) detail.append(...[quoteEl(q.quote), SHOW_LEADS && whyTags(q)].filter(Boolean));
     }
 
     const button = el("button", { type: "button", class: "own-row", "aria-expanded": "false" },
       el("span", { class: "own-theme", text: t.row.label }),
       el("span", { class: `own-pill ${level}`, text: pill }),
       el("span", { class: "own-who", text: who }),
-      strengthBuckets(t.row, companies, names));
+      SHOW_LEADS ? strengthBuckets(t.row, companies, names) : null);
     button.addEventListener("click", () => {
       const open = button.getAttribute("aria-expanded") === "true";
       button.setAttribute("aria-expanded", String(!open));
