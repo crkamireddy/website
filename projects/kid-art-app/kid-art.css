@@ -51,6 +51,16 @@
 .step-list li { margin-bottom: 0.4rem; }
 .step-list li::marker { color: var(--accent); }
 
+/* ---------- Break line before "Make it a wish list instead" ----------
+   Heavier and roomier than the hairlines between steps, so it reads
+   as "the main guide ends here". border: 0 clears the browser's
+   default grooved line before drawing our own. */
+.section-break {
+  border: 0;
+  border-top: 2px solid var(--line);
+  margin: 2rem 0 0;
+}
+
 /* ---------- Tip callout ---------- */
 .tip {
   margin: 1.25rem 0 !important;

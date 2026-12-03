@@ -171,6 +171,47 @@ show the paper, the table, hands, crayons or the photo's own background — only
         </div>
       </li>
     </ol>
+
+    <hr class="section-break">
+
+    <h2>Make it a wish list instead</h2>
+    <p>The same capture flow (take a photo, tap a name, save) works for wishes. I've built two wish lists this way, one for the kids and one for me, and both started as copies of the Kid Art app. Build Kid Art first, then ask your agent to copy it and change what's different.</p>
+
+    <div class="build-steps">
+
+      <!-- Kids' wish list -->
+      <section class="step">
+        <h3>Kids' wish list</h3>
+        <p>Each kid gets a list of things they've asked for, saved as a photo (a toy spotted in a store) or a few typed words. When you buy something, tapping "Got it" drops it off the list. You can save these to a Google Photos album too.</p>
+        <p class="steps-label">Steps:</p>
+        <ul class="step-list">
+          <li>Open your coding agent in your Kid Art folder and paste the prompt below. The agent makes the copy and the changes.</li>
+          <li>Run any SQL it gives you in Supabase's SQL Editor. The wishes can live in the same Supabase project as the art, in their own table.</li>
+          <li>Deploy it as a new Vercel project and add it to your home screen next to the art app.</li>
+        </ul>
+        <div class="prompt">
+          <div class="prompt-head"><span>Prompt to paste</span><button type="button" class="copy">Copy</button></div>
+<pre class="prompt-text">Copy this app into a new folder called <mark>[NEW NAME]</mark> and turn it into a wish list for my kids. Don't copy .env.local or .vercel: they hold this app's keys and its Vercel link, and deploying from the copy would replace the art app. Keep the passcode lock, the kid picker and the photo upload. Store wishes in a new wishes table and wishes bucket in the same Supabase project. Remove becomes Got it, which only hides the wish (set a got_at column). A wish can be a photo or just typed words ("a dragon figurine"), so the photo is optional, but every wish needs a photo or words. Drop the year filter, Show me one and Make it 3D. Give it its own name, color, home-screen icon and cookie secret. If Google Photos is set up, reuse the same Google sign-in and create new albums named "<mark>[KID]</mark>'s list". Log every choice in DECISIONS.md.</pre>
+        </div>
+      </section>
+
+      <!-- Personal wish list -->
+      <section class="step">
+        <h3>Personal wish list</h3>
+        <p>A private list of things you want— links from online, photos of things you see in a store, or ideas like "brown sweater." When you paste a link, the app fills in the photo, store and price. It's your personal Pinterest, basically.</p>
+        <p class="steps-label">Steps:</p>
+        <ul class="step-list">
+          <li>Create a second Supabase project, so your list stays separate from the household's. Supabase's free plan allows two active projects, FYI.</li>
+          <li>Open your coding agent in your Kid Art folder and paste the prompt below.</li>
+          <li>Deploy it as its own Vercel project with its own passcode and add it to your home screen.</li>
+        </ul>
+        <p class="tip"><span aria-hidden="true">💡</span> Not every store shares its price with other apps, so everything stays editable. If the app can't pull in the photo from the website, you can upload your own photo or screenshot.</p>
+        <div class="prompt">
+          <div class="prompt-head"><span>Prompt to paste</span><button type="button" class="copy">Copy</button></div>
+<pre class="prompt-text">Copy this app into a new folder called <mark>[NEW NAME]</mark> and turn it into my own private wish list. Don't copy .env.local or .vercel. Use a new Supabase project and a new passcode, separate from the household apps. Remove the kid picker, the photo date, Google Photos and Make it 3D. Use one items table, where an item is a pasted link, a photo I take in a store, or an idea typed as a few words; every item needs at least one of those. When I paste a link, the server fetches the page and fills in the title, photo, store and price from its preview tags (Open Graph) and product data (JSON-LD). Everything stays editable. Refuse links to private or local network addresses before fetching. Save my own copy of the product image instead of linking to the store's. Store prices in whole cents. Show the newest first, with a filter by store. Got it hides an item. Log every choice in DECISIONS.md.</pre>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
