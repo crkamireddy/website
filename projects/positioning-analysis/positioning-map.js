@@ -22,9 +22,17 @@ const TURNSTILE_SITE_KEY = LOCAL
   ? "1x00000000000000000000AA"
   : "0x4AAAAAAGbqbc7-4qFqyAic";
 
-// "Try an example": Lovable as "you", then Bolt, v0 and Cursor. The result is
-// a saved real run (example.json), so the click is instant and free.
+// "See an example": Lovable as "you", then Bolt, v0 and Cursor. The result is
+// a saved real run (example.json), so it's free, but the click plays like a
+// real run (Cat, 2026-12-03): the addresses are typed in letter by letter,
+// the progress steps show, then the results flow in. Visitors who ask their
+// system for less motion get the result straight away.
 const EXAMPLE_URLS = ["lovable.dev", "bolt.new", "v0.app", "cursor.com"];
+const EXAMPLE_TYPE_MS = [35, 75]; // per letter, a random pause in this range
+const EXAMPLE_NEXT_BOX_MS = 250; // pause before the next box
+const EXAMPLE_STEPS = [0, 1400, 2800]; // when each progress step shows
+const EXAMPLE_RESULTS_MS = 4200; // results this long after the first step
+const LESS_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 // "Leads with it / Mentions it / Doesn't say it": off for now (Cat,
 // 2026-12-02: hidden pending a redesign of how claims are chosen). Off hides
@@ -132,19 +140,32 @@ inputs.forEach((input, i) => input.addEventListener("input", () => removePasteBo
 // ---------- Comparing ----------
 
 // Progress messages on a timer while the Worker runs (about 20 seconds).
-function startProgress(count) {
-  const steps = [
-    [0, `Reading ${count} homepages…`],
-    [4000, "Pulling out positioning…"],
-    [9000, "Comparing…"],
-  ];
-  const timers = steps.map(([ms, text]) => setTimeout(() => setMessage(text, "working"), ms));
+// `times` says when each step shows; the example passes faster ones.
+function startProgress(count, times = [0, 4000, 9000]) {
+  const texts = [`Reading ${count} homepages…`, "Pulling out positioning…", "Comparing…"];
+  const timers = texts.map((text, i) => setTimeout(() => setMessage(text, "working"), times[i]));
   return () => timers.forEach(clearTimeout);
 }
+
+const exampleLink = document.getElementById("try-example");
 
 function setBusy(value) {
   busy = value;
   compareButton.disabled = value;
+  exampleLink.setAttribute("aria-disabled", String(value));
+}
+
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// Types `text` into a box one letter at a time, with the box focused so its
+// outline shows where the "typing" is. preventScroll keeps the page still.
+async function typeInto(input, text) {
+  input.focus({ preventScroll: true });
+  const [low, high] = EXAMPLE_TYPE_MS;
+  for (let n = 1; n <= text.length; n++) {
+    input.value = text.slice(0, n);
+    await wait(low + Math.random() * (high - low));
+  }
 }
 
 form.addEventListener("submit", async (event) => {
@@ -210,16 +231,46 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
-document.getElementById("try-example").addEventListener("click", async (event) => {
+exampleLink.addEventListener("click", async (event) => {
   event.preventDefault();
   if (busy) return;
-  EXAMPLE_URLS.forEach((url, i) => { inputs[i].value = url; removePasteBox(i); });
+  setBusy(true);
+  // Start loading now so the file is ready by the time the typing ends.
+  const loading = fetch("example.json").then((r) => r.json());
+  loading.catch(() => {}); // a failure is reported below, not as an unhandled error
+  const still = LESS_MOTION.matches;
+
+  resultsEl.hidden = true;
+  setMessage("");
+  // Read-only while it plays, so the visitor's typing can't mix with it.
+  inputs.forEach((input, i) => { input.value = ""; input.readOnly = true; removePasteBox(i); });
   try {
-    const body = await (await fetch("example.json")).json();
+    for (const [i, url] of EXAMPLE_URLS.entries()) {
+      if (still) inputs[i].value = url;
+      else {
+        await typeInto(inputs[i], url);
+        await wait(EXAMPLE_NEXT_BOX_MS);
+      }
+    }
+    if (inputs.includes(document.activeElement)) document.activeElement.blur();
+
+    let body;
+    if (still) body = await loading;
+    else {
+      const stopProgress = startProgress(EXAMPLE_URLS.length, EXAMPLE_STEPS);
+      try {
+        [body] = await Promise.all([loading, wait(EXAMPLE_RESULTS_MS)]);
+      } finally {
+        stopProgress();
+      }
+    }
     setMessage("");
     showResults(body, true);
   } catch {
     setMessage("The example didn't load. Refresh the page and try again.", "error");
+  } finally {
+    inputs.forEach((input) => { input.readOnly = false; });
+    setBusy(false);
   }
 });
 
@@ -251,7 +302,21 @@ function showResults(result, isExample) {
   drawEdges(result.comparison.theySayYouDont, names);
   resultsEl.hidden = false;
   updateSideHint(); // after unhiding: a hidden table measures 0 wide
+  flowIn();
   resultsEl.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// The results sections fade and rise in one after another (Cat, 2026-12-03),
+// for the example and real runs alike. Each visible section gets its place in
+// line as --i; the CSS turns that into a delay. Removing the class and
+// reading offsetWidth (which makes the browser apply the removal) lets the
+// animation play again on the next run.
+function flowIn() {
+  resultsEl.classList.remove("flow-in");
+  [...resultsEl.children].filter((node) => !node.hidden)
+    .forEach((node, i) => node.style.setProperty("--i", String(i)));
+  void resultsEl.offsetWidth;
+  resultsEl.classList.add("flow-in");
 }
 
 // "Scroll sideways to see every company." shows only when Side by side is
