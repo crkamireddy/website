@@ -1,5 +1,6 @@
 /* ==========================================================
-   Kid Art guide only. Loads after ../../style.css, so it reuses
+   How-to guides: Kid Art, and the AI journal (../journal/ links
+   here too, so changes show on both). Loads after ../../style.css, so it reuses
    the site's tokens (--accent, --line, --muted…) and only adds
    the pieces this how-to page needs.
    ========================================================== */

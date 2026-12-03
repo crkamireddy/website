@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build your own AI journal · Cat R. Kamireddy</title>
+  <meta name="description" content="A step-by-step guide, with prompts to paste into Claude Code, for a daily and weekly journal of your AI work that writes itself from your sessions, commits and chats.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+  <link rel="stylesheet" href="../../style.css">
+  <!-- Shares the Kid Art guide's styles and Copy-button script, so the
+       two how-to pages look and work the same. -->
+  <link rel="stylesheet" href="../kid-art-app/kid-art.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="site-name" href="../../index.html">Cat R. Kamireddy</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../">Projects</a>
+        <a href="../../experience.html">Experience</a>
+        <a href="../../about.html">About</a>
+        <a href="https://www.linkedin.com/in/catkamireddy/">LinkedIn ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Copy comes from Cat's Google Doc "journal setup". Quotes are straight
+       (site rule). Prompts live in <pre class="prompt-text">: line breaks
+       inside them show as written, and the Copy button copies exactly that
+       text. Wrap fill-in-the-blank placeholders in <mark> so they stand out. -->
+  <main class="container">
+    <h1>Build your own AI journal</h1>
+    <p class="lede">This turns your AI work into a daily entry and a weekly summary you can hand to someone, without logging anything as you go.</p>
+
+    <dl class="facts">
+      <dt>Setup</dt>
+      <dd>One evening for the daily journal, an hour for the weekly rollup, and about 30 minutes for each add-on</dd>
+      <dt>Built with</dt>
+      <dd>Claude Code skills and a small Python script, plus the Claude in Chrome extension if you want claude.ai chats included</dd>
+      <dt>You own</dt>
+      <dd>Plain Markdown files in a folder on your laptop; nothing lives in someone else's app</dd>
+      <dt>You need</dt>
+      <dd>A laptop, Claude Code, and a few days of real AI work to test it on</dd>
+      <dt>Costs</dt>
+      <dd>Nothing beyond the Claude plan you already have</dd>
+    </dl>
+
+    <h2>What it is</h2>
+    <p>Two commands you type into Claude Code. The command /journal-day reads everything you did that day (your Claude Code conversations, your git commits, and your chats in any designated claude.ai project) and writes one plain-language entry. It opens with a line you could say out loud to someone, and gives each project its own section— what you did, what was hard, what was easy, and what's still open.</p>
+    <p>After writing the entry, it gives you a short "What's next" list in chat, so you can pick up tomorrow without rereading anything.</p>
+    <p>The command /journal-week writes a step-back summary from the daily entries, filling in any days you skipped first.</p>
+    <p>Nothing gets logged in the moment. Your sessions and commits already sit on your laptop, so a forgotten day can be rebuilt later. If you want, you can also turn the whole journal into a private web page.</p>
+
+    <h2>The build</h2>
+    <p>There are four steps for the core journal, with two optional add-ons. You make the calls, like which folders count as your work, what goes in an entry, and what never does. The agent writes the skills and the script.</p>
+
+    <ol class="build-steps">
+
+      <!-- Step 1 -->
+      <li class="step">
+        <h3>1. Write the one-page spec first.</h3>
+        <p>To start, the agent interviews you, writes SPEC.md, and keeps a DECISIONS.md log.</p>
+        <p class="steps-label">Steps:</p>
+        <ul class="step-list">
+          <li>Make a folder for the journal and open Claude Code in it. Mine lives inside the folder where I keep all my AI projects, as journal/daily and journal/weekly.</li>
+          <li>Paste the prompt below and answer its questions.</li>
+          <li>Read the spec. The format section matters most, because every entry will follow it.</li>
+        </ul>
+        <p class="tip"><span aria-hidden="true">💡</span> The most useful line in my spec is that "hard" and "easy" are about my experience, not the code's. Claude finds them in my own messages: questions I had to ask twice, times I pushed back, decisions I made in one line. When it can't tell, it says so instead of guessing.</p>
+        <div class="prompt">
+          <div class="prompt-head"><span>Prompt to paste</span><button type="button" class="copy">Copy</button></div>
+<pre class="prompt-text">I want a daily and weekly journal of my AI work that Claude writes for me after the fact, so I never have to log anything in the moment. Before writing any code, interview me, then write SPEC.md. The journal reads three sources: my Claude Code sessions (the transcripts stored on this laptop), git commits in my project folders, and the chats in one claude.ai project called <mark>[PROJECT NAME]</mark>. Ask me which folders count as my work. A daily entry opens with an "In short" line I could say out loud to someone, then one section per project with "What you did", "What was hard", "What was easy", and "Still open" (only when something is). Hard and easy are about my experience (the questions I had to ask, what I pushed back on, what I decided fast), never about how hard the code was. A weekly entry summarizes Monday through Sunday from the dailies. Entries are plain Markdown files, one per day and one per week, and any "## My notes" section I add by hand is never rewritten. Include a "Never write into the journal" list: no API keys or passwords, and no real names or personal details of other people. Include a "Later" list for anything that isn't needed today. Then start DECISIONS.md and log every "which one" choice in it (which folders, which claude.ai project, where the files live), with the reason.</pre>
+        </div>
+      </li>
+
+      <!-- Step 2 -->
+      <li class="step">
+        <h3>2. Teach it to read your day.</h3>
+        <p>The agent writes a small script that pulls one day's Claude Code conversations and commits. You check it.</p>
+        <p class="steps-label">Steps:</p>
+        <ul class="step-list">
+          <li>Paste the prompt below.</li>
+          <li>Run it on a day you remember well and skim the output. If a project is missing, its folder isn't on the list.</li>
+          <li>Claude Code deletes old conversations after 30 days by default. If you want to rebuild older entries later, ask Claude to set cleanupPeriodDays to 365 in ~/.claude/settings.json.</li>
+        </ul>
+        <div class="prompt">
+          <div class="prompt-head"><span>Prompt to paste</span><button type="button" class="copy">Copy</button></div>
+<pre class="prompt-text">Write a read-only script, gather.py, using only Python's standard library, that prints one day's raw material for the journal, or a range of days, oldest first. Part 1: every Claude Code session in the folders listed in SPEC.md, read from the transcript files in ~/.claude/projects/. Show what I said and what Claude replied (text only, no tool output), grouped by project, and include my answers to Claude's multiple-choice questions, since those are decisions. Transcript timestamps are in UTC, so convert them to my local timezone before deciding which day a message belongs to. Skip sessions that only ran the journal itself. Part 2: every commit made that day in every git repo under my project folders, across all branches. Cap very long messages so a big day stays readable. Run it on today and show me what it found. Log the choices in DECISIONS.md.</pre>
+        </div>
+      </li>
+
+      <!-- Step 3 -->
+      <li class="step">
+        <h3>3. Make it a /journal-day command.</h3>
+        <p>The agent turns the spec and script into a skill, so one command writes the day's entry.</p>
+        <p class="steps-label">Steps:</p>
+        <ul class="step-list">
+          <li>Paste the prompt below.</li>
+          <li>Run '/journal-day yesterday,' and '/journal-day.' Read both the way a friend or colleague would. If something reads like a changelog, say so in plain words and ask Claude to fix the skill, not just the entry.</li>
+          <li>Add a "## My notes" section to one entry, rerun that day, and check that your notes survived.</li>
+        </ul>
+        <p class="tip"><span aria-hidden="true">💡</span> Run it yourself instead of on a schedule. A scheduled run needs your laptop awake and the app open, and I lost about two weeks of entries that way. Since the record stays on your laptop, catching up later costs nothing.</p>
+        <div class="prompt">
+          <div class="prompt-head"><span>Prompt to paste</span><button type="button" class="copy">Copy</button></div>
+<pre class="prompt-text">Turn this into a Claude Code skill at ~/.claude/skills/journal-day/SKILL.md, so typing /journal-day writes today's entry. It should accept a day or a range in plain words ("yesterday", "since Monday") and always check the real date with the date command instead of guessing. Steps: run gather.py and read all of the output; group the day into project threads (a chat and a Claude Code session about the same project become one thread, told in order); write journal/daily/YYYY-MM-DD.md in the SPEC.md format. Put work on the day it happened, by timestamp, even if a later chat recaps it. If an entry already exists, rebuild it but copy my "## My notes" section word for word. A day with nothing still gets a file with one line saying so, so the weekly knows it was checked. Voice: second person, plain language, like catching up a smart friend; translate engineering into what it means; credit my specific catches and pushback; name Claude's mistakes plainly; if hard or easy isn't visible in the material, say so instead of inventing a feeling. After writing, tell me in 1-2 sentences what you logged, and don't paste the entry back. Then give me a "What's next" list in chat only: one "Start here" item and 3-7 concrete actions grouped by project, taken only from Still open lines, things said that day that point forward, and Still open items from the last 7 days that no later entry or My notes shows were done. Never invent a task.</pre>
+        </div>
+      </li>
+
+      <!-- Step 4 -->
+      <li class="step">
+        <h3>4. Add the weekly rollup.</h3>
+        <p>A second command reads the week's daily entries and writes the version you'd hand someone at the end of the week.</p>
+        <p class="steps-label">Steps:</p>
+        <ul class="step-list">
+          <li>Paste the prompt below, then run /journal-week.</li>
+          <li>Check that it filled in any day you hadn't journaled yet.</li>
+        </ul>
+        <div class="prompt">
+          <div class="prompt-head"><span>Prompt to paste</span><button type="button" class="copy">Copy</button></div>
+<pre class="prompt-text">Add a second skill at ~/.claude/skills/journal-week/SKILL.md, so /journal-week writes journal/weekly/week-of-YYYY-MM-DD.md, named by the week's Monday. With no argument it means the current week, except on a Monday with no entry yet, when it means last week (say so). First, write any missing daily entries for the week by following the journal-day skill, running gather.py once for the whole range. Then read every daily entry in full, including My notes, which outrank anything inferred. Sections: "The week in short" (2-3 sentences), "What you got done" grouped by project rather than by day, "What was hard", "What was easy", "Patterns worth noticing" (only if something really repeats; skip it otherwise), "How the week felt overall", and "Anything to pick up next week". Same voice and privacy rules as the daily, from higher up: compress and connect the days instead of retelling them, and a light week is a light week. Keep My notes word for word on a rebuild.</pre>
+        </div>
+      </li>
+
+      <!-- Step 5 (optional) -->
+      <li class="step">
+        <h3>5. Include your claude.ai chats <span class="optional">(optional)</span></h3>
+        <p>If you also think things through in claude.ai, those chats aren't stored on your laptop, so the journal can't see them. Without this step, a day of planning in chat looks like a quiet day. The agent adds a script that reads the chats from claude.ai through Chrome, where you're already signed in.</p>
+        <p class="steps-label">Steps:</p>
+        <ul class="step-list">
+          <li>Put the chats you want journaled in one claude.ai project. I keep all of mine in one.</li>
+          <li>Install the Claude in Chrome extension and sign in to claude.ai in that Chrome.</li>
+          <li>Keep Chrome open when you run /journal-day.</li>
+        </ul>
+        <p class="tip"><span aria-hidden="true">💡</span> The script uses claude.ai's own internal web requests, not a published interface, so a site update can break it. The prompt makes the entry say "chats weren't checked" when that happens, so a missing chat never looks like a quiet day. Rerun the day later to fill them in.</p>
+        <div class="prompt">
+          <div class="prompt-head"><span>Prompt to paste</span><button type="button" class="copy">Copy</button></div>
+<pre class="prompt-text">Add claude.ai chats as a third source for /journal-day. Write chats.js, a read-only script that runs inside a claude.ai tab through the Claude in Chrome javascript tool. It finds the project named <mark>[PROJECT NAME]</mark>, fetches every chat in it updated on or after the day, keeps only the messages sent that day in my local timezone, and writes them into the page as plain text so get_page_text can read them, split into parts if it's long. In the skill, open a new tab, run the script for each day, read every part, and close the tab. Never send, edit, rename, or delete anything on claude.ai. If Chrome isn't connected or the script fails, write the entry from the other sources anyway, and say in the Sources line that chats weren't checked and why. Log the tradeoff in DECISIONS.md.</pre>
+        </div>
+      </li>
+
+      <!-- Step 6 (optional) -->
+      <li class="step">
+        <h3>6. Make a page you can share <span class="optional">(optional)</span></h3>
+        <p>The agent builds a private web page of the whole journal, newest week first, so you can send a link instead of pasting text.</p>
+        <p class="steps-label">Steps:</p>
+        <ul class="step-list">
+          <li>Paste the prompt below. From then on, each journal run offers to update the page.</li>
+          <li>The page starts private. You decide whether to share it and with whom.</li>
+          <li>Read it once as a stranger would before you share it, looking for names, personal details, or proprietary information that slipped through.</li>
+        </ul>
+        <div class="prompt">
+          <div class="prompt-head"><span>Prompt to paste</span><button type="button" class="copy">Copy</button></div>
+<pre class="prompt-text">When I ask, build one private web page of my whole journal as a claude.ai Artifact: weeks newest first, each week's rollup with that week's daily entries collapsed underneath, readable on a phone, plain and text-first. Leave out My notes sections unless I say otherwise. Publish to the same file path every time so the link doesn't change, and save the link in journal/README.md. Before publishing, re-check the page against the never-write list, since this is the version other people will read. Add a one-line offer to the end of both skills: "Want me to update your shareable journal page?"</pre>
+        </div>
+      </li>
+    </ol>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      © 2026 Cat R. Kamireddy · <a href="https://www.linkedin.com/in/catkamireddy/">LinkedIn ↗</a>
+    </div>
+  </footer>
+
+  <script src="../kid-art-app/kid-art.js"></script>
+  <!-- Cloudflare Web Analytics: cookieless visit counts, read by /admin. The token is public by design. -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "62c23d77f9214eeeaff887e779476430"}'></script>
+</body>
+</html>
