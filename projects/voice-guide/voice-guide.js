@@ -67,7 +67,9 @@ function textOf(content) {
 }
 
 function renderMarkdown(markdown) {
-  const html = DOMPurify.sanitize(marked.parse(markdown, { gfm: true }));
+  // breaks: a single newline becomes a line break, so multi-line blocks
+  // (tension format, sample label above sample text) don't merge into one paragraph.
+  const html = DOMPurify.sanitize(marked.parse(markdown, { gfm: true, breaks: true }));
   const wrapper = document.createElement("div");
   wrapper.innerHTML = html;
   // Wide tables scroll sideways instead of stretching the page on phones.
