@@ -286,6 +286,9 @@ async function send(text) {
     let drawScheduled = false;
     const draw = () => {
       drawScheduled = false;
+      // A draw queued just before "done" can run after it. Without this check it
+      // would redraw the finished reply as unfinished ("Writing your guide…").
+      if (finished) return;
       fillAssistant(body, reply, false);
     };
 
