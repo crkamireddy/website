@@ -214,8 +214,12 @@ function renderAll() {
 
 const EXAMPLE_URL = "example-pennywren.json";
 const exampleLink = document.getElementById("example");
-const EXAMPLE_CHARS_PER_FRAME = 25; // about 1,500 characters a second
-const EXAMPLE_PAUSE_MS = 800; // before each message, as if someone were typing or thinking
+// Speeds are characters per second, measured by the clock rather than by screen
+// redraws, so a 120 Hz screen plays it no faster than a 60 Hz one. The founder
+// types slower than Voice Guide "writes", like a person typing. About 3½ minutes in all.
+const EXAMPLE_FOUNDER_CHARS_PER_SECOND = 120;
+const EXAMPLE_REPLY_CHARS_PER_SECOND = 360;
+const EXAMPLE_PAUSE_MS = 1000; // before each message, as if someone were typing or thinking
 const REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let viewingExample = false;
 let examplePlay = 0; // goes up by one to stop a playing example
@@ -275,11 +279,29 @@ async function playExample(event) {
     skip.remove();
   });
 
+  // Draws text in a little more each frame, by how much time has passed.
+  // Returns false if the example was stopped partway.
+  async function typeIn(text, charsPerSecond, drawUpTo) {
+    const start = performance.now();
+    let shown = 0;
+    while (!skipping && shown < text.length) {
+      if (stopped()) return false;
+      shown = Math.min(text.length, Math.ceil(((performance.now() - start) / 1000) * charsPerSecond));
+      drawAndFollow(() => drawUpTo(shown));
+      await nextFrame();
+    }
+    return !stopped();
+  }
+
   for (const message of example.messages) {
     if (!skipping) await wait(EXAMPLE_PAUSE_MS);
     if (stopped()) return;
     if (message.role === "user") {
-      drawAndFollow(() => showUser(message.content));
+      const body = showUser("").querySelector(".body");
+      if (!(await typeIn(message.content, EXAMPLE_FOUNDER_CHARS_PER_SECOND, (n) => {
+        body.textContent = message.content.slice(0, n);
+      }))) return;
+      body.textContent = message.content;
       continue;
     }
     const body = addMessage("assistant");
@@ -287,14 +309,9 @@ async function playExample(event) {
       drawAndFollow(() => note(body, "Thinking…"));
       await wait(EXAMPLE_PAUSE_MS);
     }
-    let shown = 0;
-    while (!skipping && shown < message.content.length) {
-      if (stopped()) return;
-      shown = Math.min(message.content.length, shown + EXAMPLE_CHARS_PER_FRAME);
-      drawAndFollow(() => fillAssistant(body, message.content.slice(0, shown), false));
-      await nextFrame();
-    }
-    if (stopped()) return;
+    if (!(await typeIn(message.content, EXAMPLE_REPLY_CHARS_PER_SECOND, (n) => {
+      fillAssistant(body, message.content.slice(0, n), false);
+    }))) return;
     fillAssistant(body, message.content, true);
   }
   skip.remove();
