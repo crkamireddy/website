@@ -3,6 +3,10 @@
 
 .small { font-size: 0.875rem; }
 .intro-notes p { margin: 0 0 0.75rem; }
+/* "See an example": a plain link beside the buttons, like the positioning map's. */
+.example-link { align-self: center; margin-right: 0.25rem; font-size: 0.9375rem; }
+.example-link[hidden] { display: none; }
+.example-note { margin: 0; }
 
 .visually-hidden {
   position: absolute;

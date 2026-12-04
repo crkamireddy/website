@@ -204,6 +204,112 @@ function renderAll() {
   }
 }
 
+// ---------- Example conversation ----------
+// "See an example" plays a finished conversation (a static file) into the chat,
+// the way a live one arrives: the founder's message, "Thinking…", then the reply
+// typing in. It uses the same drawing code as a real reply, so the guide card
+// and its download button behave the same. Read-only: it never touches the
+// visitor's saved conversation or calls the Worker. Like the positioning map's
+// "Try an example", it's a link beside the main button.
+
+const EXAMPLE_URL = "example-pennywren.json";
+const exampleLink = document.getElementById("example");
+const EXAMPLE_CHARS_PER_FRAME = 25; // about 1,500 characters a second
+const EXAMPLE_PAUSE_MS = 800; // before each message, as if someone were typing or thinking
+const REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let viewingExample = false;
+let examplePlay = 0; // goes up by one to stop a playing example
+
+function updateExampleLink() {
+  exampleLink.hidden = viewingExample || busy || messages.length > 0;
+}
+
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+
+// Keep the newest text in view, unless the reader has scrolled up to read.
+function drawAndFollow(draw) {
+  const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 120;
+  draw();
+  if (atBottom) window.scrollTo(0, document.documentElement.scrollHeight);
+}
+
+async function playExample(event) {
+  event.preventDefault();
+  if (busy || viewingExample || messages.length > 0) return;
+  let example;
+  try {
+    const response = await fetch(EXAMPLE_URL);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    example = await response.json();
+  } catch {
+    exampleLink.textContent = "The example didn't load. Refresh and try again.";
+    return;
+  }
+
+  const play = ++examplePlay;
+  const stopped = () => play !== examplePlay;
+  viewingExample = true;
+  updateExampleLink();
+  turnstileEl.hidden = true;
+  input.value = "";
+  input.disabled = true;
+  sendButton.disabled = true;
+  input.placeholder = "This is an example. Press Start over to write your own.";
+
+  const intro = document.createElement("p");
+  intro.className = "muted small example-note";
+  intro.textContent = example.intro + " ";
+  const skip = document.createElement("a");
+  skip.href = "#";
+  skip.textContent = "Skip to the end";
+  intro.append(skip);
+  chatEl.replaceChildren(intro);
+  intro.scrollIntoView({ block: "start", behavior: REDUCED_MOTION ? "auto" : "smooth" });
+
+  let skipping = REDUCED_MOTION;
+  if (skipping) skip.remove();
+  skip.addEventListener("click", (e) => {
+    e.preventDefault();
+    skipping = true;
+    skip.remove();
+  });
+
+  for (const message of example.messages) {
+    if (!skipping) await wait(EXAMPLE_PAUSE_MS);
+    if (stopped()) return;
+    if (message.role === "user") {
+      drawAndFollow(() => showUser(message.content));
+      continue;
+    }
+    const body = addMessage("assistant");
+    if (!skipping) {
+      drawAndFollow(() => note(body, "Thinking…"));
+      await wait(EXAMPLE_PAUSE_MS);
+    }
+    let shown = 0;
+    while (!skipping && shown < message.content.length) {
+      if (stopped()) return;
+      shown = Math.min(message.content.length, shown + EXAMPLE_CHARS_PER_FRAME);
+      drawAndFollow(() => fillAssistant(body, message.content.slice(0, shown), false));
+      await nextFrame();
+    }
+    if (stopped()) return;
+    fillAssistant(body, message.content, true);
+  }
+  skip.remove();
+  input.placeholder = "That's the whole example. Press Start over to write your own.";
+}
+
+// Start over (below) also ends an example, playing or finished.
+function stopExample() {
+  if (!viewingExample) return;
+  examplePlay++;
+  viewingExample = false;
+}
+
+exampleLink.addEventListener("click", playExample);
+
 // ---------- Turnstile: only before the first message ----------
 // The script from Cloudflare calls onTurnstileLoad when it's ready. Each token
 // works once, so the check resets after every attempt to start a conversation.
@@ -239,6 +345,7 @@ function setBusy(value) {
   sendButton.disabled = value;
   input.disabled = value || messages.length >= MAX_MESSAGES;
   updatePlaceholder();
+  updateExampleLink();
 }
 
 async function send(text) {
@@ -353,6 +460,7 @@ input.addEventListener("keydown", (event) => {
 
 restartButton.addEventListener("click", () => {
   if (busy) return;
+  stopExample();
   if (messages.length && !confirm("Start over? This clears the conversation in this browser.")) return;
   messages = [];
   history = null;
